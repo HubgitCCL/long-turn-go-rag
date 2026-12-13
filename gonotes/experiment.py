@@ -44,8 +44,10 @@ def select_note(game, notes, condition):
     """Return the source entry and the explanation that will be saved with this move."""
     if condition == "direct":
         return None, "Direct Move does not read notes."
+    # Replays may supply both colors' notes in chronological order.
+    notes = [entry for entry in notes if entry["color"] == game.to_move]
     if not notes:
-        return None, "No earlier model note in this game."
+        return None, "No earlier note for this player."
     latest = notes[-1]
     if condition == "note":
         return latest, "Note Move always reads the latest model note."
@@ -294,64 +296,97 @@ def save(folder, game, report):
             node += f"XREF[{e['black_win']} {e['white_win']} {e['white_lead']}]"
         nodes.append(node)
     limit = "none" if report["move_limit"] is None else report["move_limit"]
-    black = ""
-    if report["condition"] == "selfplay":
-        black = (f"XBTIER[{report['black_tier']}]XBNET[{report['black_network']}]"
-                 f"XBELO[{report['black_elo']}]")
+    settings = ""
+    for color, player in report["players"].items():
+        if player["type"] == "katago":
+            settings += (f"X{color}TIER[{player['tier']}]X{color}NET[{player['network']}]"
+                         f"X{color}ELO[{player['elo']}]")
+        else:
+            settings += f"X{color}POLICY[{player['policy']}]"
+    if "elo_pool" in report:
+        settings += f"XELOPOOL[{report['elo_pool']}]"
     end = f"XEND[{report['end_reason']}]" if report.get("end_reason") else ""
     if report.get("result"):
         end += f"RE[{report['result']}]"
     sgf = (f"(;GM[1]FF[4]CA[UTF-8]US[Go Notes]SZ[{game.size}]KM[{game.komi}]RU[Tromp-Taylor]"
-           f"PB[{report['B']}]PW[{report['W']}]XMODE[{report['condition']}]"
-           f"XTIER[{report['katago_tier']}]XNET[{report['network']}]XWELO[{report['katago_elo']}]"
-           f"XELOPOOL[{report['elo_pool']}]XREFNET[{report['referee_network']}]"
-           f"{black}XNOPASS[1]XLIMIT[{limit}]{end}{''.join(nodes)})")
+           f"PB[{report['B']}]PW[{report['W']}]XMODE[{report['matchup']}]"
+           f"{settings}XREFNET[{report['referee_network']}]"
+           f"XNOPASS[1]XLIMIT[{limit}]{end}{''.join(nodes)})")
     _write(folder / "game.sgf", sgf)
 
 
-def play(folder, key, condition, tier, notify, stop, template=DEFAULT_PROMPT, *,
-         move_limit=DEFAULT_MOVE_LIMIT, black_tier=None):
-    """Run one experiment. The move limit counts both colors. None allows natural completion."""
+def player_settings(players):
+    """Validate both sides and copy only the settings used to start or replay a game."""
+    if not isinstance(players, dict) or players.keys() != {"B", "W"}:
+        raise ValueError("Choose a player for Black and White.")
+    settings = {}
+    for color in ("B", "W"):
+        player = players[color]
+        if not isinstance(player, dict):
+            raise ValueError("Invalid player settings.")
+        if player.get("type") == "katago" and player.get("tier") in KATAGO_NETWORKS and "policy" not in player:
+            settings[color] = dict(type="katago", tier=player["tier"])
+        elif (player.get("type") == "deepseek" and player.get("policy") in POLICIES
+              and not {"tier", "network", "elo"}.intersection(player)):
+            settings[color] = dict(type="deepseek", policy=player["policy"])
+        else:
+            raise ValueError("Choose a KataGo network or a DeepSeek prompt condition for each side.")
+    return settings
+
+
+def matchup(players):
+    return f"{players['B']['type']}_vs_{players['W']['type']}"
+
+
+def play(folder, key, players, notify, stop, *, templates=None, move_limit=DEFAULT_MOVE_LIMIT):
+    """Run independently configured players. The move limit counts both colors."""
     if move_limit is not None and (type(move_limit) is not int or move_limit < 1):
         raise ValueError("The move limit must be a positive integer or None.")
-    selfplay = condition == "selfplay"
-    if (not selfplay and condition not in POLICIES) or tier not in KATAGO_NETWORKS:
-        raise ValueError("Choose a valid prompt condition and KataGo tier.")
+    players = player_settings(players)
     game = Game(size=BOARD_SIZE, komi=KOMI, allow_pass=False)
-    weights, strong = KATAGO_NETWORKS[tier], KATAGO_NETWORKS["Strong"]
-    report = dict(B="KataGo" if selfplay else MODEL, W="KataGo", opening="empty", board_size=game.size, komi=game.komi,
-                  rules="tromp-taylor", created=datetime.now(timezone.utc).isoformat(),
-                  condition=condition, allow_pass=False, end_rule="no_legal_placement", status="running",
-                  result=None, katago_tier=tier, network=weights.name, config=CONFIG, notes=[], move_limit=move_limit,
-                  elo_pool="kata1", katago_elo=RATINGS[tier], referee_network=strong.name, referee_evaluations=[])
-    if selfplay:
-        key = None
-        if black_tier is None:
-            black_tier = tier
-        if black_tier not in KATAGO_NETWORKS:
-            raise ValueError("Choose a valid KataGo tier for Black.")
-        report.update(black_tier=black_tier, black_network=KATAGO_NETWORKS[black_tier].name,
-                      black_elo=RATINGS[black_tier])
-    else:
-        key = key.strip() if key else ""
-        if not key:
-            raise ValueError("A DeepSeek API key is required.")
-        _check_credential(template, key)
-        render_prompt(game, template, game.legal_moves(), condition)
-        report.update(prompt_template=template, output_instruction=tool_instruction(condition),
-                      move_protocol="strict_tool", reasoning_effort="high", max_attempts=MAX_ATTEMPTS)
+    strong = KATAGO_NETWORKS["Strong"]
+    report = dict(players=players, matchup=matchup(players), opening="empty", board_size=game.size,
+                  komi=game.komi, rules="tromp-taylor", created=datetime.now(timezone.utc).isoformat(),
+                  allow_pass=False, end_rule="no_legal_placement", status="running", result=None,
+                  config=CONFIG, notes=[], move_limit=move_limit, referee_network=strong.name,
+                  referee_evaluations=[])
+    histories = {}
+    key = key.strip() if key else ""
+    for color, player in players.items():
+        if player["type"] == "katago":
+            tier = player["tier"]
+            report[color] = "KataGo"
+            report["elo_pool"] = "kata1"
+            player.update(network=KATAGO_NETWORKS[tier].name, elo=RATINGS[tier])
+        else:
+            if not key:
+                raise ValueError("A DeepSeek API key is required.")
+            template = (templates or {}).get(color, DEFAULT_PROMPT)
+            if not isinstance(template, str):
+                raise ValueError("Enter a prompt for each DeepSeek player.")
+            _check_credential(template, key)
+            policy = player["policy"]
+            render_prompt(game, template, game.legal_moves(), policy)
+            report[color] = MODEL
+            player.update(prompt_template=template, output_instruction=tool_instruction(policy))
+            histories[color] = []
+    if histories:
+        report.update(move_protocol="strict_tool", reasoning_effort="high", max_attempts=MAX_ATTEMPTS)
     folder = Path(folder)
     folder.mkdir(parents=True)
     try:
         notify(("started", folder))
         _check_stop(stop)
         with ExitStack() as stack:
-            white = stack.enter_context(engine(folder / "katago.log", weights))
-            report["katago_version"] = white("version")
-            if selfplay:
-                black = stack.enter_context(engine(folder / "black-katago.log", KATAGO_NETWORKS[black_tier]))
-                report["black_katago_version"] = black("version")
-            else:
+            commands = {}
+            for color, player in players.items():
+                if player["type"] == "katago":
+                    log = folder / ("black-katago.log" if color == "B" else "katago.log")
+                    weights = KATAGO_NETWORKS[player["tier"]]
+                    commands[color] = stack.enter_context(engine(log, weights))
+                    player["version"] = commands[color]("version")
+                    _check_stop(stop)
+            if histories:
                 events = stack.enter_context((folder / "api.jsonl").open("x", encoding="utf-8"))
             referee = stack.enter_context(engine(folder / "referee-katago.log", strong))
             save(folder, game, report)
@@ -361,18 +396,19 @@ def play(folder, key, condition, tier, notify, stop, template=DEFAULT_PROMPT, *,
                 if game.over:
                     break
                 color, entry = game.to_move, None
-                if color == "B":
-                    if selfplay:
-                        move = katago_placement(game, black)
-                    else:
-                        move, entry = flash_move(game, key, events, template, stop, condition, report["notes"], notify)
-                    white(f"play B {move}")
+                player = players[color]
+                if color in commands:
+                    move = katago_placement(game, commands[color])
                 else:
-                    move = katago_placement(game, white)
-                    if selfplay:
-                        black(f"play W {move}")
+                    move, entry = flash_move(game, key, events, player["prompt_template"], stop,
+                                             player["policy"], histories[color], notify)
+                # The searching engine already played its own move.
+                for side, command in commands.items():
+                    if side != color:
+                        command(f"play {color} {move}")
                 game.play(move)
                 if entry:
+                    histories[color].append(entry)
                     report["notes"].append(entry)
                 referee(f"play {color} {move}")
                 reading = evaluate_position(len(game.moves), referee)

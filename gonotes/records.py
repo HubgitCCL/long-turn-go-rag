@@ -4,15 +4,17 @@ import json
 import math
 from pathlib import Path
 import re
+from string import Template
 
 from .engine import KATAGO_NETWORKS, RATINGS
+from .experiment import MODEL, matchup, player_settings
 from .rules import Game, result_text
 
 
 _ROOT = re.compile(r"\(;((?:[A-Z]+\[[^\]\\]*\])+)")
 _NODE = re.compile(r";([BW])\[([a-s])([a-s])\](?:XNOTE\[((?:\\.|[^\]\\])*)\])?(?:XREF\[([^\]\\]+)\])?")
 _HEADERS = set("GM FF CA US SZ KM RU PB PW RE XMODE XTIER XNET XNOPASS XEND XREFNET "
-               "XLIMIT XBTIER XBNET XWELO XBELO XELOPOOL".split())
+               "XLIMIT XBTIER XBNET XWELO XBELO XELOPOOL XWTIER XWNET XBPOLICY XWPOLICY".split())
 _POINT = re.compile(r"[A-HJ-T](?:[1-9]|1[0-9])")
 
 
@@ -43,12 +45,29 @@ def _sgf(text, game):
             readings.append(dict(ply=len(moves), black_win=black, white_win=white, white_lead=lead))
     record = dict(board_size=int(header["SZ"]), komi=float(header["KM"]), rules=header["RU"].lower(),
                   B=header["PB"], W=header["PW"], allow_pass=header.get("XNOPASS") != "1",
-                  condition=header["XMODE"], katago_tier=header["XTIER"], black_tier=header.get("XBTIER"),
                   moves=moves, notes=notes, referee_evaluations=readings)
-    for tag, key in (("XNET", "network"), ("XBNET", "black_network"), ("XELOPOOL", "elo_pool"),
-                     ("XWELO", "katago_elo"), ("XBELO", "black_elo")):
-        if tag in header:
-            record[key] = float(header[tag]) if key.endswith("_elo") else header[tag]
+    if "XELOPOOL" in header:
+        record["elo_pool"] = header["XELOPOOL"]
+    if "XTIER" in header:
+        if {"XWTIER", "XWNET", "XBPOLICY", "XWPOLICY"}.intersection(header):
+            raise ValueError("Mixed legacy and per-player settings.")
+        record.update(condition=header["XMODE"], katago_tier=header["XTIER"], black_tier=header.get("XBTIER"))
+        for tag, field in (("XNET", "network"), ("XBNET", "black_network"),
+                           ("XWELO", "katago_elo"), ("XBELO", "black_elo")):
+            if tag in header:
+                record[field] = float(header[tag]) if field.endswith("_elo") else header[tag]
+    else:
+        if "XNET" in header:
+            raise ValueError("Unexpected legacy network setting.")
+        record.update(matchup=header["XMODE"], players={})
+        for color in ("B", "W"):
+            player = dict(type="katago" if record[color] == "KataGo" else "deepseek")
+            for field in ("tier", "net", "elo", "policy"):
+                tag = f"X{color}{field.upper()}"
+                if tag in header:
+                    player["network" if field == "net" else field] = (
+                        float(header[tag]) if field == "elo" else header[tag])
+            record["players"][color] = player
     if "XLIMIT" in header:
         limit = header["XLIMIT"]
         if limit != "none" and not re.fullmatch("[0-9]+", limit):
@@ -59,30 +78,67 @@ def _sgf(text, game):
     return record
 
 
+def _legacy_players(record):
+    """The original exports fixed White to KataGo and stored settings at the root."""
+    players = {"W": dict(type="katago", tier=record["katago_tier"])}
+    if record["condition"] == "selfplay":
+        players["B"] = dict(type="katago", tier=record["black_tier"])
+    else:
+        players["B"] = dict(type="deepseek", policy=record["condition"])
+    for color, network, elo in (("W", "network", "katago_elo"), ("B", "black_network", "black_elo")):
+        if network in record:
+            players[color]["network"] = record[network]
+        if elo in record:
+            players[color]["elo"] = record[elo]
+    return players
+
+
+def _players(record):
+    legacy = "players" not in record
+    raw = _legacy_players(record) if legacy else record["players"]
+    players = player_settings(raw)
+    if not legacy and record["matchup"] != matchup(players):
+        raise ValueError("The matchup disagrees with the player settings.")
+    # Early exports predate the Elo picker and may have only tier names.
+    rated = not legacy or "elo_pool" in record or any("elo" in p for p in raw.values())
+    has_network = any(p["type"] == "katago" for p in players.values())
+    if rated and record.get("elo_pool") != ("kata1" if has_network else None):
+        raise ValueError("Unexpected rating pool.")
+    for color, player in players.items():
+        katago = player["type"] == "katago"
+        if record[color] != ("KataGo" if katago else MODEL):
+            raise ValueError("The player name disagrees with the settings.")
+        if katago:
+            tier, data = player["tier"], raw[color]
+            if (rated or "network" in data) and data.get("network") != KATAGO_NETWORKS[tier].name:
+                raise ValueError("The network does not match the KataGo tier.")
+            if rated and data.get("elo") != RATINGS[tier]:
+                raise ValueError("The reference Elo does not match the KataGo network.")
+    return players
+
+
+def _templates(record, players):
+    """Recover only recognized prompt templates. SGF and early JSON may omit them."""
+    templates = {}
+    fields = {"size", "komi", "turn", "board", "moves", "legal", "output"}
+    for color, player in players.items():
+        if player["type"] != "deepseek":
+            continue
+        source = record["players"][color] if "players" in record else record
+        text = source.get("prompt_template")
+        if isinstance(text, str) and text.strip():
+            template = Template(text)
+            if template.is_valid() and fields.issuperset(template.get_identifiers()):
+                templates[color] = text
+    return templates
+
+
 def _validate(record, game):
-    policy, tier = record["condition"], record["katago_tier"]
-    selfplay = policy == "selfplay"
-    black_tier = record.get("black_tier") if selfplay else None
     if (record["board_size"] != 19 or record.get("komi", 7.5) != 7.5
             or record.get("rules", "tromp-taylor") != "tromp-taylor"
-            or record["B"] != ("KataGo" if selfplay else "deepseek-flash") or record["W"] != "KataGo"
-            or record["allow_pass"] is not False or policy not in ("direct", "note", "rag", "selfplay")
-            or tier not in KATAGO_NETWORKS or (selfplay and black_tier not in KATAGO_NETWORKS)):
-        raise ValueError("Expected a 19×19 DeepSeek vs KataGo or KataGo self-play record.")
-    # Older exports predate the Elo picker and may have only tier names.
-    rated = any(field in record for field in ("elo_pool", "katago_elo", "black_elo"))
-    if rated and record.get("elo_pool") != "kata1":
-        raise ValueError("Expected a kata1 reference rating.")
-    players = [(tier, "network", "katago_elo")]
-    if selfplay:
-        players.append((black_tier, "black_network", "black_elo"))
-    elif "black_elo" in record or "black_network" in record:
-        raise ValueError("DeepSeek has no KataGo network or reference rating.")
-    for level, network, elo in players:
-        if (rated or network in record) and record.get(network) != KATAGO_NETWORKS[level].name:
-            raise ValueError("The network does not match the KataGo tier.")
-        if rated and record.get(elo) != RATINGS[level]:
-            raise ValueError("The reference Elo does not match the KataGo network.")
+            or record["allow_pass"] is not False):
+        raise ValueError("Expected a 19×19 Go Notes study record.")
+    players = _players(record)
     moves = record["moves"]
     if not isinstance(moves, list):
         raise ValueError("Expected a list of moves.")
@@ -105,23 +161,25 @@ def _validate(record, game):
 
     # Rebuild even nested objects so unrelated fields never reach the replay UI.
     notes = []
-    expected = range(1, len(moves)+1, 2) if policy in ("note", "rag") else range(0)
+    expected = [(ply, color) for ply, (color, _) in enumerate(moves, 1)
+                if players[color].get("policy") in ("note", "rag")]
     entries = record.get("notes", [])
     if not isinstance(entries, list) or len(entries) != len(expected):
         raise ValueError("The notes do not match the prompt condition.")
-    for ply, entry in zip(expected, entries):
+    for (ply, color), entry in zip(expected, entries):
+        policy = players[color]["policy"]
         anchor, note = entry.get("anchor"), entry["note"]
         retrieval = entry["retrieval"]
         source, reason = retrieval["source_ply"], retrieval["reason"]
-        if (entry["ply"] != ply or entry["color"] != "B" or entry["move"] != moves[ply-1][1]
+        if (entry["ply"] != ply or entry["color"] != color or entry["move"] != moves[ply-1][1]
                 or not isinstance(note, str) or not 1 <= len(note) <= 480
                 or not isinstance(reason, str) or len(reason) > 512
                 or (anchor not in (None, "") and not _POINT.fullmatch(anchor))
-                or (ply == 1 and source is not None)
-                or (ply > 1 and (type(source) is not int or source not in range(1, ply, 2)))
-                or (policy == "note" and ply > 1 and source != ply-2)):
+                or (ply <= 2 and source is not None)
+                or (ply > 2 and (type(source) is not int or source not in range(ply-2, 0, -2)))
+                or (policy == "note" and ply > 2 and source != ply-2)):
             raise ValueError("Invalid note or retrieval source.")
-        notes.append(dict(ply=ply, color="B", move=entry["move"], anchor=anchor, note=note,
+        notes.append(dict(ply=ply, color=color, move=entry["move"], anchor=anchor, note=note,
                           retrieval=dict(source_ply=source, reason=reason)))
 
     readings = []
@@ -133,7 +191,7 @@ def _validate(record, game):
                 or not 0 <= values["black_win"] <= 1 or not 0 <= values["white_win"] <= 1):
             raise ValueError("Invalid referee reading.")
         readings.append(dict(ply=ply, **values))
-    return dict(moves=game.moves, condition=policy, katago_tier=tier, black_tier=black_tier,
+    return dict(moves=game.moves, players=players, templates=_templates(record, players),
                 move_limit=limit, result=result, notes=notes, referee_evaluations=readings)
 
 

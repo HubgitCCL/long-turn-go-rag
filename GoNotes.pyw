@@ -11,7 +11,7 @@ from tkinter import filedialog, messagebox, ttk
 from tkinter.scrolledtext import ScrolledText
 
 from gonotes import engine, experiment
-from gonotes.chart import EloChart, LEVELS
+from gonotes.chart import EloChart, LEVELS, DARK, MINT
 from gonotes.rules import Game, COLUMNS, result_text
 from gonotes.records import read_record
 
@@ -20,6 +20,8 @@ HOME = Path(os.getenv("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "G
 RUNS = HOME / "runs"
 STUDY_TIERS = ("Very weak", "Weak", "Medium", "Strong")
 MODES = {"direct": "Direct", "note": "Note", "rag": "RAG"}
+COLORS = {"B": "Black", "W": "White"}
+NAMES = {"deepseek": "DeepSeek", "katago": "KataGo"}
 PAPER, INK, MUTED, LINE = "#f5f5ef", "#172f2b", "#596e67", "#d9dfd6"
 JADE, RED, PALE = "#126451", "#bd4829", "#e0efe7"
 FONT = "Segoe UI"
@@ -41,7 +43,7 @@ class App:
         self.scale = min(1.1, (root.winfo_screenwidth()-42)/WIDTH,
                          (root.winfo_screenheight()-106)/HEIGHT)
         self.p = lambda x: round(x*self.scale)
-        root.title("Go Notes   ·   19×19 Go Prompt Study")
+        root.title("Go Notes 1.3   ·   19×19 Go Prompt Study")
         root.resizable(False, False)
         root.configure(bg=PAPER)
         self.c = tk.Canvas(root, width=self.p(WIDTH), height=self.p(HEIGHT),
@@ -180,7 +182,8 @@ class App:
         if not self.busy:
             data = next(r for r in self.study if r["condition"]==condition and r["katago_tier"]==tier)
             self.folder = None
-            self.load(data, self.ply if ply is None else ply, "Study replays")
+            players = {"B": dict(type="deepseek", policy=condition), "W": dict(type="katago", tier=tier)}
+            self.load(dict(data, players=players), self.ply if ply is None else ply, "Study replays")
 
     def load(self, data, ply, label):
         board = position(data["moves"])
@@ -190,7 +193,7 @@ class App:
         self.record, self.game, self.label = data, board, label
         self.ply = min(self.total, max(0, ply))
         self.message = ""
-        self.template = experiment.DEFAULT_PROMPT
+        self.templates = data.get("templates", {})
         self.draw()
 
     def pause(self):
@@ -234,13 +237,13 @@ class App:
         else:
             self.scroll.place(x=self.p(995), y=self.p(440), width=self.p(14), height=self.p(204))
 
-    def draw_notes(self, turn, note, source):
+    def draw_notes(self, turn, mode, note, source):
         n = self.notes
         n.configure(state="normal",cursor="arrow")
         n.delete("1.0","end")
         if not turn:
-            n.insert("end","Press Play or drag the timeline to inspect the board and the notes generated on each Black turn.")
-        elif self.record["condition"]=="direct":
+            n.insert("end","The prompt and any strategic notes appear here after the first DeepSeek move.")
+        elif mode=="direct":
             n.insert("end","Direct prompting\n\n","source")
             n.insert("end","The model chooses a move from the board, move history and legal placements. This condition reads and writes no strategic notes.")
         elif not note:
@@ -288,12 +291,14 @@ class App:
         self.c.delete("all")
         self.actions = []
         r, ply = self.record, self.ply
-        tier, mode = r["katago_tier"], r["condition"]
-        engines_only = mode == "selfplay"
+        players = r["players"]
+        networks = {spec["tier"] for spec in players.values() if spec["type"] == "katago"}
+        models = [c for c in COLORS if players[c]["type"] == "deepseek"]
         limit = r.get("move_limit", self.total)
         by_ply = {n["ply"]: n for n in r["notes"]}
-        black_turn = ply if ply%2 else max(0,ply-1)
-        note = by_ply.get(black_turn)
+        # In a mixed game, keep the last model turn visible after the engine replies.
+        turn = ply if ply and self.game.moves[ply-1][0] in models else max(0, ply-1)
+        note = by_ply.get(turn)
         source = by_ply.get((note or {}).get("retrieval",{}).get("source_ply"))
         self.source = source["ply"] if source else None
         self.c.create_image(self.p(48),self.p(41),image=self.icon)
@@ -307,7 +312,7 @@ class App:
             points = [(361+18*i, 56-31*engine.RATINGS[k]/14000) for i,k in enumerate(LEVELS)]
             self.c.create_line(*(self.p(v) for pt in points for v in pt), fill="#66edbd", width=2)
             for k, (x,y) in zip(LEVELS, points):
-                self.dot(x, y, 4 if k==tier else 3, "white" if k==tier else "#66edbd")
+                self.dot(x, y, 4 if k in networks else 3, "white" if k in networks else "#66edbd")
                 self.actions.append((x-9,14,x+9,68,lambda key=k:self.setup(key)))
             self.actions.append((220,14,505,68,self.setup))
         self.button(533,23,150,37,"Sources & licenses", self.licenses, "plain",size=13)
@@ -321,6 +326,7 @@ class App:
         cap = "No limit" if limit is None else ("1 move" if limit==1 else f"{limit} moves")
         self.text(1007,109,f"{cap}   /   7.5 komi",13,MUTED,False,"e")
         if self.label == "Study replays":
+            tier, mode = r["katago_tier"], r["condition"]
             for i,(key,name) in enumerate(MODES.items()):
                 self.button(656+119*i,135,113,37,name,lambda k=key:self.choose(k,tier),
                             "active" if key==mode else "paper")
@@ -332,21 +338,21 @@ class App:
                 self.text(x+42, 216, f"{engine.RATINGS[key]:,.1f}", 12, MUTED, False, "center")
                 self.actions.append((x,181,x+84,232,lambda t=key:self.choose(mode,t)))
         else:
-            black = "KataGo" if engines_only else "DeepSeek"
-            setting = f"{engine.RATINGS[r['black_tier']]:,.1f}" if engines_only else MODES[mode]
-            for dx,side,name in ((0,"Black",f"{black}  ·  {setting}"),
-                                 (182,"White",f"KataGo  ·  {engine.RATINGS[tier]:,.1f}")):
+            for dx, code in ((0, "B"), (182, "W")):
+                side, player = COLORS[code], players[code]
+                name = (f"DeepSeek  ·  {MODES[player['policy']]}" if code in models else
+                        f"KataGo  ·  {engine.RATINGS[player['tier']]:,.1f}")
                 self.text(656+dx,143,side,13,MUTED)
                 self.text(656+dx,165,name,15,INK,True)
             if self.busy:
-                self.text(656,209,"16 visits per move   /   Strong referee",13,JADE,True)
+                self.text(656,209,"Strong referee   /   Raw network estimate",13,JADE,True)
             else:
                 self.button(656,190,352,36,"Back to study replays",
                             lambda:self.choose(*self.last_replay), "light")
         self.rect(636,261,392,117,INK,15)
         ev = next((v for v in reversed(r["referee_evaluations"]) if v["ply"] == ply),None)
-        self.text(656,286,"Black   ·   KataGo" if engines_only else "Black   ·   DeepSeek Flash",14,"#ffffff",True)
-        self.text(1008,286,"KataGo   ·   White",14,"#ffffff",True,"e")
+        self.text(656,286,f"Black   ·   {NAMES[players['B']['type']]}",14,"#ffffff",True)
+        self.text(1008,286,f"{NAMES[players['W']['type']]}   ·   White",14,"#ffffff",True,"e")
         self.rect(656,310,352,7,"#e7ebe5" if ev else "#415955",3)
         if ev:
             self.rect(656,310,max(1,352*ev["black_win"]),7,"#63d6ae",3)
@@ -357,12 +363,18 @@ class App:
         else:
             self.text(656,345,"No referee estimate for this position.",13,"#d7eee6")
         self.rect(636,392,392,282,"white",15)
-        if engines_only:
+        if not models:
             self.draw_engine_moves()
         else:
-            self.text(656,415,"Strategic notes" if ply%2 else "Last Black turn",15,INK,True)
-            self.button(898,400,111,29,"View prompt",self.preview,"light",size=13)
-            self.draw_notes(black_turn, note, source)
+            color = self.game.moves[turn-1][0] if turn else models[0]
+            policy = players[color]["policy"]
+            caption = f"{COLORS[color]}  ·  {MODES[policy]}"
+            if turn:
+                caption += f"  ·  Move {turn}"
+            self.text(656,415,caption,15,INK,True)
+            self.button(898,400,111,29,"View prompt",lambda:self.preview(turn, color),
+                        "light",not turn,13)
+            self.draw_notes(turn, policy, note, source)
         self.button(28,697,42,42,"‹",lambda:self.seek(ply-1),"",self.busy or not ply,23)
         self.button(77,697,44,42,"Ⅱ" if self.timer else "▶",self.toggle,"active",self.busy or not self.total,15)
         self.button(128,697,42,42,"›",lambda:self.seek(ply+1),"",self.busy or ply==self.total,23)
@@ -438,17 +450,18 @@ class App:
         selector.bind("<<ComboboxSelected>>", show)
         show()
 
-    def preview(self):
-        # Rebuild the first request for Black from the board *before* that move.
-        turn = max(1, self.ply if self.ply%2 else self.ply-1)
+    def preview(self, turn, color):
+        # Rebuild the first request from the position before this player's move.
         before = position(self.game.moves[:turn-1])
-        earlier = [n for n in self.record["notes"] if n["ply"] < turn]
-        mode = self.record["condition"]
+        earlier = [n for n in self.record["notes"] if n["ply"] < turn and n["color"] == color]
+        mode = self.record["players"][color]["policy"]
         source = experiment.select_note(before,earlier,mode)[0] if mode!="direct" else None
-        text = experiment.render_prompt(before,self.template,before.legal_moves(),mode,source)
-        w = self.dialog(f"Move {turn}   ·   {MODES[mode]}   ·   Prompt preview")
-        tip = ("Reconstructed from the default template. Retry messages are omitted." if self.label=="Local replay" else
-               "First prompt for this Black turn, rebuilt from the prior position and notes.")
+        template = self.templates.get(color, experiment.DEFAULT_PROMPT)
+        text = experiment.render_prompt(before,template,before.legal_moves(),mode,source)
+        w = self.dialog(f"Move {turn}   ·   {COLORS[color]}   ·   {MODES[mode]}   ·   Prompt preview")
+        tip = ("Reconstructed from the default template. Retry messages are omitted."
+               if self.label == "Local replay" and color not in self.templates else
+               f"First prompt for {COLORS[color]}, rebuilt from the prior position and that side's notes.")
         tk.Label(w,text=tip,bg=PAPER,fg=INK,font=self.font(14)).pack(anchor="w",padx=18,pady=12)
         box = ScrolledText(w,width=78,height=29,wrap="word",relief="flat",font=self.font(14,family="Consolas"),
                            padx=10,pady=10,fg=INK)
@@ -459,7 +472,7 @@ class App:
     def setup(self, selected=None):
         if self.busy:
             return
-        w = self.dialog("New experiment   ·   19×19")
+        w = self.dialog("New experiment   ·   19×19   ·   Go Notes 1.3")
         w.resizable(False, False)
         p = self.p
         width, height = 1010, 650
@@ -478,17 +491,25 @@ class App:
                                   bg=parent["bg"], fg=color, font=self.font(size, bold)),
                          x, y, width, height)
 
-        mode = self.record["condition"]
-        match = tk.StringVar(w, "selfplay" if mode=="selfplay" else "model")
+        players = self.record["players"]
+        kinds = {c: tk.StringVar(w, players[c]["type"]) for c in COLORS}
+        # Clicking a point in the home chart targets the current KataGo color.
+        picked = "B" if players["W"]["type"] == "deepseek" and players["B"]["type"] == "katago" else "W"
+        if selected:
+            kinds[picked].set("katago")
+
         label(w, "New experiment", 22, 12, 270, 44, 25, True)
-        label(w, "19 × 19     /     7.5 komi     /     16 visits per KataGo move", 24, 51, 407, 24, 13, False, MUTED)
-        choices = []
-        for i, (value, title) in enumerate((("model","DeepSeek vs KataGo"), ("selfplay","KataGo vs KataGo"))):
-            button = tk.Radiobutton(w, name=value, text=title, variable=match, value=value,
-                                    indicatoron=False, selectcolor=JADE, bd=0, highlightthickness=0,
-                                    activebackground=PALE, activeforeground=INK, font=self.font(14, True),
-                                    relief="flat", overrelief="flat", cursor="hand2")
-            choices.append(place(button, 562+i*216, 24, 210, 43))
+        label(w, "19 × 19     /     7.5 komi     /     Strong referee", 24, 51, 325, 24, 13, False, MUTED)
+        choices = {}
+        for x, color in ((380, "B"), (698, "W")):
+            label(w, COLORS[color], x, 24, 62, 43, 15, True)
+            for i, (value, title) in enumerate(NAMES.items()):
+                button = tk.Radiobutton(w, name=f"{color.lower()}_{value}", text=title,
+                                        variable=kinds[color], value=value, indicatoron=False,
+                                        selectcolor=JADE, bd=0, highlightthickness=0,
+                                        activebackground=PALE, activeforeground=INK, font=self.font(14, True),
+                                        relief="flat", overrelief="flat", cursor="hand2", command=lambda: switch())
+                choices[color, value] = place(button, x+60+i*119, 24, 112, 43)
 
         form = place(tk.Frame(w, bg="white"), 686, 90, 302, 520)
         previous = self.record.get("move_limit", experiment.DEFAULT_MOVE_LIMIT)
@@ -502,20 +523,40 @@ class App:
                              cursor="hand2"), 155, 46, 120, 32)
         detail = label(form, "", 16, 82, 275, 25, 13, False, MUTED)
         place(tk.Frame(form, bg=LINE), 16, 116, 270, 1)
-        model_fields = tk.Frame(form, bg="white")
-        label(model_fields, "Black prompt", 0, 0, 144, 32, 14, True)
-        policy = place(ttk.Combobox(model_fields, name="policy", state="readonly",
-                                    values=list(MODES.values()), font=self.font(14)), 149, 0, 121, 32)
-        policy.set(MODES.get(mode, "RAG"))
-        label(model_fields, "DeepSeek API key", 0, 42, bold=True)
-        key = place(ttk.Entry(model_fields, name="key", show="●", font=self.font(14)), 0, 70, 270, 31)
-        label(model_fields, "Prompt template", 0, 111, bold=True)
-        editor = ScrolledText(model_fields, wrap="word", font=self.font(13, family="Consolas"),
-                              bd=0, padx=p(8), pady=p(6), fg=INK, bg=PAPER)
-        place(editor, 0, 141, 270, 128)
-        editor.insert("1.0", experiment.DEFAULT_PROMPT)
-        label(model_fields, "High reasoning effort. Up to three paid\nrequests per Black move.",
-              0, 277, 270, 45, 13, False, MUTED)
+        api = tk.Frame(form, bg="white")
+        key_label = label(api, "DeepSeek API key", 0, 0, 270, 22, 14, True)
+        key = place(ttk.Entry(api, name="key", show="●", font=self.font(14)), 0, 28, 270, 31)
+        key.insert(0, os.environ.get("DEEPSEEK_API_KEY", ""))
+        price = label(form, "", 16, 403, 272, 48, 13, False, MUTED)
+
+        dual = tk.Frame(w, bg=DARK)
+        label(dual, "DeepSeek vs DeepSeek", 22, 14, 370, 40, 22, True, "white")
+        label(dual, "Compare two prompt strategies on the same board.", 23, 53, 460, 24, 14, False, MINT)
+        place(tk.Button(dual, name="swap", text="⇄  Swap sides", command=lambda: swap(),
+                        fg="white", bg="#1c4246", activeforeground="white", activebackground=JADE,
+                        font=self.font(14,True), bd=0, cursor="hand2"), 493, 25, 134, 36)
+        dual_info = tk.Frame(form, bg="white")
+        label(dual_info, "Separate histories", 0, 0, 270, 26, 15, True)
+        label(dual_info, "Both sides see the same board and\nmoves. Each side has its own prompt,\nstrategy and notes.",
+              0, 30, 270, 65, 13, False, MUTED)
+        label(dual_info, "KataGo referee", 0, 108, 270, 26, 15, True)
+        label(dual_info, "Evaluates each move locally. Neither\nplayer sees its estimates.",
+              0, 136, 270, 48, 13, False, MUTED)
+
+        # The same prompt editors move between the side panel and the two-column view.
+        fields, policies, editors = {}, {}, {}
+        for color in COLORS:
+            pane = fields[color] = tk.Frame(w, name=f"{color.lower()}_prompt", bg="white")
+            label(pane, f"{COLORS[color]} prompt", 0, 0, 144, 32, 14, True)
+            policies[color] = place(ttk.Combobox(pane, name="policy", state="readonly",
+                                                 values=list(MODES.values()), font=self.font(14)),
+                                    149, 0, 121, 32)
+            policies[color].set(MODES.get(players[color].get("policy"), "RAG"))
+            label(pane, "Prompt template", 0, 40, 265, 24, 13, False, MUTED)
+            editor = ScrolledText(pane, wrap="word", font=self.font(13, family="Consolas"),
+                                  bd=0, padx=p(8), pady=p(6), fg=INK, bg=PAPER, undo=True)
+            editor.insert("1.0", self.templates.get(color, experiment.DEFAULT_PROMPT))
+            editors[color] = editor
 
         local_fields = tk.Frame(form, bg="white")
         label(local_fields, "Rating difference", 0, 0, bold=True)
@@ -528,8 +569,7 @@ class App:
         label(local_fields, "Local comparison", 0, 235, bold=True)
         label(local_fields, "Two independent KataGo engines.\nNo API key or usage fees.",
               0, 261, 270, 50, 13, False, MUTED)
-        label(w, "Reference Elo from the kata1 pool. The Strong referee uses 16 visits.",
-              24, 612, 420, 29, 13, False, MUTED)
+        context = label(w, "", 24, 612, 430, 29, 13, False, MUTED)
         footer = label(w, "", 459, 612, 530, 29, 13, False, MUTED)
 
         def update_selection():
@@ -537,15 +577,30 @@ class App:
             gap.configure(text=f"{abs(delta):,.1f} Elo")
             higher.configure(text="Same network on both sides" if delta == 0 else
                              f"{'Black' if delta > 0 else 'White'} has the higher rating")
-            heavy = any(engine.TARGETS[k] >= 12000 for k in
-                        ([chart.black, chart.white] if chart.local else [chart.white]))
+            heavy = any(engine.TARGETS[getattr(chart, side)] >= 12000 for side in chart.enabled)
             note = ("Large networks can take tens of seconds per move on CPU." if heavy else
                     "Missing engine files and weights download on start.")
             footer.configure(text=note, fg=RED if heavy else MUTED)
 
-        chart = EloChart(w, self.scale, selected or self.record["katago_tier"],
-                         self.record.get("black_tier") or "Medium", update_selection)
-        place(chart, 22, 90, chart.WIDTH, chart.HEIGHT)
+        def swap():
+            black, white = kinds["B"].get(), kinds["W"].get()
+            kinds["B"].set(white)
+            kinds["W"].set(black)
+            chart.black, chart.white = chart.white, chart.black
+            black, white = policies["B"].get(), policies["W"].get()
+            policies["B"].set(white)
+            policies["W"].set(black)
+            old = {c: editor.get("1.0", "end-1c") for c, editor in editors.items()}
+            for c, other in (("B", "W"), ("W", "B")):
+                editors[c].delete("1.0", "end")
+                editors[c].insert("1.0", old[other])
+                editors[c].edit_reset()
+            switch()
+
+        tiers = {"B": players["B"].get("tier", "Medium"), "W": players["W"].get("tier", "Elo 2k")}
+        if selected:
+            tiers[picked] = selected
+        chart = EloChart(w, self.scale, tiers["W"], tiers["B"], update_selection, swap)
 
         def start():
             count = None
@@ -559,30 +614,33 @@ class App:
                     messagebox.showerror("Invalid move limit","Enter a positive whole number or select No limit.",parent=w)
                     limit.focus_set()
                     return
-            if match.get()=="selfplay":
-                params = ("selfplay",chart.white,"",None)
-                black_tier = chart.black
-            else:
-                api_key = key.get().strip()
-                prompt = editor.get("1.0","end-1c")
-                condition = list(MODES)[policy.current()]
-                if not api_key or api_key in prompt or not api_key.isascii() or not api_key.isprintable():
-                    messagebox.showerror("Cannot start","Enter a valid API key and keep it out of the prompt template.",parent=w)
+            specs, templates = {}, {}
+            for c, side in COLORS.items():
+                if kinds[c].get() == "katago":
+                    specs[c] = dict(type="katago", tier=getattr(chart, side.lower()))
+                else:
+                    specs[c] = dict(type="deepseek", policy=list(MODES)[policies[c].current()])
+                    templates[c] = editors[c].get("1.0", "end-1c")
+            api_key = key.get().strip() if templates else ""
+            if templates:
+                if not api_key or not api_key.isascii() or not api_key.isprintable() or any(
+                        api_key in text for text in templates.values()):
+                    messagebox.showerror("Cannot start", "Enter a valid key and keep it out of all prompts.", parent=w)
                     return
-                try:
-                    initial = Game()
-                    experiment.render_prompt(initial,prompt,initial.legal_moves(),condition)
-                except (KeyError,ValueError):
-                    messagebox.showerror("Invalid template","Check the prompt and its template variables.",parent=w)
-                    return
+                initial = Game()
+                for c, text in templates.items():
+                    try:
+                        experiment.render_prompt(initial, text, initial.legal_moves(), specs[c]["policy"])
+                    except (KeyError, ValueError):
+                        messagebox.showerror("Invalid template", f"Check the {COLORS[c]} prompt and its variables.", parent=w)
+                        editors[c].focus_set()
+                        return
                 if count is None and not messagebox.askokcancel("No move limit",
                         "Paid API calls will continue until you stop the run or no legal placement remains. Continue?",
-                        parent=w,default="cancel"):
+                        parent=w, default="cancel"):
                     return
-                params = (condition,chart.white,api_key,prompt)
-                black_tier = None
             w.destroy()
-            self.start(*params,move_limit=count,black_tier=black_tier)
+            self.start(specs, api_key, templates, move_limit=count)
 
         go = tk.Button(form, name="start", command=start, fg="white", bg=JADE, activebackground=INK,
                        activeforeground="white", font=self.font(15,True), bd=0, cursor="hand2")
@@ -593,35 +651,53 @@ class App:
             detail.configure(text="Until stopped or no move is legal." if unlimited.get()
                              else "Both sides combined. Type any count.")
 
-        def switch(*_):
-            local = match.get()=="selfplay"
-            for button in choices:
-                button.configure(bg="white", fg="white" if button.cget("value")==match.get() else INK)
-            if local:
-                model_fields.place_forget()
+        for x in (20, 335):
+            place(tk.Frame(dual, bg="white"), x, 94, 295, 404)
+
+        def switch():
+            models = [c for c in COLORS if kinds[c].get() == "deepseek"]
+            for (color, value), button in choices.items():
+                button.configure(bg="white", fg="white" if kinds[color].get() == value else INK)
+            for panel in (local_fields, api, dual_info, dual, chart, *fields.values()):
+                panel.place_forget()
+            if len(models) == 2:
+                place(dual, 22, 90, 650, 520)
+                place(dual_info, 16, 207, 270, 188)
+                context.configure(text="DeepSeek Flash on both sides. KataGo evaluates each position.")
+                footer.configure(text="Only the local KataGo referee needs engine files.", fg=MUTED)
+            else:
+                place(chart, 22, 90, chart.WIDTH, chart.HEIGHT)
+                chart.set_sides(side.lower() for c, side in COLORS.items() if c not in models)
+                context.configure(text="Reference Elo from the kata1 pool. KataGo uses 16 visits per move.")
+                chart.focus_set()
+            if not models:
                 place(local_fields, 16, 131, 271, 321)
+                price.configure(text="")
                 go.configure(text="Start KataGo vs KataGo")
             else:
-                local_fields.place_forget()
-                if not key.get():
-                    key.insert(0, os.environ.get("DEEPSEEK_API_KEY", ""))
-                place(model_fields, 16, 131, 271, 321)
+                place(api, 16, 131, 271, 61)
+                both = len(models) == 2
+                key_label.configure(text="Shared DeepSeek API key" if both else "DeepSeek API key")
+                for c in models:
+                    if both:
+                        place(fields[c], 54 if c == "B" else 369, 199, 271, 381)
+                        place(editors[c], 0, 70, 270, 310)
+                    else:
+                        place(fields[c], 702, 296, 271, 190)
+                        place(editors[c], 0, 70, 270, 119)
+                    fields[c].lift()
+                billed = "every move" if both else f"each {COLORS[models[0]]} move"
+                price.configure(text=f"Up to three paid requests for\n{billed}. High reasoning effort.")
                 go.configure(text="Start run with paid API calls")
-            chart.set_mode(local)
-            chart.focus_set()
 
-        match.trace_add("write", switch)
         unlimited.trace_add("write", show_limit)
         show_limit()
         switch()
-        w.after_idle(chart.focus_set)
 
-    def start(self, mode, tier, key, prompt, *, move_limit=experiment.DEFAULT_MOVE_LIMIT, black_tier=None):
-        local = mode == "selfplay"
-        self.load(dict(condition=mode, katago_tier=tier, moves=[], notes=[], move_limit=move_limit,
-                       black_tier=black_tier, result=None,
+    def start(self, players, key, templates, *, move_limit=experiment.DEFAULT_MOVE_LIMIT):
+        self.load(dict(players=players, moves=[], notes=[], move_limit=move_limit, result=None,
                        referee_evaluations=[]),0,"Live experiment")
-        self.template = prompt
+        self.templates = templates
         self.busy = True
         self.stop = threading.Event()
         events, stop = queue.Queue(), self.stop
@@ -631,20 +707,25 @@ class App:
 
         def worker():
             try:
-                required = (tier, "Strong", black_tier) if local else (tier, "Strong")
+                required = {"Strong"} | {p["tier"] for p in players.values() if p["type"] == "katago"}
                 if not engine.installed(required):
                     events.put(("install", None))
                     engine.install(required)
                 if stop.is_set():
                     raise InterruptedError
-                reason = experiment.play(folder,key,mode,tier,events.put,stop,template=prompt,
-                                         move_limit=move_limit,black_tier=black_tier)
+                reason = experiment.play(folder, key, players, events.put, stop,
+                                         templates=templates, move_limit=move_limit)
                 events.put(("complete",reason))
             except InterruptedError:
                 events.put(("finished","Run stopped."))
             except Exception as exc:
                 text = str(exc).replace(key, "[hidden]") if key else str(exc)
                 events.put(("error",text[:300] or "Check the connection, API settings and engine."))
+
+        def waiting():
+            color = self.game.to_move
+            name = NAMES[players[color]["type"]]
+            return f"Waiting for {name} to play {COLORS[color]}…"
 
         def poll():
             changed = False
@@ -655,8 +736,7 @@ class App:
                     self.game.play(value[1])
                     self.record["moves"].append(value)
                     self.ply = self.total
-                    self.message = ("Waiting for DeepSeek…" if not local and self.ply%2==0
-                                    else "KataGo is calculating the next move…")
+                    self.message = waiting()
                 elif kind=="referee":
                     self.record["referee_evaluations"].append(value)
                 elif kind=="note":
@@ -666,7 +746,7 @@ class App:
                 elif kind=="started":
                     self.message = "Loading the selected networks and the referee…"
                 elif kind=="ready":
-                    self.message = "KataGo is calculating the first move…" if local else "Requesting the first move…"
+                    self.message = waiting()
                 elif kind=="retry":
                     self.message = "The response failed validation. Retrying…"
                 else:
@@ -697,7 +777,7 @@ class App:
     def close(self):
         if self.busy:
             warning = "Stop the run and exit? Completed moves are saved."
-            if self.record["condition"] != "selfplay":
+            if any(p["type"] == "deepseek" for p in self.record["players"].values()):
                 warning += " Pending API requests may still incur charges."
             if not messagebox.askokcancel("Quit",warning):
                 return

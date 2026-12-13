@@ -84,7 +84,8 @@ provided API key and are subject to the provider's terms and charges.
 https://api-docs.deepseek.com/
 https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html
 
-The study retrieves earlier notes using board positions and group liberties.
+Each DeepSeek player retrieves only its own earlier notes. The RAG policy
+uses the opposing move, board positions and group liberties.
 The following paper provides background on retrieval-augmented generation.
 Patrick Lewis et al. (2020). Retrieval-Augmented Generation for
 Knowledge-Intensive NLP Tasks. NeurIPS 33.

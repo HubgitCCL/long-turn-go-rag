@@ -4,7 +4,7 @@
 
 [Download Go Notes for Windows x64](https://github.com/HubgitCCL/long-turn-go-rag/releases/latest/download/GoNotes.exe) · [Sources and licenses](notices/SOURCES.txt) · [BibTeX](notices/references.bib)
 
-Go Notes is a **19×19 prompt engineering study**. Compare three ways of giving DeepSeek Flash context against KataGo, or run **KataGo vs KataGo** as a local baseline.
+Go Notes is a **19×19 prompt engineering study**. Assign DeepSeek Flash or KataGo to each color. Compare two prompting strategies head to head, test DeepSeek as Black or White against the same KataGo network, or run a local KataGo baseline.
 
 ## Open the study
 
@@ -14,17 +14,17 @@ The first view shows **move 27** in the RAG run against Weak KataGo. White just 
 
 - Switch the strategy or KataGo strength to compare recorded runs at the same move number.
 - Press **Space** to play or pause. Use the arrow keys or drag the timeline to step through positions.
-- Choose **Open replay** for a `game.json` or `game.sgf` exported by this study. The prompt preview for imported games uses the default template.
+- Choose **Open replay** for a `game.json` or `game.sgf` exported by this study. **View prompt** reconstructs the latest DeepSeek turn at the displayed position. JSON replays use the saved template for that color when available. SGF replays use the default template.
 
 ## What changes between conditions
 
 | Condition | Context beyond the board, history and legal moves |
 |---|---|
 | **Direct** | No strategic note. |
-| **Note** | The latest note Black wrote, when available. |
-| **RAG** | One earlier note selected using White’s last placement. |
+| **Note** | The latest note this player wrote, when available. |
+| **RAG** | One of this player’s earlier notes, selected using the opponent’s last placement. |
 
-RAG first looks for notes anchored to a group that White just captured or deprived of liberties. Otherwise it chooses the closest anchor by Manhattan distance. The newest note wins ties and serves as the fallback if no anchor is available. The referee's evaluations stay out of the prompt.
+RAG first looks for notes anchored to a group that the opponent just captured or deprived of liberties. Otherwise it chooses the closest anchor by Manhattan distance. The newest note wins ties and serves as the fallback if no anchor is available. Each player sees the board and move history. The other side’s notes and the referee’s evaluations stay out of the prompt.
 
 The 12 built-in records are the original study checkpoints. In each, DeepSeek Flash played Black and KataGo played White. Each recording ends at 50 moves, 25 per side, without assigning a winner. New experiments have an adjustable move limit.
 
@@ -32,18 +32,24 @@ In the four RAG runs, Black retrieved a note older than its latest one on **61 o
 
 ## Run a new experiment
 
-Select **New experiment**, or click a point on the small **KataGo Elo** chart to preselect White. The large chart opens before any engine download or API request.
+Select **New experiment**. Use the **Black** and **White** controls at the top to assign each color independently. Black moves first.
 
-| Mode | Settings | API usage |
+| Black | White | What to configure |
 |---|---|---|
-| **KataGo vs KataGo** | Select a strength independently for Black and White. The two engines share the same board history. | Runs locally. No key or model API calls. |
-| **DeepSeek vs KataGo** | Choose Direct, Note or RAG for Black and a KataGo strength for White. Review the prompt template and enter a DeepSeek key or set `DEEPSEEK_API_KEY` before launch. | **Paid API calls** with high reasoning effort, strict tool calls and up to three attempts per Black move. |
+| DeepSeek | KataGo | Choose Black’s prompt strategy and White’s network. |
+| KataGo | DeepSeek | Choose Black’s network and White’s prompt strategy. |
+| DeepSeek | DeepSeek | Set a strategy and template for each side. **Swap sides** exchanges both configurations. |
+| KataGo | KataGo | Set two networks independently. Both engines run locally without an API key. |
+
+For a color comparison, run **DeepSeek vs KataGo**, then open **New experiment** and click the center arrows. The same network, strategy and prompt move to the opposite colors.
+
+For **DeepSeek vs DeepSeek**, try **Direct** on Black and **RAG** on White. Each side maintains its own history. Both use a single API key, entered in the dialog or supplied through `DEEPSEEK_API_KEY`. **Every DeepSeek turn can incur charges**, including both colors in this matchup. Go Notes uses high reasoning effort and strict tool calls, with up to three attempts per DeepSeek move.
 
 ### Choose a network on the chart
 
-Click a point to set White. In **KataGo vs KataGo**, select **Black** or **White** above the line, then click any point. The center arrows swap the two networks. Both sides can use the same model. The right panel shows the absolute difference in reference Elo.
+Click a point to set the KataGo player’s network. With two KataGo players, select **Black** or **White** above the line before picking a point. Both sides can use the same network. The right panel shows the absolute difference in reference Elo. With two DeepSeek players, side-by-side prompt editors replace the chart. The Strong referee still evaluates each position locally.
 
-Hover over a point to inspect the checkpoint ID, rating uncertainty, game count, file size and cache status. With the chart focused, use the left and right arrows to change the model. In local mode, **B** selects Black, **W** selects White and **S** swaps them.
+Hover over a point to inspect the checkpoint ID, rating uncertainty, game count, file size and cache status. With the chart focused, use the left and right arrows to change the model. **S** swaps sides. With two KataGo players, **B** selects Black and **W** selects White.
 
 ![Eight KataGo checkpoints, with reference Elo from 481.4 through 14,000.2 and their full identifiers](docs/katago-elo.png)
 
@@ -57,11 +63,11 @@ The original **Weak** replays retain their 1,851.6 checkpoint. Opening a new exp
 
 **No limit** removes the move cap. The run continues until you select **Stop run** or the next side has no legal placement. With passing disabled and positional superko enforced, a natural finish uses Tromp–Taylor area scoring with 7.5 komi. Unlimited DeepSeek runs can accumulate charges. Stopping waits for the current request to finish.
 
-Each experiment starts from an empty 19×19 board. KataGo uses at most 16 visits per move. A separate instance of the original **Strong** network (9,971.0) evaluates each position, even when a player has a higher rating.
+Each experiment starts from an empty 19×19 board. A KataGo player uses at most 16 visits per move. The separate referee uses the original **Strong** network (9,971.0) for a raw network evaluation (`kata-raw-nn`) after each placement, even when a player has a higher rating.
 
 The Windows x64 engine requires AVX2. Go Notes downloads missing files for KataGo v1.16.4, the selected players and the referee, then verifies them against pinned SHA-256 hashes. The **12k** and **14k** networks are about 114 MB and 271 MB respectively. On a CPU, their moves can take tens of seconds each.
 
-**Run files** opens local records under `%LOCALAPPDATA%\GoNotes\runs`. New JSON and SGF replays retain the move limit, network filenames and reference Elo for each KataGo player. DeepSeek runs also save API logs that can contain prompts, model replies and usage details. Go Notes does not save the API key.
+**Run files** opens local records under `%LOCALAPPDATA%\GoNotes\runs`. New JSON and SGF replays retain the move limit, player assignments, DeepSeek strategies, notes and each KataGo player’s network filename and reference Elo. JSON also stores the DeepSeek prompt templates. Local API logs can contain prompts, model replies and usage details. Go Notes does not save the API key.
 
 ## Source and attribution
 

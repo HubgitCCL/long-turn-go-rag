@@ -17,15 +17,15 @@ class EloChart(tk.Canvas):
     WIDTH, HEIGHT = 650, 520
     X0, DX, FLOOR = 77, 75, 373
 
-    def __init__(self, parent, scale, white, black, changed):
+    def __init__(self, parent, scale, white, black, changed, swap):
         self.scale = scale
         self.p = lambda v: round(v * scale)
         super().__init__(parent, name="chart", width=self.p(self.WIDTH), height=self.p(self.HEIGHT),
                          bg=DARK, highlightthickness=0, bd=0, takefocus=True)
         self.white, self.black = closest(white), closest(black)
-        self.local, self.side, self.hover = False, "white", None
+        self.enabled, self.side, self.hover = {"white"}, "white", None
         self.pulse = None
-        self.changed = changed
+        self.changed, self.swap = changed, swap
         self.bind("<Motion>", self.motion)
         self.bind("<Leave>", lambda _: self.preview(None))
         self.bind("<Button-1>", self.pick)
@@ -33,9 +33,10 @@ class EloChart(tk.Canvas):
             self.bind(f"<{key}>", self.navigate)
         self.draw()
 
-    def set_mode(self, local):
-        self.local = local
-        self.select("white")
+    def set_sides(self, sides):
+        """Only KataGo players receive a reference rating or a chart marker."""
+        self.enabled = set(sides)
+        self.select(self.side if self.side in self.enabled else next(iter(self.enabled)))
 
     def destroy(self):
         if self.pulse is not None:
@@ -48,15 +49,18 @@ class EloChart(tk.Canvas):
 
     def select(self, action):
         if action == "swap":
-            self.black, self.white = self.white, self.black
+            self.swap()
+            self.highlight(0)
+            return
         elif action in ("black", "white"):
-            self.side = action
+            if action in self.enabled:
+                self.side = action
         else:
             setattr(self, self.side, action)
         self.hover = None
         self.draw()
         self.changed()
-        if action in LEVELS or action == "swap":
+        if action in LEVELS:
             self.highlight(0)
 
     def highlight(self, frame):
@@ -76,18 +80,18 @@ class EloChart(tk.Canvas):
             i = LEVELS.index(self.current) + (1 if key == "Right" else -1)
             i = {"Home": 0, "End": len(LEVELS)-1}.get(key, i)
             self.select(LEVELS[max(0, min(len(LEVELS)-1, i))])
-        elif self.local:
+        else:
             self.select("swap" if key == "s" else "black" if key in ("Up", "b") else "white")
         return "break"
 
     def hit(self, event):
         x, y = event.x / self.scale, event.y / self.scale
         if 64 <= y <= 138:
-            if 352 <= x <= 626:
+            if "white" in self.enabled and 352 <= x <= 626:
                 return "white"
-            if self.local and 24 <= x <= 298:
+            if "black" in self.enabled and 24 <= x <= 298:
                 return "black"
-            if self.local and 305 <= x <= 345 and 81 <= y <= 121:
+            if 305 <= x <= 345 and 81 <= y <= 121:
                 return "swap"
         i = round((x - self.X0) / self.DX)
         if 158 <= y <= 414 and 0 <= i < len(LEVELS):
@@ -149,13 +153,12 @@ class EloChart(tk.Canvas):
         self.text(24, 32, "KataGo network Elo", 22, TEXT, True)
         self.text(625, 32, f"Click a point to set {self.side.title()}", 14,
                   GOLD if self.side == "black" else MINT, True, "e")
-        self.card(24, "black", self.black if self.local else None, GOLD)
-        self.card(352, "white", self.white, MINT)
-        if self.local:
-            self.dot(325, 101, 18, "#1d3d43")
-            self.text(325, 100, "⇄", 23, TEXT, False, "center", "Segoe UI Symbol")
-        else:
-            self.text(325, 101, "vs", 14, DIM, True, "center")
+        black_tier = self.black if "black" in self.enabled else None
+        white_tier = self.white if "white" in self.enabled else None
+        self.card(24, "black", black_tier, GOLD)
+        self.card(352, "white", white_tier, MINT)
+        self.dot(325, 101, 18, "#1d3d43")
+        self.text(325, 100, "⇄", 23, TEXT, False, "center", "Segoe UI Symbol")
 
         def height(elo):
             return self.FLOOR - 179 * elo / 14000
@@ -177,7 +180,7 @@ class EloChart(tk.Canvas):
             self.text(42, y, f"{elo//1000}k" if elo else "0", 12, DIM, False, "e")
             self.line((54,y,624,y), RULE if elo else "#3a565b")
         for k, (x,y) in zip(LEVELS, points):
-            color = MINT if k == self.white else GOLD if self.local and k == self.black else DIM
+            color = MINT if k == white_tier else GOLD if k == black_tier else DIM
             self.line((x,y,x,self.FLOOR), color if k == self.hover or color != DIM else "#31545a",
                       dash=(3, 4))
             target = engine.TARGETS[k]
@@ -186,7 +189,7 @@ class EloChart(tk.Canvas):
         for width, color in ((10,"#144344"), (6,"#21635b"), (3,MINT)):
             self.line(curve, color, width, joinstyle="round", capstyle="round")
         for k, (x,y) in zip(LEVELS, points):
-            white, black = k == self.white, self.local and k == self.black
+            white, black = k == white_tier, k == black_tier
             color = MINT if white else GOLD if black else TEXT
             if white or black:
                 self.dot(x, y, 14, "#164941" if white else "#53402b", GOLD if black else MINT, 2)
