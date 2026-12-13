@@ -1,0 +1,68 @@
+19x19 Go prompt-engineering study
+================================
+
+Rules and sources
+-----------------
+gonotes/rules.py adapts the Tromp-Taylor rules from GoBench. The study
+disables passing. See GoBench-LICENSE.txt for the MIT terms.
+https://github.com/RolandGao/gobench/blob/4ca8e9aa78c3fc5ca5ad3c8818edd1ee824b8c57/go_trainer/rules.py
+
+Roland Gao (2026). GoBench: Evaluating LLMs on the Game of Go.
+https://rolandgao.com/papers/gobench/
+
+Windows application
+-------------------
+CPython 3.12.16 and its standard library use the PSF License, version 2,
+and the additional terms in Python-LICENSE.txt.
+https://docs.python.org/3.12/license.html
+
+Tcl and Tk 8.6.15 provide the interface. Their BSD-style terms appear in
+Tcl-LICENSE.txt and Tk-LICENSE.txt. The runtime also uses OpenSSL 3.5.9
+(Apache-2.0) and zlib. Separate notices cover these libraries, Expat and
+libffi. The zlib 1.3.1 and 1.2.13 license texts are identical.
+
+PyInstaller 6.22.3 packages the application. PyInstaller-COPYING.txt
+includes the GPL v2 or later, the exception for the unmodified bootloader
+and related files, and the terms for runtime hooks.
+https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/COPYING.txt
+
+KataGo engine and networks
+--------------------------
+gonotes/engine.py connects the study to KataGo 1.16.4 for Windows x64
+with the Eigen AVX2 backend. KataGo-LICENSE.txt contains the MIT notice
+and references to separately licensed components.
+https://github.com/lightvector/KataGo/releases/tag/v1.16.4
+
+David J. Wu (2019). Accelerating Self-Play Learning in Go.
+https://doi.org/10.48550/arXiv.1902.10565
+
+The four networks below came from the g170 run. Jane Street and David J. Wu
+dedicated that run to the public domain under CC0 1.0. See g170-LICENSE.txt.
+The network directory lists these checkpoints under their later kata1 names.
+
+    kata1-b6c96-s1248000-d550347.txt.gz
+    kata1-b6c96-s8080640-d1961030.txt.gz
+    kata1-b6c96-s29422336-d4533650.txt.gz
+    kata1-b6c96-s175395328-d26788732.txt.gz
+
+https://katagotraining.org/networks/
+https://katagotraining.org/network_license/
+https://katagoarchive.org/g170/neuralnets/selfplayhistory/index.html
+
+The Windows release includes OpenSSL 3.0.12 (Apache-2.0), zlib 1.2.13
+(Zlib), libzip 1.10.0 (BSD-3-Clause) and Microsoft Visual C++ runtime DLLs.
+Microsoft's terms apply to the Visual C++ runtime in both Windows packages.
+https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170
+
+DeepSeek service and note retrieval
+-----------------------------------
+The study uses DeepSeek's hosted API for model moves. Requests use the
+provided API key and are subject to the provider's terms and charges.
+https://api-docs.deepseek.com/
+https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html
+
+The study retrieves earlier notes using board positions and group liberties.
+The following paper provides background on retrieval-augmented generation.
+Patrick Lewis et al. (2020). Retrieval-Augmented Generation for
+Knowledge-Intensive NLP Tasks. NeurIPS 33.
+https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html
