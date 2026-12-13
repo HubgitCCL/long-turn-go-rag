@@ -117,7 +117,7 @@ _lock = Lock()
 
 
 def shutdown():
-    """Stop the two child engines on application exit."""
+    """Stop all player and referee processes on application exit."""
     with _lock:
         for child in _sessions:
             if child.poll() is None:

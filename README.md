@@ -4,7 +4,7 @@
 
 [Download Go Notes for Windows x64](https://github.com/HubgitCCL/long-turn-go-rag/releases/latest/download/GoNotes.exe) · [Sources and licenses](notices/SOURCES.txt) · [BibTeX](notices/references.bib)
 
-Go Notes is a **19×19 prompt engineering study**. Compare how DeepSeek Flash chooses moves against KataGo with no notes, its latest note, or a note retrieved from an earlier position.
+Go Notes is a **19×19 prompt engineering study**. Compare three ways of giving DeepSeek Flash context against KataGo, or run **KataGo vs KataGo** as a local baseline.
 
 ## Open the study
 
@@ -26,15 +26,26 @@ The first view shows **move 27** in the RAG run against Weak KataGo. White just 
 
 RAG first looks for notes anchored to a group that White just captured or deprived of liberties. Otherwise it chooses the closest anchor by Manhattan distance. The newest note wins ties and serves as the fallback if no anchor is available. The referee's evaluations stay out of the prompt.
 
-Each run starts on an empty 19×19 board with 7.5 komi, positional superko and passing disabled. Black uses DeepSeek Flash. White uses one of four KataGo networks with a maximum of 16 visits. A separate Strong instance evaluates each position. The study stops at 50 moves, 25 per side, without assigning a winner.
+The 12 built-in records are the original study checkpoints. In each, DeepSeek Flash played Black and KataGo played White. Each recording ends at 50 moves, 25 per side, without assigning a winner. New experiments have an adjustable move limit.
 
 In the four RAG runs, Black retrieved a note older than its latest one on **61 of 92 eligible turns**. Eligibility begins when two earlier notes exist. This measures how often retrieval changes the context. With one run per condition and opponent, the study cannot establish a general playing-strength advantage.
 
 ## Run a new experiment
 
-Select **New experiment**, choose a condition and opponent, and review the prompt template. Enter a DeepSeek API key or set `DEEPSEEK_API_KEY` before launch. Only the confirmation button starts a live run. **DeepSeek may charge for these requests.** The study uses `deepseek-flash`, high reasoning effort, strict tool calls and up to three attempts per Black move. The provider controls model availability and output limits.
+Select **New experiment** and choose a mode.
 
-The first live run downloads and verifies KataGo v1.16.4 and four networks. The engine requires Windows x64 with AVX2. **Stop run** waits for the current request to finish. **Run files** opens local records under `%LOCALAPPDATA%\GoNotes\runs`. Logs may contain prompts, model responses and usage details. Go Notes does not save the API key.
+| Mode | Settings | API usage |
+|---|---|---|
+| **KataGo vs KataGo** | Select a strength independently for Black and White. The two engines share the same board history. | Runs locally. No key or model API calls. |
+| **DeepSeek vs KataGo** | Choose Direct, Note or RAG for Black and a KataGo strength for White. Review the prompt template and enter a DeepSeek key or set `DEEPSEEK_API_KEY` before launch. | **Paid API calls** with high reasoning effort, strict tool calls and up to three attempts per Black move. |
+
+**Total moves** counts Black and White together. Select a preset or type any positive whole number. The default is 50. A limit of 101 gives Black 51 moves and White 50 if the run reaches that checkpoint. Stopping at a checkpoint saves the referee's estimate without declaring a winner.
+
+**No limit** removes the move cap. The run continues until you select **Stop run** or the next side has no legal placement. With passing disabled and positional superko enforced, a natural finish uses Tromp–Taylor area scoring with 7.5 komi. Unlimited DeepSeek runs can accumulate charges. Stopping waits for the current request to finish.
+
+Each experiment starts from an empty 19×19 board. KataGo uses at most 16 visits per move, and an independent Strong instance evaluates each position. The first live run downloads and verifies KataGo v1.16.4 and four networks if needed. The engine requires Windows x64 with AVX2.
+
+**Run files** opens local records under `%LOCALAPPDATA%\GoNotes\runs`. JSON and SGF replays retain the move limit and player settings. DeepSeek runs also save API logs that can contain prompts, model replies and usage details. Go Notes does not save the API key.
 
 ## Source and attribution
 
