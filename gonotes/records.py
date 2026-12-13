@@ -5,15 +5,15 @@ import math
 from pathlib import Path
 import re
 
+from .engine import KATAGO_NETWORKS, RATINGS
 from .rules import Game, result_text
 
 
 _ROOT = re.compile(r"\(;((?:[A-Z]+\[[^\]\\]*\])+)")
 _NODE = re.compile(r";([BW])\[([a-s])([a-s])\](?:XNOTE\[((?:\\.|[^\]\\])*)\])?(?:XREF\[([^\]\\]+)\])?")
 _HEADERS = set("GM FF CA US SZ KM RU PB PW RE XMODE XTIER XNET XNOPASS XEND XREFNET "
-               "XLIMIT XBTIER XBNET".split())
+               "XLIMIT XBTIER XBNET XWELO XBELO XELOPOOL".split())
 _POINT = re.compile(r"[A-HJ-T](?:[1-9]|1[0-9])")
-_TIERS = ("Very weak", "Weak", "Medium", "Strong")
 
 
 def _sgf(text, game):
@@ -45,6 +45,10 @@ def _sgf(text, game):
                   B=header["PB"], W=header["PW"], allow_pass=header.get("XNOPASS") != "1",
                   condition=header["XMODE"], katago_tier=header["XTIER"], black_tier=header.get("XBTIER"),
                   moves=moves, notes=notes, referee_evaluations=readings)
+    for tag, key in (("XNET", "network"), ("XBNET", "black_network"), ("XELOPOOL", "elo_pool"),
+                     ("XWELO", "katago_elo"), ("XBELO", "black_elo")):
+        if tag in header:
+            record[key] = float(header[tag]) if key.endswith("_elo") else header[tag]
     if "XLIMIT" in header:
         limit = header["XLIMIT"]
         if limit != "none" and not re.fullmatch("[0-9]+", limit):
@@ -63,8 +67,22 @@ def _validate(record, game):
             or record.get("rules", "tromp-taylor") != "tromp-taylor"
             or record["B"] != ("KataGo" if selfplay else "deepseek-flash") or record["W"] != "KataGo"
             or record["allow_pass"] is not False or policy not in ("direct", "note", "rag", "selfplay")
-            or tier not in _TIERS or (selfplay and black_tier not in _TIERS)):
+            or tier not in KATAGO_NETWORKS or (selfplay and black_tier not in KATAGO_NETWORKS)):
         raise ValueError("Expected a 19×19 DeepSeek vs KataGo or KataGo self-play record.")
+    # Older exports predate the Elo picker and may have only tier names.
+    rated = any(field in record for field in ("elo_pool", "katago_elo", "black_elo"))
+    if rated and record.get("elo_pool") != "kata1":
+        raise ValueError("Expected a kata1 reference rating.")
+    players = [(tier, "network", "katago_elo")]
+    if selfplay:
+        players.append((black_tier, "black_network", "black_elo"))
+    elif "black_elo" in record or "black_network" in record:
+        raise ValueError("DeepSeek has no KataGo network or reference rating.")
+    for level, network, elo in players:
+        if (rated or network in record) and record.get(network) != KATAGO_NETWORKS[level].name:
+            raise ValueError("The network does not match the KataGo tier.")
+        if rated and record.get(elo) != RATINGS[level]:
+            raise ValueError("The reference Elo does not match the KataGo network.")
     moves = record["moves"]
     if not isinstance(moves, list):
         raise ValueError("Expected a list of moves.")

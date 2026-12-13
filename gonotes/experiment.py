@@ -10,7 +10,7 @@ import re
 from string import Template
 import time
 
-from .engine import CONFIG, KATAGO_NETWORKS, engine, katago_placement
+from .engine import CONFIG, KATAGO_NETWORKS, RATINGS, engine, katago_placement
 from .rules import BLACK, WHITE, COLUMNS, Game, IllegalMove, result_text
 
 
@@ -296,13 +296,15 @@ def save(folder, game, report):
     limit = "none" if report["move_limit"] is None else report["move_limit"]
     black = ""
     if report["condition"] == "selfplay":
-        black = f"XBTIER[{report['black_tier']}]XBNET[{report['black_network']}]"
+        black = (f"XBTIER[{report['black_tier']}]XBNET[{report['black_network']}]"
+                 f"XBELO[{report['black_elo']}]")
     end = f"XEND[{report['end_reason']}]" if report.get("end_reason") else ""
     if report.get("result"):
         end += f"RE[{report['result']}]"
     sgf = (f"(;GM[1]FF[4]CA[UTF-8]US[Go Notes]SZ[{game.size}]KM[{game.komi}]RU[Tromp-Taylor]"
            f"PB[{report['B']}]PW[{report['W']}]XMODE[{report['condition']}]"
-           f"XTIER[{report['katago_tier']}]XNET[{report['network']}]XREFNET[{report['referee_network']}]"
+           f"XTIER[{report['katago_tier']}]XNET[{report['network']}]XWELO[{report['katago_elo']}]"
+           f"XELOPOOL[{report['elo_pool']}]XREFNET[{report['referee_network']}]"
            f"{black}XNOPASS[1]XLIMIT[{limit}]{end}{''.join(nodes)})")
     _write(folder / "game.sgf", sgf)
 
@@ -321,14 +323,15 @@ def play(folder, key, condition, tier, notify, stop, template=DEFAULT_PROMPT, *,
                   rules="tromp-taylor", created=datetime.now(timezone.utc).isoformat(),
                   condition=condition, allow_pass=False, end_rule="no_legal_placement", status="running",
                   result=None, katago_tier=tier, network=weights.name, config=CONFIG, notes=[], move_limit=move_limit,
-                  referee_network=strong.name, referee_evaluations=[])
+                  elo_pool="kata1", katago_elo=RATINGS[tier], referee_network=strong.name, referee_evaluations=[])
     if selfplay:
         key = None
         if black_tier is None:
             black_tier = tier
         if black_tier not in KATAGO_NETWORKS:
             raise ValueError("Choose a valid KataGo tier for Black.")
-        report.update(black_tier=black_tier, black_network=KATAGO_NETWORKS[black_tier].name)
+        report.update(black_tier=black_tier, black_network=KATAGO_NETWORKS[black_tier].name,
+                      black_elo=RATINGS[black_tier])
     else:
         key = key.strip() if key else ""
         if not key:
@@ -352,6 +355,7 @@ def play(folder, key, condition, tier, notify, stop, template=DEFAULT_PROMPT, *,
                 events = stack.enter_context((folder / "api.jsonl").open("x", encoding="utf-8"))
             referee = stack.enter_context(engine(folder / "referee-katago.log", strong))
             save(folder, game, report)
+            notify(("ready", None))
             while move_limit is None or len(game.moves) < move_limit:
                 _check_stop(stop)
                 if game.over:

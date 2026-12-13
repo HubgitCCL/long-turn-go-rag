@@ -1,14 +1,15 @@
 """Pinned KataGo installation and 19x19 GTP sessions for study runs."""
 
 from contextlib import contextmanager
-from hashlib import sha256
+from hashlib import file_digest
 from http.client import HTTPException
-from io import BytesIO
 import os
 from pathlib import Path
+from shutil import copyfileobj
 import subprocess
 from threading import Lock
 from tempfile import TemporaryDirectory
+from typing import NamedTuple
 from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZipFile
 
@@ -17,7 +18,7 @@ RELEASE = ("https://github.com/lightvector/KataGo/releases/download/v1.16.4/"
 RELEASE_SHA256 = "99688300d10e9fda58c54bf8b8e62fa6cbb7b1e2d75ae90c22bd2a24aefaf670"
 MODEL_BASE = "https://media.katagotraining.org/uploaded/networks/models/kata1/"
 
-# Runtime files from the release archive. Model order defines the four levels.
+# Runtime files from the release archive.
 RUNTIME = {
     "katago.exe": "bad55cf31ec42f58dec821a2e428c8d45d9e4697f9e2741b8aa644d03a37acfc",
     "libcrypto-3-x64.dll": "1f6560dc57d177417932d04295fcb5f5b9b3414bd3baa75897d8e8bb49e904b7",
@@ -32,13 +33,66 @@ RUNTIME = {
     "vcruntime140.dll": "a8f950b4357ec12cfccddc9094cca56a3d5244b95e09ea6e9a746489f2d58736",
     "vcruntime140_1.dll": "e4b533a94e02c574780e4b333fcf0889f65ed00d39e32c0fbbda2116f185873f",
 }
-MODELS = {
-    "kata1-b6c96-s1248000-d550347.txt.gz": "53213c59621497291dfad3415b44465ac82e302c3fd606381027581832be0f58",
-    "kata1-b6c96-s8080640-d1961030.txt.gz": "bb7cac22fab47560a8778fd291069fbb2f42ea3323ad6a9f2a952cff44b81463",
-    "kata1-b6c96-s29422336-d4533650.txt.gz": "fcff2eb7537ca65538971d8232f6a4d35c007563a09308bcb550ce42729d4544",
-    "kata1-b6c96-s175395328-d26788732.txt.gz": "48d6754de3c4754f95bf6a5ca40957a49e5e915aaaeede133a17b9ccf8fa5fcb",
+
+
+class _Network(NamedTuple):
+    target: int | None
+    elo: float
+    error: float
+    games: int
+    filename: str
+    size: int
+    digest: str
+
+
+# Nearest checkpoints to the 2,000-point targets in the KataGo Training
+# ratings snapshot. Preserve the original Weak network for archived runs.
+_NETWORKS = {
+    "Very weak": _Network(
+        0, 481.4, 16.3, 7879, "kata1-b6c96-s1248000-d550347.txt.gz", 5_074_165,
+        "53213c59621497291dfad3415b44465ac82e302c3fd606381027581832be0f58",
+    ),
+    "Elo 2k": _Network(
+        2000, 1931.5, 14.2, 4023, "kata1-b6c96-s8982784-d2082583.txt.gz", 4_995_550,
+        "7b7d561835c2821c9ddfb1c8fd1688ba20e4a252f1dea15268b0361653ef7b59",
+    ),
+    "Elo 4k": _Network(
+        4000, 3952.4, 15.7, 4020, "kata1-b6c96-s18429184-d3197121.txt.gz", 4_978_412,
+        "fc59caa7083de7937cc515042e372e9ae90bb7f3954cafddee3eeac83e39ae99",
+    ),
+    "Medium": _Network(
+        6000, 6007.4, 15.2, 4022, "kata1-b6c96-s29422336-d4533650.txt.gz", 4_974_162,
+        "fcff2eb7537ca65538971d8232f6a4d35c007563a09308bcb550ce42729d4544",
+    ),
+    "Elo 8k": _Network(
+        8000, 7967.6, 14.5, 4022, "kata1-b6c96-s46949632-d6822967.txt.gz", 4_975_898,
+        "9af5ac70976ee7c4fa8801faaae554b189604a6bad372251629ddcb1592a5f14",
+    ),
+    "Strong": _Network(
+        10000, 9971.0, 14.0, 4023, "kata1-b6c96-s175395328-d26788732.txt.gz", 4_967_720,
+        "48d6754de3c4754f95bf6a5ca40957a49e5e915aaaeede133a17b9ccf8fa5fcb",
+    ),
+    "Elo 12k": _Network(
+        12000, 11980.4, 13.5, 4030, "kata1-b20c256-s296783360-d161530882.txt.gz", 113_749_755,
+        "00bd76d9c2c1680ccfed3dc9e152d692696a8ddd0c14112715921f013b282ac9",
+    ),
+    "Elo 14k": _Network(
+        14000, 14000.2, 12.1, 4285, "kata1-b28c512nbt-s9375368960-d4907135673.bin.gz", 271_450_524,
+        "da974490e5eb49b49162db3dba87f4243eeb17bc1f87c00cd7be59e868f5089d",
+    ),
+    "Weak": _Network(
+        None, 1851.6, 13.9, 4026, "kata1-b6c96-s8080640-d1961030.txt.gz", 4_999_191,
+        "bb7cac22fab47560a8778fd291069fbb2f42ea3323ad6a9f2a952cff44b81463",
+    ),
 }
+TARGETS = {key: net.target for key, net in _NETWORKS.items() if net.target is not None}
+RATINGS = {key: net.elo for key, net in _NETWORKS.items()}
+UNCERTAINTY = {key: net.error for key, net in _NETWORKS.items()}
+GAMES = {key: net.games for key, net in _NETWORKS.items()}
+SIZES = {key: net.size for key, net in _NETWORKS.items()}
+MODELS = {net.filename: net.digest for net in _NETWORKS.values()}
 FILES = RUNTIME | MODELS
+
 CONFIG = """rules = tromp-taylor
 defaultBoardSize = 19
 maxVisits = 16
@@ -61,53 +115,78 @@ def _folder():
 
 
 ENGINE = _folder()
-KATAGO_NETWORKS = dict(zip(("Very weak", "Weak", "Medium", "Strong"), (ENGINE / name for name in MODELS)))
+KATAGO_NETWORKS = {key: ENGINE / net.filename for key, net in _NETWORKS.items()}
 
 
-def _verified(path):
-    return path.is_file() and sha256(path.read_bytes()).hexdigest() == FILES[path.name]
-
-
-def installed() -> bool:
-    """Check the local engine, libraries and four networks without downloading."""
+def is_cached(tier: str) -> bool:
+    """Fast display hint only. Always verify the actual bytes before running."""
     try:
-        folder = _folder()
-        return all(_verified(folder / name) for name in FILES)
+        return KATAGO_NETWORKS[tier].stat().st_size == SIZES[tier]
     except OSError:
         return False
 
 
-def _download(url, digest):
-    request = Request(url, headers={"User-Agent": "GoNotes/1.0"})
-    with urlopen(request, timeout=60) as response:
-        data = response.read()
-    if sha256(data).hexdigest() != digest:
-        raise RuntimeError("KataGo download failed verification. Try again.")
-    return data
+def _required(tiers):
+    if tiers is None:
+        return FILES
+    if isinstance(tiers, str):
+        tiers = (tiers,)
+    return (*RUNTIME, *dict.fromkeys(_NETWORKS[key].filename for key in tiers))
 
 
-def install() -> None:
-    """Fetch missing or damaged files and verify the entire set before installation."""
+def _verified(path):
+    if not path.is_file():
+        return False
+    with path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest() == FILES[path.name]
+
+
+def installed(tiers=None) -> bool:
+    """Verify the runtime and selected networks, or the complete installation."""
     try:
-        folder = _folder()
-        folder.mkdir(parents=True, exist_ok=True)
-        missing = [name for name in FILES if not _verified(folder / name)]
+        return all(_verified(ENGINE / name) for name in _required(tiers))
+    except OSError:
+        return False
+
+
+def _download(url, destination):
+    request = Request(url, headers={"User-Agent": "GoNotes/1.2"})
+    with urlopen(request, timeout=90) as response, destination.open("xb") as out:
+        copyfileobj(response, out, length=1024 * 1024)
+
+
+def install(tiers=None) -> None:
+    """Stage and verify only missing files. Never replace an unexpected file."""
+    try:
+        ENGINE.mkdir(parents=True, exist_ok=True)
+        missing = []
+        for name in _required(tiers):
+            path = ENGINE / name
+            if not path.exists():
+                missing.append(name)
+            elif not _verified(path):
+                raise RuntimeError(f"KataGo verification failed. Move {path} aside and retry.")
         if not missing:
             return
-        with TemporaryDirectory(dir=folder) as temp:
+        with TemporaryDirectory(dir=ENGINE) as temp:
             stage = Path(temp)
             if any(name in RUNTIME for name in missing):
-                with ZipFile(BytesIO(_download(RELEASE, RELEASE_SHA256))) as archive:
+                bundle = stage / "runtime.zip"
+                _download(RELEASE, bundle)
+                with bundle.open("rb") as stream:
+                    if file_digest(stream, "sha256").hexdigest() != RELEASE_SHA256:
+                        raise RuntimeError("KataGo archive failed verification. Try again.")
+                with ZipFile(bundle) as archive:
                     for name in missing:
                         if name in RUNTIME:
                             (stage / name).write_bytes(archive.read(name))
             for name in missing:
                 if name in MODELS:
-                    (stage / name).write_bytes(_download(MODEL_BASE + name, MODELS[name]))
-            if not all(_verified(stage / name) for name in missing):
-                raise RuntimeError("KataGo files failed verification. Try again.")
+                    _download(MODEL_BASE + name, stage / name)
+                if not _verified(stage / name):
+                    raise RuntimeError(f"KataGo verification failed for {name}. Try again.")
             for name in missing:
-                (stage / name).replace(folder / name)
+                (stage / name).rename(ENGINE / name)
     except (OSError, HTTPException, BadZipFile) as exc:
         raise RuntimeError("Could not install KataGo. Check your connection and disk space.") from exc
 
@@ -126,7 +205,8 @@ def shutdown():
 
 @contextmanager
 def engine(log, weights):
-    if not installed():
+    tier = next((key for key, path in KATAGO_NETWORKS.items() if path == weights), None)
+    if tier is None or not installed((tier,)):
         raise RuntimeError("KataGo files are missing or damaged.")
     with log.open("w", encoding="utf-8") as errors:
         child = subprocess.Popen(

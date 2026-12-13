@@ -36,23 +36,46 @@ https://github.com/lightvector/KataGo/releases/tag/v1.16.4
 David J. Wu (2019). Accelerating Self-Play Learning in Go.
 https://doi.org/10.48550/arXiv.1902.10565
 
-The four networks below came from the g170 run. Jane Street and David J. Wu
-dedicated that run to the public domain under CC0 1.0. See g170-LICENSE.txt.
-The network directory lists these checkpoints under their later kata1 names.
-
-    kata1-b6c96-s1248000-d550347.txt.gz
-    kata1-b6c96-s8080640-d1961030.txt.gz
-    kata1-b6c96-s29422336-d4533650.txt.gz
-    kata1-b6c96-s175395328-d26788732.txt.gz
-
-https://katagotraining.org/networks/
-https://katagotraining.org/network_license/
-https://katagoarchive.org/g170/neuralnets/selfplayhistory/index.html
-
 The Windows release includes OpenSSL 3.0.12 (Apache-2.0), zlib 1.2.13
 (Zlib), libzip 1.10.0 (BSD-3-Clause) and Microsoft Visual C++ runtime DLLs.
 Microsoft's terms apply to the Visual C++ runtime in both Windows packages.
 https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170
+
+KataGo model selection and Elo
+------------------------------
+For each target, the chart uses the closest downloadable checkpoint in
+the kata1 directory on December 12, 2026. The lowest available rating was
+481.4. The final row preserves the original Weak model for earlier runs.
+
+Target      Elo   +/-   Checkpoint
+     0    481.4  16.3   kata1-b6c96-s1248000-d550347.txt.gz
+  2000   1931.5  14.2   kata1-b6c96-s8982784-d2082583.txt.gz
+  4000   3952.4  15.7   kata1-b6c96-s18429184-d3197121.txt.gz
+  6000   6007.4  15.2   kata1-b6c96-s29422336-d4533650.txt.gz
+  8000   7967.6  14.5   kata1-b6c96-s46949632-d6822967.txt.gz
+ 10000   9971.0  14.0   kata1-b6c96-s175395328-d26788732.txt.gz
+ 12000  11980.4  13.5   kata1-b20c256-s296783360-d161530882.txt.gz
+ 14000  14000.2  12.1   kata1-b28c512nbt-s9375368960-d4907135673.bin.gz
+  Weak   1851.6  13.9   kata1-b6c96-s8080640-d1961030.txt.gz
+
+KataGo estimates relative strength within the kata1 pool using games at
+equal search visits. Larger networks can take longer per visit. The +/-
+column gives the site's uncertainty radius of about two standard deviations.
+These estimates do not predict a human rank, a rating in another pool or
+performance at the study's search settings. Ratings can change over time.
+https://katagotraining.org/networks/
+https://katagotraining.org/
+
+The seven targets through 12000 and the original Weak checkpoint are
+g170 imports. Jane Street and David J. Wu dedicated them to the public
+domain under CC0 1.0. See g170-LICENSE.txt.
+https://katagoarchive.org/g170/neuralnets/selfplayhistory/index.html
+https://katagoarchive.org/g170/LICENSE.txt
+
+The 14000 target uses a kata1 network released under the KataGo Neural
+Network License. See KataGo-Network-LICENSE.txt for the copyright and
+permission notice that must accompany copies of these weights.
+https://katagotraining.org/network_license/
 
 DeepSeek service and note retrieval
 -----------------------------------

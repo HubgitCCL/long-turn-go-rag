@@ -4,19 +4,21 @@ import os
 from pathlib import Path
 from datetime import datetime
 import queue
+import sys
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from tkinter.scrolledtext import ScrolledText
 
 from gonotes import engine, experiment
+from gonotes.chart import EloChart, LEVELS
 from gonotes.rules import Game, COLUMNS, result_text
 from gonotes.records import read_record
 
 BASE = Path(__file__).resolve().parent
 HOME = Path(os.getenv("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "GoNotes"
 RUNS = HOME / "runs"
-TIERS = list(engine.KATAGO_NETWORKS)
+STUDY_TIERS = ("Very weak", "Weak", "Medium", "Strong")
 MODES = {"direct": "Direct", "note": "Note", "rag": "RAG"}
 PAPER, INK, MUTED, LINE = "#f5f5ef", "#172f2b", "#596e67", "#d9dfd6"
 JADE, RED, PALE = "#126451", "#bd4829", "#e0efe7"
@@ -182,6 +184,8 @@ class App:
 
     def load(self, data, ply, label):
         board = position(data["moves"])
+        if getattr(self, "label", None) == "Study replays":
+            self.last_replay = self.record["condition"], self.record["katago_tier"], self.ply
         self.pause()
         self.record, self.game, self.label = data, board, label
         self.ply = min(self.total, max(0, ply))
@@ -294,7 +298,18 @@ class App:
         self.source = source["ply"] if source else None
         self.c.create_image(self.p(48),self.p(41),image=self.icon)
         self.text(79,39,"Go Notes",26,INK,True,family="Segoe UI")
-        self.text(218,43,"19 × 19   /   Prompt engineering study",15,MUTED)
+        if self.busy:
+            self.text(218, 43, "19 × 19   /   Experiment in progress", 15, MUTED)
+        else:
+            self.rect(220, 14, 285, 54, "#0a2126", 11)
+            self.text(235, 31, "KataGo Elo", 14, "white", True)
+            self.text(235, 51, "Select a model  ↗", 12, "#8edbc1")
+            points = [(361+18*i, 56-31*engine.RATINGS[k]/14000) for i,k in enumerate(LEVELS)]
+            self.c.create_line(*(self.p(v) for pt in points for v in pt), fill="#66edbd", width=2)
+            for k, (x,y) in zip(LEVELS, points):
+                self.dot(x, y, 4 if k==tier else 3, "white" if k==tier else "#66edbd")
+                self.actions.append((x-9,14,x+9,68,lambda key=k:self.setup(key)))
+            self.actions.append((220,14,505,68,self.setup))
         self.button(533,23,150,37,"Sources & licenses", self.licenses, "plain",size=13)
         self.button(689,23,74,37,"Run files", self.open_folder, "plain",size=13)
         self.button(774,23,101,37,"Open replay", self.open_record, "", self.busy,13)
@@ -309,20 +324,25 @@ class App:
             for i,(key,name) in enumerate(MODES.items()):
                 self.button(656+119*i,135,113,37,name,lambda k=key:self.choose(k,tier),
                             "active" if key==mode else "paper")
-            for i,key in enumerate(TIERS):
-                self.button(656+89*i,185,84,36,key,lambda t=key:self.choose(mode,t),
-                            "light" if key==tier else "paper",size=13)
+            for i, key in enumerate(STUDY_TIERS):
+                x = 656+89*i
+                bg, fg = (PALE, JADE) if key==tier else (PAPER, INK)
+                self.rect(x, 181, 84, 51, bg, 9)
+                self.text(x+42, 196, key, 13, fg, True, "center")
+                self.text(x+42, 216, f"{engine.RATINGS[key]:,.1f}", 12, MUTED, False, "center")
+                self.actions.append((x,181,x+84,232,lambda t=key:self.choose(mode,t)))
         else:
             black = "KataGo" if engines_only else "DeepSeek"
-            setting = r["black_tier"] if engines_only else MODES[mode]
-            for dx,side,name in ((0,"Black",f"{black}  ·  {setting}"),(182,"White",f"KataGo  ·  {tier}")):
+            setting = f"{engine.RATINGS[r['black_tier']]:,.1f}" if engines_only else MODES[mode]
+            for dx,side,name in ((0,"Black",f"{black}  ·  {setting}"),
+                                 (182,"White",f"KataGo  ·  {engine.RATINGS[tier]:,.1f}")):
                 self.text(656+dx,143,side,13,MUTED)
                 self.text(656+dx,165,name,15,INK,True)
             if self.busy:
                 self.text(656,209,"16 visits per move   /   Strong referee",13,JADE,True)
             else:
                 self.button(656,190,352,36,"Back to study replays",
-                            lambda:self.choose("rag" if engines_only else mode,tier), "light")
+                            lambda:self.choose(*self.last_replay), "light")
         self.rect(636,261,392,117,INK,15)
         ev = next((v for v in reversed(r["referee_evaluations"]) if v["ply"] == ply),None)
         self.text(656,286,"Black   ·   KataGo" if engines_only else "Black   ·   DeepSeek Flash",14,"#ffffff",True)
@@ -436,78 +456,96 @@ class App:
         box.insert("1.0",text)
         box.configure(state="disabled")
 
-    def setup(self):
+    def setup(self, selected=None):
         if self.busy:
             return
         w = self.dialog("New experiment   ·   19×19")
-        w.resizable(False,False)
-        form = tk.Frame(w,bg=PAPER)
-        form.pack(fill="both",padx=self.p(20),pady=self.p(14))
+        w.resizable(False, False)
+        p = self.p
+        width, height = 1010, 650
+        x = self.root.winfo_rootx() + p((WIDTH-width)/2)
+        y = self.root.winfo_rooty() + p((HEIGHT-height)/2)
+        x = max(0, min(x, w.winfo_screenwidth()-p(width)-16))
+        y = max(32, min(y, w.winfo_screenheight()-p(height)-60))
+        w.geometry(f"{p(width)}x{p(height)}+{x}+{y}")
 
-        def label(parent,text,bold=False,size=14,fg=INK):
-            widget = tk.Label(parent,text=text,bg=PAPER,fg=fg,font=self.font(size,bold),
-                              anchor="w",justify="left")
-            widget.pack(fill="x",pady=(self.p(6),self.p(3)))
+        def place(widget, x, y, width, height):
+            widget.place(x=p(x), y=p(y), width=p(width), height=p(height))
             return widget
 
-        def combo(parent,name,options,value):
-            widget = ttk.Combobox(parent,name=name,state="readonly",values=options,
-                                  font=self.font(14),width=17)
-            widget.set(value)
-            widget.pack(fill="x",ipady=2)
-            return widget
+        def label(parent, text, x, y, width=292, height=24, size=14, bold=False, color=INK):
+            return place(tk.Label(parent, text=text, anchor="w", justify="left", bd=0, padx=0,
+                                  bg=parent["bg"], fg=color, font=self.font(size, bold)),
+                         x, y, width, height)
 
         mode = self.record["condition"]
-        match = tk.StringVar(w,"selfplay" if mode=="selfplay" else "model")
-        label(form,"Experiment mode",True,18)
-        modes = tk.Frame(form,bg=PAPER)
-        modes.pack(fill="x",pady=(4,5))
+        match = tk.StringVar(w, "selfplay" if mode=="selfplay" else "model")
+        label(w, "New experiment", 22, 12, 270, 44, 25, True)
+        label(w, "19 × 19     /     7.5 komi     /     16 visits per KataGo move", 24, 51, 407, 24, 13, False, MUTED)
         choices = []
-        for i,(value,name) in enumerate((("model","DeepSeek vs KataGo"),("selfplay","KataGo vs KataGo"))):
-            button = tk.Radiobutton(modes,name=value,text=name,variable=match,value=value,
-                                    indicatoron=False,selectcolor=JADE,bd=0,highlightthickness=0,
-                                    activebackground=PALE,activeforeground=INK,font=self.font(14,True),
-                                    relief="flat",overrelief="flat",pady=self.p(8),cursor="hand2")
-            button.grid(row=0,column=i,sticky="ew",padx=(0,4) if not i else (4,0))
-            modes.columnconfigure(i,weight=1,uniform="tabs")
-            choices.append(button)
-        label(form,"19 × 19    /    7.5 komi    /    16 visits per KataGo move    /    Strong referee",size=13,fg=MUTED)
-        row = tk.Frame(form,bg=PAPER)
-        row.pack(fill="x")
-        left, right = tk.Frame(row,bg=PAPER), tk.Frame(row,bg=PAPER)
-        for i,side in enumerate((left,right)):
-            side.grid(row=0,column=i,sticky="nsew",padx=(0,7) if not i else (7,0))
-            row.columnconfigure(i,weight=1,uniform="sides")
-        left_label = label(left,"Black  ·  Prompt condition",True)
-        policy = combo(left,"policy",list(MODES.values()),MODES.get(mode,"RAG"))
-        black = combo(left,"black",TIERS,self.record.get("black_tier") or "Medium")
-        label(right,"White  ·  KataGo strength",True)
-        white = combo(right,"white",TIERS,self.record["katago_tier"])
+        for i, (value, title) in enumerate((("model","DeepSeek vs KataGo"), ("selfplay","KataGo vs KataGo"))):
+            button = tk.Radiobutton(w, name=value, text=title, variable=match, value=value,
+                                    indicatoron=False, selectcolor=JADE, bd=0, highlightthickness=0,
+                                    activebackground=PALE, activeforeground=INK, font=self.font(14, True),
+                                    relief="flat", overrelief="flat", cursor="hand2")
+            choices.append(place(button, 562+i*216, 24, 210, 43))
 
-        label(form,"Total moves   ·   Black and White combined",True)
-        length = tk.Frame(form,bg=PAPER)
-        length.pack(fill="x")
-        previous = self.record.get("move_limit",experiment.DEFAULT_MOVE_LIMIT)
-        unlimited = tk.BooleanVar(w,previous is None)
-        limit = ttk.Combobox(length,name="limit",values=(25,50,100,150,200,300),width=12,font=self.font(14))
+        form = place(tk.Frame(w, bg="white"), 686, 90, 302, 520)
+        previous = self.record.get("move_limit", experiment.DEFAULT_MOVE_LIMIT)
+        unlimited = tk.BooleanVar(w, previous is None)
+        label(form, "Total moves", 16, 13, 165, 26, 16, True)
+        limit = place(ttk.Combobox(form, name="limit", values=(25,50,100,150,200,300),
+                                   font=self.font(15)), 16, 46, 133, 32)
         limit.set(str(previous or experiment.DEFAULT_MOVE_LIMIT))
-        limit.pack(side="left",ipady=2)
-        tk.Checkbutton(length,name="unlimited",text="No limit",variable=unlimited,bg=PAPER,
-                       activebackground=PAPER,fg=INK,font=self.font(14),highlightthickness=0).pack(
-                           side="left",padx=10)
-        detail = label(form,"",size=13,fg=MUTED)
-        model_fields = tk.Frame(form,bg=PAPER)
-        label(model_fields,"DeepSeek API key   ·   Used for this run only",True)
-        key = ttk.Entry(model_fields,show="●",font=self.font(14))
-        key.pack(fill="x",ipady=3)
-        label(model_fields,"Prompt template   ·   High reasoning",True)
-        editor = ScrolledText(model_fields,wrap="word",width=68,height=7,font=self.font(13,family="Consolas"),
-                              bd=0,padx=9,pady=6,fg=INK)
-        editor.pack(fill="x")
-        editor.insert("1.0",experiment.DEFAULT_PROMPT)
-        info = label(form,"",size=13,fg=MUTED)
-        label(form,"The first run downloads and verifies KataGo if needed. Records stay on this computer.",
-              size=13,fg=MUTED)
+        place(tk.Checkbutton(form, name="unlimited", text="No limit", variable=unlimited, bg="white",
+                             activebackground="white", fg=INK, font=self.font(14), highlightthickness=0,
+                             cursor="hand2"), 155, 46, 120, 32)
+        detail = label(form, "", 16, 82, 275, 25, 13, False, MUTED)
+        place(tk.Frame(form, bg=LINE), 16, 116, 270, 1)
+        model_fields = tk.Frame(form, bg="white")
+        label(model_fields, "Black prompt", 0, 0, 144, 32, 14, True)
+        policy = place(ttk.Combobox(model_fields, name="policy", state="readonly",
+                                    values=list(MODES.values()), font=self.font(14)), 149, 0, 121, 32)
+        policy.set(MODES.get(mode, "RAG"))
+        label(model_fields, "DeepSeek API key", 0, 42, bold=True)
+        key = place(ttk.Entry(model_fields, name="key", show="●", font=self.font(14)), 0, 70, 270, 31)
+        label(model_fields, "Prompt template", 0, 111, bold=True)
+        editor = ScrolledText(model_fields, wrap="word", font=self.font(13, family="Consolas"),
+                              bd=0, padx=p(8), pady=p(6), fg=INK, bg=PAPER)
+        place(editor, 0, 141, 270, 128)
+        editor.insert("1.0", experiment.DEFAULT_PROMPT)
+        label(model_fields, "High reasoning effort. Up to three paid\nrequests per Black move.",
+              0, 277, 270, 45, 13, False, MUTED)
+
+        local_fields = tk.Frame(form, bg="white")
+        label(local_fields, "Rating difference", 0, 0, bold=True)
+        gap = label(local_fields, "", 0, 25, 268, 44, 28, True, JADE)
+        higher = label(local_fields, "", 0, 69, 270, 24, 14, False, MUTED)
+        place(tk.Frame(local_fields, bg=LINE), 0, 109, 270, 1)
+        label(local_fields, "Choose both networks", 0, 125, bold=True)
+        label(local_fields, "Select Black or White above the chart,\nthen click a point. Use the center arrows\nto swap the two networks.",
+              0, 153, 271, 66, 13, False, MUTED)
+        label(local_fields, "Local comparison", 0, 235, bold=True)
+        label(local_fields, "Two independent KataGo engines.\nNo API key or usage fees.",
+              0, 261, 270, 50, 13, False, MUTED)
+        label(w, "Reference Elo from the kata1 pool. The Strong referee uses 16 visits.",
+              24, 612, 420, 29, 13, False, MUTED)
+        footer = label(w, "", 459, 612, 530, 29, 13, False, MUTED)
+
+        def update_selection():
+            delta = engine.RATINGS[chart.black] - engine.RATINGS[chart.white]
+            gap.configure(text=f"{abs(delta):,.1f} Elo")
+            higher.configure(text="Same network on both sides" if delta == 0 else
+                             f"{'Black' if delta > 0 else 'White'} has the higher rating")
+            heavy = any(engine.TARGETS[k] >= 12000 for k in
+                        ([chart.black, chart.white] if chart.local else [chart.white]))
+            note = ("Large networks can take tens of seconds per move on CPU." if heavy else
+                    "Missing engine files and weights download on start.")
+            footer.configure(text=note, fg=RED if heavy else MUTED)
+
+        chart = EloChart(w, self.scale, selected or self.record["katago_tier"],
+                         self.record.get("black_tier") or "Medium", update_selection)
+        place(chart, 22, 90, chart.WIDTH, chart.HEIGHT)
 
         def start():
             count = None
@@ -522,8 +560,8 @@ class App:
                     limit.focus_set()
                     return
             if match.get()=="selfplay":
-                params = ("selfplay",white.get(),"",None)
-                black_tier = black.get()
+                params = ("selfplay",chart.white,"",None)
+                black_tier = chart.black
             else:
                 api_key = key.get().strip()
                 prompt = editor.get("1.0","end-1c")
@@ -541,42 +579,42 @@ class App:
                         "Paid API calls will continue until you stop the run or no legal placement remains. Continue?",
                         parent=w,default="cancel"):
                     return
-                params = (condition,white.get(),api_key,prompt)
+                params = (condition,chart.white,api_key,prompt)
                 black_tier = None
             w.destroy()
             self.start(*params,move_limit=count,black_tier=black_tier)
 
-        go = tk.Button(form,name="start",command=start,fg="white",bg=JADE,activebackground=INK,
-                       activeforeground="white",font=self.font(15,True),bd=0,pady=self.p(9),cursor="hand2")
-        go.pack(fill="x",pady=(self.p(10),0))
+        go = tk.Button(form, name="start", command=start, fg="white", bg=JADE, activebackground=INK,
+                       activeforeground="white", font=self.font(15,True), bd=0, cursor="hand2")
+        place(go, 16, 460, 270, 44)
+
         def show_limit(*_):
             limit.configure(state="disabled" if unlimited.get() else "normal")
-            detail.configure(text="Run until stopped or until no legal placement remains." if unlimited.get()
-                             else "Choose a preset or type any positive whole number.")
+            detail.configure(text="Until stopped or no move is legal." if unlimited.get()
+                             else "Both sides combined. Type any count.")
 
         def switch(*_):
             local = match.get()=="selfplay"
             for button in choices:
-                button.configure(bg="white",fg="white" if button.cget("value")==match.get() else INK)
-            left_label.configure(text="Black  ·  KataGo strength" if local else "Black  ·  Prompt condition")
+                button.configure(bg="white", fg="white" if button.cget("value")==match.get() else INK)
             if local:
-                policy.pack_forget()
-                black.pack(fill="x",ipady=2)
-                model_fields.pack_forget()
-                info.configure(text="Two local KataGo engines play independently. No API key or usage fees.")
+                model_fields.place_forget()
+                place(local_fields, 16, 131, 271, 321)
                 go.configure(text="Start KataGo vs KataGo")
             else:
-                black.pack_forget()
-                policy.pack(fill="x",ipady=2)
+                local_fields.place_forget()
                 if not key.get():
-                    key.insert(0,os.environ.get("DEEPSEEK_API_KEY",""))
-                model_fields.pack(fill="x",before=info)
-                info.configure(text="DeepSeek may charge for requests. Up to three attempts per Black move.")
+                    key.insert(0, os.environ.get("DEEPSEEK_API_KEY", ""))
+                place(model_fields, 16, 131, 271, 321)
                 go.configure(text="Start run with paid API calls")
-        match.trace_add("write",switch)
-        unlimited.trace_add("write",show_limit)
+            chart.set_mode(local)
+            chart.focus_set()
+
+        match.trace_add("write", switch)
+        unlimited.trace_add("write", show_limit)
         show_limit()
         switch()
+        w.after_idle(chart.focus_set)
 
     def start(self, mode, tier, key, prompt, *, move_limit=experiment.DEFAULT_MOVE_LIMIT, black_tier=None):
         local = mode == "selfplay"
@@ -588,13 +626,15 @@ class App:
         self.stop = threading.Event()
         events, stop = queue.Queue(), self.stop
         self.folder = folder = RUNS / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        self.message = "Preparing KataGo and verifying four networks…"
+        self.message = "Preparing KataGo and verifying selected networks…"
         self.draw()
 
         def worker():
             try:
-                if not engine.installed():
-                    engine.install()
+                required = (tier, "Strong", black_tier) if local else (tier, "Strong")
+                if not engine.installed(required):
+                    events.put(("install", None))
+                    engine.install(required)
                 if stop.is_set():
                     raise InterruptedError
                 reason = experiment.play(folder,key,mode,tier,events.put,stop,template=prompt,
@@ -621,8 +661,12 @@ class App:
                     self.record["referee_evaluations"].append(value)
                 elif kind=="note":
                     self.record["notes"].append(value)
+                elif kind=="install":
+                    self.message = "Downloading and verifying missing KataGo files…"
                 elif kind=="started":
-                    self.message = "Starting KataGo engines…" if local else "Requesting the first move…"
+                    self.message = "Loading the selected networks and the referee…"
+                elif kind=="ready":
+                    self.message = "KataGo is calculating the first move…" if local else "Requesting the first move…"
                 elif kind=="retry":
                     self.message = "The response failed validation. Retrying…"
                 else:
@@ -664,5 +708,7 @@ class App:
 
 if __name__ == "__main__":
     window = tk.Tk()
-    App(window)
+    app = App(window)
+    if "--models" in sys.argv:
+        window.after(150, app.setup)
     window.mainloop()
