@@ -59,7 +59,7 @@ The original **Weak** replays retain their 1,851.6 checkpoint. Opening a new exp
 
 ### Run settings
 
-**Total moves** counts Black and White together. Select a preset or type any positive whole number. The default is 50. A limit of 101 gives Black 51 moves and White 50 if the run reaches that checkpoint. Stopping at a checkpoint saves the referee's estimate without declaring a winner.
+**Total moves** counts Black and White together. A fresh experiment defaults to **150 moves** (75 per side). Select a preset or type any positive whole number. A new experiment opened from a local replay inherits that record’s limit. Stopping at a checkpoint saves the referee's estimate without declaring a winner. The 12 archived study recordings still end at move 50.
 
 **No limit** removes the move cap. The run continues until you select **Stop run**, the referee awards an early win, or the next side has no legal placement. With passing disabled and positional superko enforced, a natural finish uses Tromp–Taylor area scoring with 7.5 komi. Unlimited DeepSeek runs can accumulate charges. A manual stop waits for the current request to finish.
 
@@ -67,7 +67,7 @@ Each experiment starts from an empty 19×19 board. A KataGo player uses at most 
 
 ### Referee and early decisions
 
-Open **New experiment → Referee & auto-stop**. Pick a referee on its own Elo chart. This selection stays separate from Black and White, including when you swap sides. Auto-stop starts off for the bundled 50-move study. To use the original rule, click **Use study rule**, then **Apply settings** and set **Total moves** to 150 or more. You can also enable auto-stop and edit all five values.
+Open **New experiment → Referee & auto-stop**. Pick a referee on its own Elo chart. This selection stays separate from Black and White, including when you swap sides. Auto-stop starts off. To enable the original rule, click **Use study rule**, then **Apply settings**. At the default 150-move limit, the referee can award a win on move 120, 130 or 140. You can also enable auto-stop and edit all five values.
 
 | Setting | Original rule |
 | --- | --- |

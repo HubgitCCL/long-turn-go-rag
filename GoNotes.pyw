@@ -43,7 +43,7 @@ class App:
         self.scale = min(1.1, (root.winfo_screenwidth()-42)/WIDTH,
                          (root.winfo_screenheight()-106)/HEIGHT)
         self.p = lambda x: round(x*self.scale)
-        root.title("Go Notes 1.4   ·   19×19 Go Prompt Study")
+        root.title("Go Notes 1.4.1   ·   19×19 Go Prompt Study")
         root.resizable(False, False)
         root.configure(bg=PAPER)
         self.c = tk.Canvas(root, width=self.p(WIDTH), height=self.p(HEIGHT),
@@ -507,7 +507,7 @@ class App:
     def setup(self, selected=None):
         if self.busy:
             return
-        w = self.dialog("New experiment   ·   19×19   ·   Go Notes 1.4")
+        w = self.dialog("New experiment   ·   19×19   ·   Go Notes 1.4.1")
         w.resizable(False, False)
         p = self.p
         width, height = 1010, 650
@@ -713,7 +713,7 @@ class App:
         def configure_referee():
             """Edit a private copy so Cancel leaves the experiment unchanged."""
             box = tk.Toplevel(w, name="referee_settings", bg=PAPER)
-            box.title("Referee & auto-stop   ·   Go Notes 1.4")
+            box.title("Referee & auto-stop   ·   Go Notes 1.4.1")
             box.transient(w)
             box.resizable(False, False)
             box.geometry(f"{p(width)}x{p(height)}+{w.winfo_x()}+{w.winfo_y()}")

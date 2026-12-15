@@ -17,7 +17,7 @@ from .rules import BLACK, WHITE, COLUMNS, Game, IllegalMove, result_text
 
 BOARD_SIZE = 19
 KOMI = 7.5
-DEFAULT_MOVE_LIMIT = 50
+DEFAULT_MOVE_LIMIT = 150
 DEFAULT_REFEREE = "Strong"
 RESIGN_POLICY = dict(first_ply=100, interval=10, consecutive=3, winrate=0.99, lead=50)
 MAX_ATTEMPTS = 3
