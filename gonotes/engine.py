@@ -150,7 +150,7 @@ def installed(tiers=None) -> bool:
 
 
 def _download(url, destination):
-    request = Request(url, headers={"User-Agent": "GoNotes/1.3"})
+    request = Request(url, headers={"User-Agent": "GoNotes/1.4"})
     with urlopen(request, timeout=90) as response, destination.open("xb") as out:
         copyfileobj(response, out, length=1024 * 1024)
 

@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 import re
+import sys
 from string import Template
 import time
 
@@ -17,6 +18,8 @@ from .rules import BLACK, WHITE, COLUMNS, Game, IllegalMove, result_text
 BOARD_SIZE = 19
 KOMI = 7.5
 DEFAULT_MOVE_LIMIT = 50
+DEFAULT_REFEREE = "Strong"
+RESIGN_POLICY = dict(first_ply=100, interval=10, consecutive=3, winrate=0.99, lead=50)
 MAX_ATTEMPTS = 3
 MODEL = "deepseek-flash"
 NOTE_LIMIT = 480
@@ -254,6 +257,46 @@ def flash_move(game, key, events, template, stop, condition, notes, notify):
     raise RuntimeError(f"Move {ply} failed after {MAX_ATTEMPTS} attempts. {error}")
 
 
+def resign_settings(policy):
+    """Validate a user rule or the numeric fields of an archived study rule."""
+    if policy is None:
+        return None
+    if not isinstance(policy, dict) or not RESIGN_POLICY.keys() <= policy.keys():
+        raise ValueError("Specify all five auto-stop settings.")
+    for key in ("first_ply", "interval", "consecutive"):
+        if type(policy[key]) is not int or policy[key] < 1:
+            raise ValueError("Start move, interval and check count must be positive whole numbers.")
+    winrate, lead = policy["winrate"], policy["lead"]
+    if type(winrate) not in (int, float) or not 0.5 < winrate <= 1:
+        raise ValueError("Win probability must be above 50% and at most 100%.")
+    if type(lead) not in (int, float) or not 0 <= lead <= sys.float_info.max:
+        raise ValueError("Enter a finite, nonnegative point lead.")
+    return {key: policy[key] for key in RESIGN_POLICY}
+
+
+def earliest_stop(policy):
+    return policy["first_ply"] + policy["interval"] * (policy["consecutive"] - 1)
+
+
+def check_resignation(reading, policy, checks):
+    """Only scheduled checks count. A miss or a change of leader breaks the streak."""
+    ply = reading["ply"]
+    if not policy or ply < policy["first_ply"] or (ply - policy["first_ply"]) % policy["interval"]:
+        return None
+    if not checks or checks[-1]["ply"] != ply:
+        leader = None
+        if reading["white_lead"] >= policy["lead"] and reading["white_win"] >= policy["winrate"]:
+            leader = "W"
+        elif -reading["white_lead"] >= policy["lead"] and reading["black_win"] >= policy["winrate"]:
+            leader = "B"
+        checks.append(dict(reading, qualifying_winner=leader))
+    leader, count = checks[-1]["qualifying_winner"], policy["consecutive"]
+    if leader and len(checks) >= count and all(
+            c["qualifying_winner"] == leader for c in checks[-count:]):
+        return leader
+    return None
+
+
 def evaluate_position(ply, referee):
     try:
         fields = dict(line.split() for line in referee("kata-raw-nn 0").splitlines()
@@ -305,6 +348,10 @@ def save(folder, game, report):
             settings += f"X{color}POLICY[{player['policy']}]"
     if "elo_pool" in report:
         settings += f"XELOPOOL[{report['elo_pool']}]"
+    settings += f"XREFTIER[{report['referee_tier']}]"
+    if report["auto_resign"]:
+        rule = " ".join(str(report["auto_resign"][field]) for field in RESIGN_POLICY)
+        settings += f"XRESIGN[{rule}]"
     end = f"XEND[{report['end_reason']}]" if report.get("end_reason") else ""
     if report.get("result"):
         end += f"RE[{report['result']}]"
@@ -338,17 +385,24 @@ def matchup(players):
     return f"{players['B']['type']}_vs_{players['W']['type']}"
 
 
-def play(folder, key, players, notify, stop, *, templates=None, move_limit=DEFAULT_MOVE_LIMIT):
+def play(folder, key, players, notify, stop, *, templates=None, move_limit=DEFAULT_MOVE_LIMIT,
+         referee_tier=DEFAULT_REFEREE, auto_resign=None):
     """Run independently configured players. The move limit counts both colors."""
     if move_limit is not None and (type(move_limit) is not int or move_limit < 1):
         raise ValueError("The move limit must be a positive integer or None.")
     players = player_settings(players)
     game = Game(size=BOARD_SIZE, komi=KOMI, allow_pass=False)
-    strong = KATAGO_NETWORKS["Strong"]
+    if not isinstance(referee_tier, str) or referee_tier not in KATAGO_NETWORKS:
+        raise ValueError("Choose a KataGo referee network.")
+    referee_weights = KATAGO_NETWORKS[referee_tier]
+    stop_rule = resign_settings(auto_resign)
+    checks = []
     report = dict(players=players, matchup=matchup(players), opening="empty", board_size=game.size,
                   komi=game.komi, rules="tromp-taylor", created=datetime.now(timezone.utc).isoformat(),
-                  allow_pass=False, end_rule="no_legal_placement", status="running", result=None,
-                  config=CONFIG, notes=[], move_limit=move_limit, referee_network=strong.name,
+                  allow_pass=False, status="running", result=None,
+                  end_rule="no_legal_placement_or_auto_resign" if stop_rule else "no_legal_placement",
+                  auto_resign=stop_rule, resignation_checks=checks, referee_tier=referee_tier,
+                  config=CONFIG, notes=[], move_limit=move_limit, referee_network=referee_weights.name,
                   referee_evaluations=[])
     histories = {}
     key = key.strip() if key else ""
@@ -388,7 +442,7 @@ def play(folder, key, players, notify, stop, *, templates=None, move_limit=DEFAU
                     _check_stop(stop)
             if histories:
                 events = stack.enter_context((folder / "api.jsonl").open("x", encoding="utf-8"))
-            referee = stack.enter_context(engine(folder / "referee-katago.log", strong))
+            referee = stack.enter_context(engine(folder / "referee-katago.log", referee_weights))
             save(folder, game, report)
             notify(("ready", None))
             while move_limit is None or len(game.moves) < move_limit:
@@ -413,11 +467,21 @@ def play(folder, key, players, notify, stop, *, templates=None, move_limit=DEFAU
                 referee(f"play {color} {move}")
                 reading = evaluate_position(len(game.moves), referee)
                 report["referee_evaluations"].append(reading)
+                # A fixed checkpoint remains an estimate, even on a scheduled check.
+                winner = None
+                if stop_rule and len(game.moves) != move_limit and not game.over:
+                    winner = check_resignation(reading, stop_rule, checks)
+                    if checks and checks[-1]["ply"] == len(game.moves):
+                        notify(("check", checks[-1]))
+                    if winner:
+                        report.update(status="complete", end_reason="auto_resign", result=winner + "+R")
                 save(folder, game, report)
                 notify(("referee", reading))
                 if entry:
                     notify(("note", entry))
                 notify(("move", game.moves[-1]))
+                if winner:
+                    return report["end_reason"]
         if move_limit is not None and len(game.moves) == move_limit:
             report.update(status="evaluated", end_reason="move_limit")
         else:

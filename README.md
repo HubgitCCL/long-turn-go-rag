@@ -47,7 +47,7 @@ For **DeepSeek vs DeepSeek**, try **Direct** on Black and **RAG** on White. Each
 
 ### Choose a network on the chart
 
-Click a point to set the KataGo player’s network. With two KataGo players, select **Black** or **White** above the line before picking a point. Both sides can use the same network. The right panel shows the absolute difference in reference Elo. With two DeepSeek players, side-by-side prompt editors replace the chart. The Strong referee still evaluates each position locally.
+Click a point to set the KataGo player’s network. With two KataGo players, select **Black** or **White** above the line before picking a point. Both sides can use the same network. The right panel shows the absolute difference in reference Elo. With two DeepSeek players, side-by-side prompt editors replace the chart. A separate KataGo referee evaluates each position locally in all four matchups.
 
 Hover over a point to inspect the checkpoint ID, rating uncertainty, game count, file size and cache status. With the chart focused, use the left and right arrows to change the model. **S** swaps sides. With two KataGo players, **B** selects Black and **W** selects White.
 
@@ -61,9 +61,25 @@ The original **Weak** replays retain their 1,851.6 checkpoint. Opening a new exp
 
 **Total moves** counts Black and White together. Select a preset or type any positive whole number. The default is 50. A limit of 101 gives Black 51 moves and White 50 if the run reaches that checkpoint. Stopping at a checkpoint saves the referee's estimate without declaring a winner.
 
-**No limit** removes the move cap. The run continues until you select **Stop run** or the next side has no legal placement. With passing disabled and positional superko enforced, a natural finish uses Tromp–Taylor area scoring with 7.5 komi. Unlimited DeepSeek runs can accumulate charges. Stopping waits for the current request to finish.
+**No limit** removes the move cap. The run continues until you select **Stop run**, the referee awards an early win, or the next side has no legal placement. With passing disabled and positional superko enforced, a natural finish uses Tromp–Taylor area scoring with 7.5 komi. Unlimited DeepSeek runs can accumulate charges. A manual stop waits for the current request to finish.
 
-Each experiment starts from an empty 19×19 board. A KataGo player uses at most 16 visits per move. The separate referee uses the original **Strong** network (9,971.0) for a raw network evaluation (`kata-raw-nn`) after each placement, even when a player has a higher rating.
+Each experiment starts from an empty 19×19 board. A KataGo player uses at most 16 visits per move. The referee runs in a separate process and reads the raw network estimate (`kata-raw-nn`) after each placement. The default referee is **Strong** (9,971.0 reference Elo).
+
+### Referee and early decisions
+
+Open **New experiment → Referee & auto-stop**. Pick a referee on its own Elo chart. This selection stays separate from Black and White, including when you swap sides. Auto-stop starts off for the bundled 50-move study. To use the original rule, click **Use study rule**, then **Apply settings** and set **Total moves** to 150 or more. You can also enable auto-stop and edit all five values.
+
+| Setting | Original rule |
+| --- | --- |
+| First check | Move 100 |
+| Interval | Every 10 moves, counting both colors |
+| Consecutive checks | 3 for the same side |
+| Minimum estimated win probability | 99% |
+| Minimum estimated lead | 50 points |
+
+For example, if Black meets both thresholds on moves 100, 110 and 120, the referee awards Black the win at move 120 before either player is asked for another move. A failed check breaks the streak. A change of leader starts a new streak. Estimates between scheduled checks do not count. A move limit of 120 or less prevents this rule from awarding an early win because the limit takes priority. The settings panel warns when the limit conflicts with the rule.
+
+The run and replay show the referee, check progress and decision. JSON and SGF preserve the rule and readings. An early decision uses `auto_resign` and `B+R` or `W+R` for compatibility with the study files. It is an engine adjudication, distinct from a player choosing to resign or an area score. Replay checks the recorded decision against the saved estimates without rerunning KataGo. For paid experiments, keep a finite cap if you need a maximum move count. Auto-stop depends on the positions the players reach.
 
 The Windows x64 engine requires AVX2. Go Notes downloads missing files for KataGo v1.16.4, the selected players and the referee, then verifies them against pinned SHA-256 hashes. The **12k** and **14k** networks are about 114 MB and 271 MB respectively. On a CPU, their moves can take tens of seconds each.
 

@@ -17,13 +17,16 @@ class EloChart(tk.Canvas):
     WIDTH, HEIGHT = 650, 520
     X0, DX, FLOOR = 77, 75, 373
 
-    def __init__(self, parent, scale, white, black, changed, swap):
+    def __init__(self, parent, scale, white, black, changed, swap, *, referee=None):
         self.scale = scale
         self.p = lambda v: round(v * scale)
         super().__init__(parent, name="chart", width=self.p(self.WIDTH), height=self.p(self.HEIGHT),
                          bg=DARK, highlightthickness=0, bd=0, takefocus=True)
         self.white, self.black = closest(white), closest(black)
         self.enabled, self.side, self.hover = {"white"}, "white", None
+        if referee is not None:
+            self.referee = closest(referee)
+            self.enabled, self.side = {"referee"}, "referee"
         self.pulse = None
         self.changed, self.swap = changed, swap
         self.bind("<Motion>", self.motion)
@@ -45,7 +48,7 @@ class EloChart(tk.Canvas):
 
     @property
     def current(self):
-        return self.black if self.side == "black" else self.white
+        return getattr(self, self.side)
 
     def select(self, action):
         if action == "swap":
@@ -80,13 +83,13 @@ class EloChart(tk.Canvas):
             i = LEVELS.index(self.current) + (1 if key == "Right" else -1)
             i = {"Home": 0, "End": len(LEVELS)-1}.get(key, i)
             self.select(LEVELS[max(0, min(len(LEVELS)-1, i))])
-        else:
+        elif self.side != "referee":
             self.select("swap" if key == "s" else "black" if key in ("Up", "b") else "white")
         return "break"
 
     def hit(self, event):
         x, y = event.x / self.scale, event.y / self.scale
-        if 64 <= y <= 138:
+        if self.side != "referee" and 64 <= y <= 138:
             if "white" in self.enabled and 352 <= x <= 626:
                 return "white"
             if "black" in self.enabled and 24 <= x <= 298:
@@ -150,15 +153,24 @@ class EloChart(tk.Canvas):
             self.after_cancel(self.pulse)
             self.pulse = None
         self.delete("all")
-        self.text(24, 32, "KataGo network Elo", 22, TEXT, True)
-        self.text(625, 32, f"Click a point to set {self.side.title()}", 14,
+        judge = self.side == "referee"
+        self.text(24, 32, "KataGo referee" if judge else "KataGo network Elo", 22, TEXT, True)
+        self.text(625, 32, "Click a point to select the referee" if judge else f"Click a point to set {self.side.title()}", 14,
                   GOLD if self.side == "black" else MINT, True, "e")
         black_tier = self.black if "black" in self.enabled else None
         white_tier = self.white if "white" in self.enabled else None
-        self.card(24, "black", black_tier, GOLD)
-        self.card(352, "white", white_tier, MINT)
-        self.dot(325, 101, 18, "#1d3d43")
-        self.text(325, 100, "⇄", 23, TEXT, False, "center", "Segoe UI Symbol")
+        if judge:
+            white_tier = self.referee
+            self.panel(24, 64, 602, 74, "#153c3e", MINT)
+            self.text(44, 85, "REFEREE NETWORK", 12, MINT, True)
+            self.text(44, 112, f"{engine.RATINGS[self.referee]:,.1f} Elo", 21, TEXT, True)
+            self.text(245, 89, "Evaluates each move in a separate process.", 14, TEXT)
+            self.text(245, 113, "Neither player sees the estimate.", 14, DIM)
+        else:
+            self.card(24, "black", black_tier, GOLD)
+            self.card(352, "white", white_tier, MINT)
+            self.dot(325, 101, 18, "#1d3d43")
+            self.text(325, 100, "⇄", 23, TEXT, False, "center", "Segoe UI Symbol")
 
         def height(elo):
             return self.FLOOR - 179 * elo / 14000

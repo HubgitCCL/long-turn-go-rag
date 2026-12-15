@@ -43,7 +43,7 @@ class App:
         self.scale = min(1.1, (root.winfo_screenwidth()-42)/WIDTH,
                          (root.winfo_screenheight()-106)/HEIGHT)
         self.p = lambda x: round(x*self.scale)
-        root.title("Go Notes 1.3   ·   19×19 Go Prompt Study")
+        root.title("Go Notes 1.4   ·   19×19 Go Prompt Study")
         root.resizable(False, False)
         root.configure(bg=PAPER)
         self.c = tk.Canvas(root, width=self.p(WIDTH), height=self.p(HEIGHT),
@@ -267,7 +267,7 @@ class App:
         self.notes.place_forget()
         self.scroll.place_forget()
         self.text(656,415,"Recent moves",15,INK,True)
-        self.text(1008,415,"Strong referee",13,JADE,True,"e")
+        self.text(1008,415,self.referee_name(),13,JADE,True,"e")
         if not self.ply:
             self.text(656,466,"KataGo plays both colors locally.",15,MUTED)
             self.text(656,492,"The referee estimates the lead after each move.",13,MUTED)
@@ -286,6 +286,30 @@ class App:
                 lead = -estimates[turn]["white_lead"]
                 self.text(1007,y,f"{'Black' if lead>=0 else 'White'} +{abs(lead):.1f} pts",
                           13,JADE if not row else MUTED,False,"e")
+
+    def referee_name(self):
+        tier = self.record.get("referee_tier", experiment.DEFAULT_REFEREE)
+        return f"Referee  ·  {engine.RATINGS[tier]:,.1f} Elo"
+
+    def referee_progress(self):
+        rule = self.record.get("auto_resign")
+        if not rule:
+            return "Auto-stop off"
+        checks = [c for c in self.record.get("resignation_checks", []) if c["ply"] <= self.ply]
+        due = checks[-1]["ply"] + rule["interval"] if checks else rule["first_ply"]
+        leader = checks[-1]["qualifying_winner"] if checks else None
+        count = 0
+        if leader:
+            for check in reversed(checks):
+                if check["qualifying_winner"] != leader:
+                    break
+                count += 1
+        if count == rule["consecutive"]:
+            return f"{COLORS[leader]} met all {count} checks"
+        if self.record.get("move_limit") is not None and due >= self.record["move_limit"]:
+            return "No check before limit"
+        streak = f"{COLORS[leader]} {count}/{rule['consecutive']}  ·  " if count else ""
+        return f"{streak}Next check {due}"
 
     def draw(self):
         self.c.delete("all")
@@ -323,7 +347,9 @@ class App:
         self.draw_board()
         self.rect(636,83,392,164,"white",15)
         self.text(656,109,self.label,15,INK,True)
-        cap = "No limit" if limit is None else ("1 move" if limit==1 else f"{limit} moves")
+        cap = "No limit" if limit is None else f"Limit {limit}"
+        if self.label == "Study replays":
+            cap = f"{self.total} moves"
         self.text(1007,109,f"{cap}   /   7.5 komi",13,MUTED,False,"e")
         if self.label == "Study replays":
             tier, mode = r["katago_tier"], r["condition"]
@@ -345,10 +371,13 @@ class App:
                 self.text(656+dx,143,side,13,MUTED)
                 self.text(656+dx,165,name,15,INK,True)
             if self.busy:
-                self.text(656,209,"Strong referee   /   Raw network estimate",13,JADE,True)
+                self.text(656,209,self.referee_name(),13,JADE,True)
+                self.text(1008,209,self.referee_progress(),13,JADE,True,"e")
             else:
-                self.button(656,190,352,36,"Back to study replays",
-                            lambda:self.choose(*self.last_replay), "light")
+                self.text(656,201,self.referee_name(),13,JADE,True)
+                self.text(656,222,self.referee_progress(),12,MUTED)
+                self.button(851,190,157,40,"Back to study replays",
+                            lambda:self.choose(*self.last_replay), "light",size=13)
         self.rect(636,261,392,117,INK,15)
         ev = next((v for v in reversed(r["referee_evaluations"]) if v["ply"] == ply),None)
         self.text(656,286,f"Black   ·   {NAMES[players['B']['type']]}",14,"#ffffff",True)
@@ -393,9 +422,15 @@ class App:
         if self.source:
             self.dot(839,707,5,JADE)
             self.button(851,690,162,34,f"Go to move {self.source}  ↗",lambda:self.seek(self.source),"light",self.busy,13)
-        status = self.message or "Strong referee estimate only. No winner is assigned."
+        status = self.message or "Referee estimate only. No winner is assigned."
         if r.get("result") and ply==self.total:
-            status = f"No legal placement left. Final area score: {r['result']}"
+            if r.get("end_reason") == "auto_resign":
+                side = COLORS[r["result"][0]]
+                status = f"Referee awarded {side} the win at move {ply}  ·  {r['result']}"
+            else:
+                status = f"No legal placement left. Final area score: {r['result']}"
+        elif r.get("end_reason") == "move_limit" and ply==self.total:
+            status = "Move limit reached. Estimate only, no winner."
         self.text(647,744,status,13,MUTED)
 
     def open_folder(self):
@@ -472,7 +507,7 @@ class App:
     def setup(self, selected=None):
         if self.busy:
             return
-        w = self.dialog("New experiment   ·   19×19   ·   Go Notes 1.3")
+        w = self.dialog("New experiment   ·   19×19   ·   Go Notes 1.4")
         w.resizable(False, False)
         p = self.p
         width, height = 1010, 650
@@ -499,7 +534,9 @@ class App:
             kinds[picked].set("katago")
 
         label(w, "New experiment", 22, 12, 270, 44, 25, True)
-        label(w, "19 × 19     /     7.5 komi     /     Strong referee", 24, 51, 325, 24, 13, False, MUTED)
+        referee_tier = self.record.get("referee_tier", experiment.DEFAULT_REFEREE)
+        auto_resign = self.record.get("auto_resign")
+        summary = label(w, "", 24, 51, 345, 24, 13, False, MUTED)
         choices = {}
         for x, color in ((380, "B"), (698, "W")):
             label(w, COLORS[color], x, 24, 62, 43, 15, True)
@@ -514,8 +551,12 @@ class App:
         form = place(tk.Frame(w, bg="white"), 686, 90, 302, 520)
         previous = self.record.get("move_limit", experiment.DEFAULT_MOVE_LIMIT)
         unlimited = tk.BooleanVar(w, previous is None)
-        label(form, "Total moves", 16, 13, 165, 26, 16, True)
-        limit = place(ttk.Combobox(form, name="limit", values=(25,50,100,150,200,300),
+        label(form, "Total moves", 16, 10, 117, 32, 16, True)
+        place(tk.Button(form, name="referee", text="Referee & auto-stop  ›", command=lambda: configure_referee(),
+                        bg=PALE, fg=JADE, activebackground=JADE, activeforeground="white", bd=0,
+                        cursor="hand2", font=self.font(13, True)), 135, 10, 151, 29)
+        limit_text = tk.StringVar(w)
+        limit = place(ttk.Combobox(form, name="limit", textvariable=limit_text, values=(25,50,100,150,200,300),
                                    font=self.font(15)), 16, 46, 133, 32)
         limit.set(str(previous or experiment.DEFAULT_MOVE_LIMIT))
         place(tk.Checkbutton(form, name="unlimited", text="No limit", variable=unlimited, bg="white",
@@ -578,6 +619,7 @@ class App:
             higher.configure(text="Same network on both sides" if delta == 0 else
                              f"{'Black' if delta > 0 else 'White'} has the higher rating")
             heavy = any(engine.TARGETS[getattr(chart, side)] >= 12000 for side in chart.enabled)
+            heavy |= engine.RATINGS[referee_tier] >= 11000
             note = ("Large networks can take tens of seconds per move on CPU." if heavy else
                     "Missing engine files and weights download on start.")
             footer.configure(text=note, fg=RED if heavy else MUTED)
@@ -636,20 +678,160 @@ class App:
                         editors[c].focus_set()
                         return
                 if count is None and not messagebox.askokcancel("No move limit",
-                        "Paid API calls will continue until you stop the run or no legal placement remains. Continue?",
+                        "Paid API calls continue until the run ends. A referee decision is not guaranteed. Continue?",
                         parent=w, default="cancel"):
                     return
             w.destroy()
-            self.start(specs, api_key, templates, move_limit=count)
+            self.start(specs, api_key, templates, move_limit=count,
+                       referee_tier=referee_tier, auto_resign=auto_resign)
 
         go = tk.Button(form, name="start", command=start, fg="white", bg=JADE, activebackground=INK,
                        activeforeground="white", font=self.font(15,True), bd=0, cursor="hand2")
         place(go, 16, 460, 270, 44)
 
+        def limit_blocks(rule):
+            if not rule or unlimited.get():
+                return False
+            try:
+                return int(limit_text.get().strip()) <= experiment.earliest_stop(rule)
+            except ValueError:
+                return False
+
         def show_limit(*_):
             limit.configure(state="disabled" if unlimited.get() else "normal")
-            detail.configure(text="Until stopped or no move is legal." if unlimited.get()
-                             else "Both sides combined. Type any count.")
+            summary.configure(text=f"19 × 19    /    7.5 komi    /    Referee {engine.RATINGS[referee_tier]:,.1f} Elo")
+            if auto_resign:
+                earliest = experiment.earliest_stop(auto_resign)
+                blocked = limit_blocks(auto_resign)
+                detail.configure(text=(f"Raise limit above {earliest} for auto-stop." if blocked else
+                                       f"Auto-stop on  ·  Earliest move {earliest}"),
+                                 fg=RED if blocked else JADE)
+            else:
+                detail.configure(text=("No move cap" if unlimited.get() else "Both colors combined")
+                                 + "  ·  Auto-stop off", fg=MUTED)
+
+        def configure_referee():
+            """Edit a private copy so Cancel leaves the experiment unchanged."""
+            box = tk.Toplevel(w, name="referee_settings", bg=PAPER)
+            box.title("Referee & auto-stop   ·   Go Notes 1.4")
+            box.transient(w)
+            box.resizable(False, False)
+            box.geometry(f"{p(width)}x{p(height)}+{w.winfo_x()}+{w.winfo_y()}")
+            box.grab_set()
+
+            def close(*_):
+                box.destroy()
+                w.grab_set()
+
+            box.protocol("WM_DELETE_WINDOW", close)
+            box.bind("<Escape>", close)
+            label(box, "Referee & auto-stop", 22, 12, 465, 44, 25, True)
+            label(box, "Choose a local evaluator. Both player settings stay unchanged.",
+                  24, 51, 711, 24, 14, False, MUTED)
+            panel = place(tk.Frame(box, bg="white", name="rule"), 686, 90, 302, 520)
+            enabled = tk.BooleanVar(box, auto_resign is not None)
+            place(tk.Checkbutton(panel, name="enabled", text="Enable auto-stop", variable=enabled,
+                                 bg="white", activebackground="white", fg=JADE, font=self.font(17,True),
+                                 anchor="w", cursor="hand2", highlightthickness=0), 12, 11, 275, 34)
+            label(panel, "One side must meet both thresholds\non consecutive scheduled checks.",
+                  16, 49, 274, 43, 13, False, MUTED)
+            place(tk.Frame(panel, bg=LINE), 16, 103, 270, 1)
+            options = (("first_ply", "First check at move"), ("interval", "Moves between checks"),
+                       ("consecutive", "Consecutive checks"), ("winrate", "Win probability (%)"),
+                       ("lead", "Lead (points)"))
+            inputs = {}
+            for i, (field, title) in enumerate(options):
+                y = 118 + 43*i
+                label(panel, title, 16, y, 174, 32, 14)
+                var = tk.StringVar(box)
+                entry = place(ttk.Entry(panel, name=field, justify="center", textvariable=var,
+                                        font=self.font(15)), 196, y, 90, 32)
+                inputs[field] = var, entry
+            status = label(panel, "", 16, 336, 272, 27, 15, True, JADE)
+            help_text = label(panel, "", 16, 364, 272, 66, 13, False, MUTED)
+            help_text.configure(wraplength=p(267))
+            tip = label(box, "", 24, 612, 940, 29, 13, False, MUTED)
+
+            def network_tip():
+                heavy = engine.TARGETS[picker.current] >= 12000
+                tip.configure(text=("Large referee networks can slow down every move on a CPU." if heavy else
+                                    "The referee uses a local raw network estimate after each placement."),
+                              fg=RED if heavy else MUTED)
+
+            picker = EloChart(box, self.scale, "Strong", "Strong", network_tip, None, referee=referee_tier)
+            place(picker, 22, 90, picker.WIDTH, picker.HEIGHT)
+            picker.focus_set()
+
+            def read_rule():
+                if not enabled.get():
+                    return None
+                values = {name: var.get().strip() for name, (var, _) in inputs.items()}
+                if any(not values[field].isdecimal() for field in ("first_ply", "interval", "consecutive")):
+                    raise ValueError("Enter positive whole numbers for the first three fields.")
+                try:
+                    rule = dict(first_ply=int(values["first_ply"]), interval=int(values["interval"]),
+                                consecutive=int(values["consecutive"]), winrate=float(values["winrate"])/100,
+                                lead=float(values["lead"]))
+                except ValueError:
+                    raise ValueError("Use numbers only. Enter 99 for a 99% win probability.") from None
+                return experiment.resign_settings(rule)
+
+            def apply_rule():
+                nonlocal referee_tier, auto_resign
+                auto_resign = read_rule()
+                referee_tier = picker.current
+                close()
+                show_limit()
+                switch()
+
+            def button(parent, key, title, fn, x, y, width, active=False):
+                return place(tk.Button(parent, name=key, text=title, command=fn, bd=0, cursor="hand2",
+                                       font=self.font(14,True), fg="white" if active else JADE,
+                                       bg=JADE if active else PALE, activebackground=INK,
+                                       activeforeground="white"), x,y,width,42)
+
+            button(panel,"cancel","Cancel",close,16,462,92)
+            apply = button(panel,"apply","Apply settings",apply_rule,118,462,168,True)
+
+            def refresh(*_):
+                for _, entry in inputs.values():
+                    entry.configure(state="normal" if enabled.get() else "disabled")
+                try:
+                    rule = read_rule()
+                except ValueError as error:
+                    apply.configure(state="disabled")
+                    status.configure(text="Check the settings", fg=RED)
+                    help_text.configure(text=str(error), fg=RED)
+                    return
+                apply.configure(state="normal")
+                if not rule:
+                    status.configure(text="Evaluation only", fg=INK)
+                    help_text.configure(text="The referee records estimates without ending the run.", fg=MUTED)
+                    return
+                first = experiment.earliest_stop(rule)
+                blocked = limit_blocks(rule)
+                status.configure(text=f"Earliest stop  ·  Move {first}", fg=RED if blocked else JADE)
+                help_text.configure(text=(f"Your move limit takes priority. Raise it above {first} or adjust the "
+                                          "checks to allow an early result." if blocked else
+                                          "A missed check or a change of leader resets the streak. "
+                                          "Both colors count toward the move total."), fg=RED if blocked else MUTED)
+
+            def populate(rule):
+                for name, (var, _) in inputs.items():
+                    var.set(f"{100*rule[name]:.14g}" if name == "winrate" else str(rule[name]))
+
+            def defaults():
+                populate(experiment.RESIGN_POLICY)
+                picker.select(experiment.DEFAULT_REFEREE)
+                enabled.set(True)
+
+            button(box, "defaults", "Use study rule", defaults, 828, 21, 160)
+            populate(auto_resign or experiment.RESIGN_POLICY)
+            for var, _ in inputs.values():
+                var.trace_add("write", refresh)
+            enabled.trace_add("write", refresh)
+            network_tip()
+            refresh()
 
         for x in (20, 335):
             place(tk.Frame(dual, bg="white"), x, 94, 295, 404)
@@ -691,11 +873,14 @@ class App:
                 go.configure(text="Start run with paid API calls")
 
         unlimited.trace_add("write", show_limit)
+        limit_text.trace_add("write", show_limit)
         show_limit()
         switch()
 
-    def start(self, players, key, templates, *, move_limit=experiment.DEFAULT_MOVE_LIMIT):
+    def start(self, players, key, templates, *, move_limit=experiment.DEFAULT_MOVE_LIMIT,
+              referee_tier=experiment.DEFAULT_REFEREE, auto_resign=None):
         self.load(dict(players=players, moves=[], notes=[], move_limit=move_limit, result=None,
+                       referee_tier=referee_tier, auto_resign=auto_resign, resignation_checks=[],
                        referee_evaluations=[]),0,"Live experiment")
         self.templates = templates
         self.busy = True
@@ -707,14 +892,15 @@ class App:
 
         def worker():
             try:
-                required = {"Strong"} | {p["tier"] for p in players.values() if p["type"] == "katago"}
+                required = {referee_tier} | {p["tier"] for p in players.values() if p["type"] == "katago"}
                 if not engine.installed(required):
                     events.put(("install", None))
                     engine.install(required)
                 if stop.is_set():
                     raise InterruptedError
                 reason = experiment.play(folder, key, players, events.put, stop,
-                                         templates=templates, move_limit=move_limit)
+                                         templates=templates, move_limit=move_limit,
+                                         referee_tier=referee_tier, auto_resign=auto_resign)
                 events.put(("complete",reason))
             except InterruptedError:
                 events.put(("finished","Run stopped."))
@@ -739,6 +925,8 @@ class App:
                     self.message = waiting()
                 elif kind=="referee":
                     self.record["referee_evaluations"].append(value)
+                elif kind=="check":
+                    self.record["resignation_checks"].append(value)
                 elif kind=="note":
                     self.record["notes"].append(value)
                 elif kind=="install":
@@ -753,8 +941,12 @@ class App:
                     self.busy = False
                     self.label = "Run replay"
                     if kind=="complete":
+                        self.record["end_reason"] = value
                         if value=="no_legal_placement":
                             self.record["result"] = result_text(self.game.score())
+                        elif value=="auto_resign":
+                            winner = self.record["resignation_checks"][-1]["qualifying_winner"]
+                            self.record["result"] = winner + "+R"
                         self.message = "Run complete. The record is saved."
                     else:
                         self.message = "Run interrupted. Existing records have been kept." if kind=="error" else value
