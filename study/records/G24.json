@@ -1,0 +1,665 @@
+{
+  "id": "G24",
+  "tier": "14k",
+  "policy": "rag",
+  "ending": "attempt_limit",
+  "result": null,
+  "moves": [
+    [
+      "B",
+      "Q16"
+    ],
+    [
+      "W",
+      "D4"
+    ],
+    [
+      "B",
+      "Q4"
+    ],
+    [
+      "W",
+      "D16"
+    ],
+    [
+      "B",
+      "K10"
+    ],
+    [
+      "W",
+      "R3"
+    ],
+    [
+      "B",
+      "R4"
+    ],
+    [
+      "W",
+      "Q3"
+    ],
+    [
+      "B",
+      "S3"
+    ],
+    [
+      "W",
+      "S2"
+    ],
+    [
+      "B",
+      "S4"
+    ],
+    [
+      "W",
+      "O3"
+    ],
+    [
+      "B",
+      "P3"
+    ],
+    [
+      "W",
+      "P2"
+    ],
+    [
+      "B",
+      "P4"
+    ],
+    [
+      "W",
+      "N2"
+    ],
+    [
+      "B",
+      "O4"
+    ],
+    [
+      "W",
+      "N4"
+    ],
+    [
+      "B",
+      "Q10"
+    ],
+    [
+      "W",
+      "N6"
+    ],
+    [
+      "B",
+      "O5"
+    ],
+    [
+      "W",
+      "N5"
+    ],
+    [
+      "B",
+      "K16"
+    ],
+    [
+      "W",
+      "R17"
+    ],
+    [
+      "B",
+      "R16"
+    ],
+    [
+      "W",
+      "Q17"
+    ],
+    [
+      "B",
+      "F10"
+    ],
+    [
+      "W",
+      "P16"
+    ],
+    [
+      "B",
+      "R10"
+    ],
+    [
+      "W",
+      "P7"
+    ],
+    [
+      "B",
+      "O6"
+    ],
+    [
+      "W",
+      "O7"
+    ],
+    [
+      "B",
+      "D10"
+    ],
+    [
+      "W",
+      "R7"
+    ],
+    [
+      "B",
+      "Q7"
+    ],
+    [
+      "W",
+      "Q8"
+    ],
+    [
+      "B",
+      "Q6"
+    ],
+    [
+      "W",
+      "R8"
+    ],
+    [
+      "B",
+      "P6"
+    ],
+    [
+      "W",
+      "S6"
+    ],
+    [
+      "B",
+      "R6"
+    ],
+    [
+      "W",
+      "S5"
+    ]
+  ],
+  "notes": [
+    {
+      "ply": 1,
+      "color": "B",
+      "move": "Q16",
+      "note": "Open on an empty 4-4 star point in the upper-right corner to claim territory and influence.",
+      "anchor": "Q16",
+      "retrieval": {
+        "source_ply": null,
+        "reason": "No earlier note for this player."
+      }
+    },
+    {
+      "ply": 3,
+      "color": "B",
+      "move": "Q4",
+      "note": "Take the empty lower-right 4-4 point to claim a second corner and build influence.",
+      "anchor": "Q4",
+      "retrieval": {
+        "source_ply": 1,
+        "reason": "Nearest anchor to D4: Q16, grid distance 24."
+      }
+    },
+    {
+      "ply": 5,
+      "color": "B",
+      "move": "K10",
+      "note": "Play tengen on the mirror axis so White can no longer mirror, and gain central influence.",
+      "anchor": "K10",
+      "retrieval": {
+        "source_ply": 1,
+        "reason": "Nearest anchor to D16: Q16, grid distance 12."
+      }
+    },
+    {
+      "ply": 7,
+      "color": "B",
+      "move": "R4",
+      "note": "The previous Q4 note matches the board; now block the 3-3 invasion at R4, pushing White toward the bottom corner while building right-side influence.",
+      "anchor": "R4",
+      "retrieval": {
+        "source_ply": 3,
+        "reason": "Nearest anchor to R3: Q4, grid distance 2."
+      }
+    },
+    {
+      "ply": 9,
+      "color": "B",
+      "move": "S3",
+      "note": "Block the corner side at S3: White's Q3-R3 is pushed to the bottom edge (only P3/Q2/R2 liberties), and Black's Q4-R4 wall gains the right side; S4 is the safe connection if White pushes at S2/T3.",
+      "anchor": "S3",
+      "retrieval": {
+        "source_ply": 7,
+        "reason": "After Q3, the group at R4 lost liberties (5 to 4). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 11,
+      "color": "B",
+      "move": "S4",
+      "note": "Connect at S4: links S3 to the Q4-R4 wall into a strong 6-liberty group, keeps White Q3-R3 and S2 split and pressed to the bottom edge; watch White's R2 link.",
+      "anchor": "S4",
+      "retrieval": {
+        "source_ply": 9,
+        "reason": "After S2, the group at S3 lost liberties (3 to 2)."
+      }
+    },
+    {
+      "ply": 13,
+      "color": "B",
+      "move": "P3",
+      "note": "Cut at P3 between white O3 and its Q3-R3/S2 corner group; the stone connects out via P4 to Q4, keeping white split and cramped.",
+      "anchor": "P3",
+      "retrieval": {
+        "source_ply": 3,
+        "reason": "Nearest anchor to O3: Q4, grid distance 3."
+      }
+    },
+    {
+      "ply": 15,
+      "color": "B",
+      "move": "P4",
+      "note": "P4 saves the P3 cutting stone (in atari after W P2) by connecting it to the Q4-R4-S4-S3 group, keeping White's Q3-R3-S2 corner group split from O3-P2 and denying White a solid corner.",
+      "anchor": "P4",
+      "retrieval": {
+        "source_ply": 13,
+        "reason": "After P2, the group at P3 lost liberties (2 to 1)."
+      }
+    },
+    {
+      "ply": 17,
+      "color": "B",
+      "move": "O4",
+      "note": "Press white's O3 from above: O4 connects solidly to P4, takes the key extension point both sides want, widens the wall's base and keeps white's lower-right stones cramped and split.",
+      "anchor": "O4",
+      "retrieval": {
+        "source_ply": 13,
+        "reason": "Nearest anchor to N2: P3, grid distance 3."
+      }
+    },
+    {
+      "ply": 19,
+      "color": "B",
+      "move": "Q10",
+      "note": "White's lower-right stones are light and can run along the empty bottom edge, so no kill there; instead build the huge right side with the two 4-4 stones plus tengen — Q10 makes a solid 4th-line wall with ~3 files of territory behind it.",
+      "anchor": "Q10",
+      "retrieval": {
+        "source_ply": 17,
+        "reason": "After N4, the group at O4 lost liberties (8 to 7). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 21,
+      "color": "B",
+      "move": "O5",
+      "note": "O5 connects solidly to the O4 wall, extending it toward the center and right side; it presses white's N4/N6 stones and threatens the N5 cut that would separate them, so White must answer (N5) while Black builds the big right-side framework.",
+      "anchor": "O5",
+      "retrieval": {
+        "source_ply": 17,
+        "reason": "Nearest anchor to N6: O4, grid distance 3."
+      }
+    },
+    {
+      "ply": 23,
+      "color": "B",
+      "move": "K16",
+      "note": "K16 takes the midpoint of the open top side; with Q16 and K10 it builds a big top-right moyo and stops White's D16 expansion, while the lower-right fight is settled (White's corner groups live, our O4-S4 wall is strong facing the right side).",
+      "anchor": "K16",
+      "retrieval": {
+        "source_ply": 21,
+        "reason": "After N5, the group at O5 lost liberties (8 to 7). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 25,
+      "color": "B",
+      "move": "R16",
+      "note": "Block below White's 3-3 stone to keep it in the corner and preserve Black's right-side framework.",
+      "anchor": "R16",
+      "retrieval": {
+        "source_ply": 1,
+        "reason": "Nearest anchor to R17: Q16, grid distance 2."
+      }
+    },
+    {
+      "ply": 27,
+      "color": "B",
+      "move": "F10",
+      "note": "Extend left along row 10 to split White's two left-corner stones, reduce the left-side moyo, and stay linked to tengen/right-side framework; bottom-right fight is stable so tenuki.",
+      "anchor": "F10",
+      "retrieval": {
+        "source_ply": 25,
+        "reason": "After Q17, the group at R16 lost liberties (5 to 4). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 29,
+      "color": "B",
+      "move": "R10",
+      "note": "Claim the right-side midpoint: R10 connects to Q10 and secures the R/S/T edge territory bracketed by R16 and R4/S4.",
+      "anchor": "R10",
+      "retrieval": {
+        "source_ply": 25,
+        "reason": "After P16, the group at R16 lost liberties (4 to 3). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 31,
+      "color": "B",
+      "move": "O6",
+      "note": "O6 connects solidly to the O4-O5 wall, splits White's N6 chain from P7, and builds the center-right wall while attacking White's floating group; Black aims to seal the P-T right side into territory.",
+      "anchor": "O6",
+      "retrieval": {
+        "source_ply": 21,
+        "reason": "Nearest anchor to P7: O5, grid distance 3. Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 33,
+      "color": "B",
+      "move": "D10",
+      "note": "D10 is the vital point of the left side: it splits White's D4 and D16 stones, pushes their side framework back toward the edge, and extends Black's F10 stone into a solid wall supporting the center-top influence.",
+      "anchor": "D10",
+      "retrieval": {
+        "source_ply": 31,
+        "reason": "After O7, the group at O6 lost liberties (8 to 7). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 35,
+      "color": "B",
+      "move": "Q7",
+      "note": "Cut White's invading stones: Q7 separates the O7-P7 pair from R7, and with liberties at Q6/Q8 the stone extends up to the Q10/R10 group, attacking both white groups inside Black's right-side framework.",
+      "anchor": "Q7",
+      "retrieval": {
+        "source_ply": 29,
+        "reason": "Nearest anchor to R7: R10, grid distance 3. Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 37,
+      "color": "B",
+      "move": "Q6",
+      "note": "Extend the ataried Q7 cut stone to Q6: three liberties now, next move Q5 links it to the strong O4/Q4 group, keeping White's O7-P7 pair split from R7 and Q8.",
+      "anchor": "Q6",
+      "retrieval": {
+        "source_ply": 35,
+        "reason": "After Q8, the group at Q7 lost liberties (2 to 1)."
+      }
+    },
+    {
+      "ply": 39,
+      "color": "B",
+      "move": "P6",
+      "note": "P6 connects the Q6-Q7 cutting stone to the O5-O6 bottom group, secures the right-side chain, and presses on the O7-P7 pair.",
+      "anchor": "P6",
+      "retrieval": {
+        "source_ply": 35,
+        "reason": "Nearest anchor to R8: Q7, grid distance 2. Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 41,
+      "color": "B",
+      "move": "R6",
+      "note": "Connect Q6 to the main group and block the R6 link between S6 and the R7/Q8 stones; if White connects at S7, play S5 then Q5 to secure eyes at P5 and R5.",
+      "anchor": "R6",
+      "retrieval": {
+        "source_ply": 37,
+        "reason": "Nearest anchor to S6: Q6, grid distance 2. Tied candidates: chose the newest note."
+      }
+    }
+  ],
+  "referee": [
+    {
+      "ply": 1,
+      "white_lead": 0.825,
+      "white_win": 0.49471,
+      "black_win": 0.50529
+    },
+    {
+      "ply": 2,
+      "white_lead": -0.584,
+      "white_win": 0.52035,
+      "black_win": 0.47965
+    },
+    {
+      "ply": 3,
+      "white_lead": 0.462,
+      "white_win": 0.498437,
+      "black_win": 0.501563
+    },
+    {
+      "ply": 4,
+      "white_lead": -0.411,
+      "white_win": 0.515096,
+      "black_win": 0.484904
+    },
+    {
+      "ply": 5,
+      "white_lead": 3.721,
+      "white_win": 0.555067,
+      "black_win": 0.444933
+    },
+    {
+      "ply": 6,
+      "white_lead": 2.369,
+      "white_win": 0.553884,
+      "black_win": 0.446116
+    },
+    {
+      "ply": 7,
+      "white_lead": 3.443,
+      "white_win": 0.538159,
+      "black_win": 0.461841
+    },
+    {
+      "ply": 8,
+      "white_lead": 3.112,
+      "white_win": 0.563066,
+      "black_win": 0.436934
+    },
+    {
+      "ply": 9,
+      "white_lead": 6.611,
+      "white_win": 0.605018,
+      "black_win": 0.394982
+    },
+    {
+      "ply": 10,
+      "white_lead": 5.091,
+      "white_win": 0.594375,
+      "black_win": 0.405625
+    },
+    {
+      "ply": 11,
+      "white_lead": 9.028,
+      "white_win": 0.654068,
+      "black_win": 0.345932
+    },
+    {
+      "ply": 12,
+      "white_lead": 8.885,
+      "white_win": 0.664749,
+      "black_win": 0.335251
+    },
+    {
+      "ply": 13,
+      "white_lead": 9.889,
+      "white_win": 0.669837,
+      "black_win": 0.330163
+    },
+    {
+      "ply": 14,
+      "white_lead": 8.309,
+      "white_win": 0.673581,
+      "black_win": 0.326419
+    },
+    {
+      "ply": 15,
+      "white_lead": 11.073,
+      "white_win": 0.702924,
+      "black_win": 0.297076
+    },
+    {
+      "ply": 16,
+      "white_lead": 12.032,
+      "white_win": 0.740695,
+      "black_win": 0.259305
+    },
+    {
+      "ply": 17,
+      "white_lead": 11.681,
+      "white_win": 0.713977,
+      "black_win": 0.286023
+    },
+    {
+      "ply": 18,
+      "white_lead": 13.416,
+      "white_win": 0.760608,
+      "black_win": 0.239392
+    },
+    {
+      "ply": 19,
+      "white_lead": 14.435,
+      "white_win": 0.759604,
+      "black_win": 0.240396
+    },
+    {
+      "ply": 20,
+      "white_lead": 13.998,
+      "white_win": 0.75711,
+      "black_win": 0.24289
+    },
+    {
+      "ply": 21,
+      "white_lead": 16.761,
+      "white_win": 0.802789,
+      "black_win": 0.197211
+    },
+    {
+      "ply": 22,
+      "white_lead": 17.525,
+      "white_win": 0.830287,
+      "black_win": 0.169713
+    },
+    {
+      "ply": 23,
+      "white_lead": 18.611,
+      "white_win": 0.828179,
+      "black_win": 0.171821
+    },
+    {
+      "ply": 24,
+      "white_lead": 16.561,
+      "white_win": 0.825559,
+      "black_win": 0.174441
+    },
+    {
+      "ply": 25,
+      "white_lead": 18.725,
+      "white_win": 0.818579,
+      "black_win": 0.181421
+    },
+    {
+      "ply": 26,
+      "white_lead": 16.494,
+      "white_win": 0.809536,
+      "black_win": 0.190464
+    },
+    {
+      "ply": 27,
+      "white_lead": 26.107,
+      "white_win": 0.898835,
+      "black_win": 0.101165
+    },
+    {
+      "ply": 28,
+      "white_lead": 24.971,
+      "white_win": 0.916524,
+      "black_win": 0.083476
+    },
+    {
+      "ply": 29,
+      "white_lead": 31.034,
+      "white_win": 0.945485,
+      "black_win": 0.054515
+    },
+    {
+      "ply": 30,
+      "white_lead": 27.009,
+      "white_win": 0.923334,
+      "black_win": 0.076666
+    },
+    {
+      "ply": 31,
+      "white_lead": 32.414,
+      "white_win": 0.931581,
+      "black_win": 0.068419
+    },
+    {
+      "ply": 32,
+      "white_lead": 30.067,
+      "white_win": 0.935683,
+      "black_win": 0.064317
+    },
+    {
+      "ply": 33,
+      "white_lead": 37.422,
+      "white_win": 0.959006,
+      "black_win": 0.040994
+    },
+    {
+      "ply": 34,
+      "white_lead": 40.516,
+      "white_win": 0.963442,
+      "black_win": 0.036558
+    },
+    {
+      "ply": 35,
+      "white_lead": 37.811,
+      "white_win": 0.955056,
+      "black_win": 0.044944
+    },
+    {
+      "ply": 36,
+      "white_lead": 42.169,
+      "white_win": 0.971854,
+      "black_win": 0.028146
+    },
+    {
+      "ply": 37,
+      "white_lead": 40.356,
+      "white_win": 0.957239,
+      "black_win": 0.042761
+    },
+    {
+      "ply": 38,
+      "white_lead": 42.469,
+      "white_win": 0.966134,
+      "black_win": 0.033866
+    },
+    {
+      "ply": 39,
+      "white_lead": 47.603,
+      "white_win": 0.975682,
+      "black_win": 0.024318
+    },
+    {
+      "ply": 40,
+      "white_lead": 51.257,
+      "white_win": 0.97473,
+      "black_win": 0.02527
+    },
+    {
+      "ply": 41,
+      "white_lead": 55.236,
+      "white_win": 0.978796,
+      "black_win": 0.021204
+    },
+    {
+      "ply": 42,
+      "white_lead": 58.051,
+      "white_win": 0.98215,
+      "black_win": 0.017849
+    }
+  ],
+  "checks": []
+}

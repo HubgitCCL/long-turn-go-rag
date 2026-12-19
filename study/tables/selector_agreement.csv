@@ -1,0 +1,8 @@
+selector,eligible,same,changed,percent_agreement
+recency,406,187,219,46.059
+nearest,406,361,45,88.916
+played_anchor,406,406,0,100.0
+last_4,406,278,128,68.473
+last_8,406,314,92,77.34
+last_16,406,348,58,85.714
+last_32,406,383,23,94.335

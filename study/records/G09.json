@@ -1,0 +1,1896 @@
+{
+  "id": "G09",
+  "tier": "4k",
+  "policy": "rag",
+  "ending": "auto_resign",
+  "result": "W+R",
+  "moves": [
+    [
+      "B",
+      "Q16"
+    ],
+    [
+      "W",
+      "S19"
+    ],
+    [
+      "B",
+      "D4"
+    ],
+    [
+      "W",
+      "T18"
+    ],
+    [
+      "B",
+      "S18"
+    ],
+    [
+      "W",
+      "R18"
+    ],
+    [
+      "B",
+      "S17"
+    ],
+    [
+      "W",
+      "R17"
+    ],
+    [
+      "B",
+      "S16"
+    ],
+    [
+      "W",
+      "R16"
+    ],
+    [
+      "B",
+      "S15"
+    ],
+    [
+      "W",
+      "R15"
+    ],
+    [
+      "B",
+      "S14"
+    ],
+    [
+      "W",
+      "R14"
+    ],
+    [
+      "B",
+      "S13"
+    ],
+    [
+      "W",
+      "R13"
+    ],
+    [
+      "B",
+      "S12"
+    ],
+    [
+      "W",
+      "R12"
+    ],
+    [
+      "B",
+      "S11"
+    ],
+    [
+      "W",
+      "R11"
+    ],
+    [
+      "B",
+      "S10"
+    ],
+    [
+      "W",
+      "R10"
+    ],
+    [
+      "B",
+      "S9"
+    ],
+    [
+      "W",
+      "R9"
+    ],
+    [
+      "B",
+      "S8"
+    ],
+    [
+      "W",
+      "R8"
+    ],
+    [
+      "B",
+      "S7"
+    ],
+    [
+      "W",
+      "R7"
+    ],
+    [
+      "B",
+      "S6"
+    ],
+    [
+      "W",
+      "R6"
+    ],
+    [
+      "B",
+      "S5"
+    ],
+    [
+      "W",
+      "R5"
+    ],
+    [
+      "B",
+      "S4"
+    ],
+    [
+      "W",
+      "R4"
+    ],
+    [
+      "B",
+      "S3"
+    ],
+    [
+      "W",
+      "R3"
+    ],
+    [
+      "B",
+      "D16"
+    ],
+    [
+      "W",
+      "S2"
+    ],
+    [
+      "B",
+      "T3"
+    ],
+    [
+      "W",
+      "T2"
+    ],
+    [
+      "B",
+      "T5"
+    ],
+    [
+      "W",
+      "R2"
+    ],
+    [
+      "B",
+      "T7"
+    ],
+    [
+      "W",
+      "Q19"
+    ],
+    [
+      "B",
+      "T17"
+    ],
+    [
+      "W",
+      "Q17"
+    ],
+    [
+      "B",
+      "D10"
+    ],
+    [
+      "W",
+      "R19"
+    ],
+    [
+      "B",
+      "F17"
+    ],
+    [
+      "W",
+      "P16"
+    ],
+    [
+      "B",
+      "K10"
+    ],
+    [
+      "W",
+      "C10"
+    ],
+    [
+      "B",
+      "B10"
+    ],
+    [
+      "W",
+      "C11"
+    ],
+    [
+      "B",
+      "D11"
+    ],
+    [
+      "W",
+      "C9"
+    ],
+    [
+      "B",
+      "D9"
+    ],
+    [
+      "W",
+      "C8"
+    ],
+    [
+      "B",
+      "T19"
+    ],
+    [
+      "W",
+      "D8"
+    ],
+    [
+      "B",
+      "E8"
+    ],
+    [
+      "W",
+      "E7"
+    ],
+    [
+      "B",
+      "D7"
+    ],
+    [
+      "W",
+      "D6"
+    ],
+    [
+      "B",
+      "C7"
+    ],
+    [
+      "W",
+      "B7"
+    ],
+    [
+      "B",
+      "T18"
+    ],
+    [
+      "W",
+      "C6"
+    ],
+    [
+      "B",
+      "K4"
+    ],
+    [
+      "W",
+      "D12"
+    ],
+    [
+      "B",
+      "K16"
+    ],
+    [
+      "W",
+      "E11"
+    ],
+    [
+      "B",
+      "E9"
+    ],
+    [
+      "W",
+      "E12"
+    ],
+    [
+      "B",
+      "F9"
+    ],
+    [
+      "W",
+      "F11"
+    ],
+    [
+      "B",
+      "G9"
+    ],
+    [
+      "W",
+      "G10"
+    ],
+    [
+      "B",
+      "H9"
+    ],
+    [
+      "W",
+      "H10"
+    ],
+    [
+      "B",
+      "J10"
+    ],
+    [
+      "W",
+      "J9"
+    ],
+    [
+      "B",
+      "K9"
+    ],
+    [
+      "W",
+      "J8"
+    ],
+    [
+      "B",
+      "K8"
+    ],
+    [
+      "W",
+      "J7"
+    ],
+    [
+      "B",
+      "Q15"
+    ],
+    [
+      "W",
+      "K7"
+    ],
+    [
+      "B",
+      "P15"
+    ],
+    [
+      "W",
+      "O15"
+    ],
+    [
+      "B",
+      "P14"
+    ],
+    [
+      "W",
+      "O14"
+    ],
+    [
+      "B",
+      "P13"
+    ],
+    [
+      "W",
+      "O13"
+    ],
+    [
+      "B",
+      "P12"
+    ],
+    [
+      "W",
+      "O12"
+    ],
+    [
+      "B",
+      "P11"
+    ],
+    [
+      "W",
+      "O11"
+    ],
+    [
+      "B",
+      "P10"
+    ],
+    [
+      "W",
+      "O10"
+    ],
+    [
+      "B",
+      "P9"
+    ],
+    [
+      "W",
+      "O9"
+    ],
+    [
+      "B",
+      "P8"
+    ],
+    [
+      "W",
+      "O8"
+    ],
+    [
+      "B",
+      "P7"
+    ],
+    [
+      "W",
+      "O7"
+    ],
+    [
+      "B",
+      "P6"
+    ],
+    [
+      "W",
+      "O6"
+    ],
+    [
+      "B",
+      "P5"
+    ],
+    [
+      "W",
+      "O5"
+    ],
+    [
+      "B",
+      "P4"
+    ],
+    [
+      "W",
+      "O4"
+    ],
+    [
+      "B",
+      "P3"
+    ],
+    [
+      "W",
+      "O3"
+    ],
+    [
+      "B",
+      "P2"
+    ],
+    [
+      "W",
+      "O2"
+    ],
+    [
+      "B",
+      "G8"
+    ],
+    [
+      "W",
+      "Q2"
+    ],
+    [
+      "B",
+      "P1"
+    ],
+    [
+      "W",
+      "Q1"
+    ]
+  ],
+  "notes": [
+    {
+      "ply": 1,
+      "color": "B",
+      "move": "Q16",
+      "note": "Open on the 4-4 point; take corners first, then sides.",
+      "anchor": "Q16",
+      "retrieval": {
+        "source_ply": null,
+        "reason": "No earlier note for this player."
+      }
+    },
+    {
+      "ply": 3,
+      "color": "B",
+      "move": "D4",
+      "note": "White's S19 is a low first-line move; ignore it and take the far empty 4-4 corner at D4.",
+      "anchor": "D4",
+      "retrieval": {
+        "source_ply": 1,
+        "reason": "Nearest anchor to S19: Q16, grid distance 5."
+      }
+    },
+    {
+      "ply": 5,
+      "color": "B",
+      "move": "S18",
+      "note": "Take the 2-2 point to split White's corner stones and attack them.",
+      "anchor": "S18",
+      "retrieval": {
+        "source_ply": 1,
+        "reason": "Nearest anchor to T18: Q16, grid distance 5."
+      }
+    },
+    {
+      "ply": 7,
+      "color": "B",
+      "move": "S17",
+      "note": "Extend down the right side to save the atari stone and keep White's corner stones split.",
+      "anchor": "S17",
+      "retrieval": {
+        "source_ply": 5,
+        "reason": "After R18, the group at S18 lost liberties (2 to 1)."
+      }
+    },
+    {
+      "ply": 9,
+      "color": "B",
+      "move": "S16",
+      "note": "Vital point S16: extend the S17-S18 group to gain liberties (it dies to W S16 otherwise) and threaten T17 to capture T18/S19.",
+      "anchor": "S16",
+      "retrieval": {
+        "source_ply": 7,
+        "reason": "After R17, the group at S17 lost liberties (3 to 2). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 11,
+      "color": "B",
+      "move": "S15",
+      "note": "Extend at S15: the S16-S18 chain jumps to 5 liberties (S14/R15/T15/T16/T17), prevents W S15 atari, and threatens T17 atari on T18 (T19 connection would lose S19/T18/T19 to B R19).",
+      "anchor": "S15",
+      "retrieval": {
+        "source_ply": 9,
+        "reason": "After R16, the group at S16 lost liberties (4 to 3). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 13,
+      "color": "B",
+      "move": "S14",
+      "note": "S14 is urgent: if W plays S14 first the S15-S18 chain has only the dead-end T15-T17 strip (T18 is white) and dies (e.g. B T17 W S14, then T15/T16 self-fill and get captured). S14 extends to 6 liberties (S13, R14, T14, T15, T16, T17), keeps the corner group (S19/T18, 3 libs T17/T19/R19) under pressure, and avoids the R19 sacrifice that W Q19 refutes.",
+      "anchor": "S14",
+      "retrieval": {
+        "source_ply": 11,
+        "reason": "After R15, the group at S15 lost liberties (5 to 4). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 15,
+      "color": "B",
+      "move": "S13",
+      "note": "S13 is the semeai vital point: S-chain goes from 5 to 7 liberties (S12, R13, T13-T17) vs White chain's 6, so Black wins the race; any tenuki lets W S13 leave Black 4 vs 6 and dead. Black can then crawl the S-file/keep the T-file as eye space, while T17 invasions by White fail to B T16 + R19 capture.",
+      "anchor": "S13",
+      "retrieval": {
+        "source_ply": 13,
+        "reason": "After R14, the group at S14 lost liberties (6 to 5). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 17,
+      "color": "B",
+      "move": "S12",
+      "note": "Extend the S-chain at S12 (6→8 libs: S11, R12, T12-T17); after W R12 keep crawling the S-file so T13-T17 stay as eye space, and any W T17 invasion still fails to B T16 + R19 capture.",
+      "anchor": "S12",
+      "retrieval": {
+        "source_ply": 15,
+        "reason": "After R13, the group at S13 lost liberties (7 to 6). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 19,
+      "color": "B",
+      "move": "S11",
+      "note": "Crawl/block at S11: S-chain libs 7→9 (R11, S10, T11, T12-T17), denies W the S11 cut and keeps White boxed on the R-file with T12-T17 as eye corridor; if W R11 then B S10 continues the crawl, and any W T17 still fails to B T16 + R19 capture.",
+      "anchor": "S11",
+      "retrieval": {
+        "source_ply": 17,
+        "reason": "After R12, the group at S12 lost liberties (8 to 7). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 21,
+      "color": "B",
+      "move": "S10",
+      "note": "Continue the crawl at S10: the S-chain gains lower-side liberties and escape routes while preserving T11-T17 as the eye corridor; if White presses at R10, keep extending downward and build eyes in the T-file.",
+      "anchor": "S10",
+      "retrieval": {
+        "source_ply": 19,
+        "reason": "After R11, the group at S11 lost liberties (9 to 8). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 23,
+      "color": "B",
+      "move": "S9",
+      "note": "Crawl S9: extends the S-chain, adds S8/R9/T9 liberties, keeps T10-T17 as eye corridor; answer White's R9 by continuing down, or if blocked at S8, close eyes with T13/T15/T17.",
+      "anchor": "S9",
+      "retrieval": {
+        "source_ply": 21,
+        "reason": "After R10, the group at S10 lost liberties (10 to 9). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 25,
+      "color": "B",
+      "move": "S8",
+      "note": "Extend S8: adds S7/R8/T8 liberties and keeps the S-chain connected; if White blocks below, escape sideways through R8, otherwise continue downward or preserve T-file eye space.",
+      "anchor": "S8",
+      "retrieval": {
+        "source_ply": 23,
+        "reason": "After R9, the group at S9 lost liberties (11 to 10). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 27,
+      "color": "B",
+      "move": "S7",
+      "note": "S7 extends the S-chain (S8's R8 escape is gone—R8 is White), adding S6/T7 liberties and making R7 shared; if White descends R7, mirror S6 downward along the bottom edge and keep the T-file/T18 ko as the tempo resource.",
+      "anchor": "S7",
+      "retrieval": {
+        "source_ply": 25,
+        "reason": "After R8, the group at S8 lost liberties (12 to 11). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 29,
+      "color": "B",
+      "move": "S6",
+      "note": "With White's R7 descent, mirror it with S6: the S-chain gains T6/S5/R6 (13+ liberties), so keep stepping down the S-file in time with White's R-file mirror and hold T17/T19 at T18 as the tempo/ko resource.",
+      "anchor": "S6",
+      "retrieval": {
+        "source_ply": 27,
+        "reason": "After R7, the group at S7 lost liberties (13 to 12). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 31,
+      "color": "B",
+      "move": "S5",
+      "note": "Mirror White's R6 descent with S5: the S-chain connects S6 and gains S4/T5 plus the shared R5 point, keeping liberty parity with the R-chain; keep stepping down the S-file and hold T17/T19 as the tempo resource at T18.",
+      "anchor": "S5",
+      "retrieval": {
+        "source_ply": 29,
+        "reason": "After R6, the group at S6 lost liberties (14 to 13). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 33,
+      "color": "B",
+      "move": "S4",
+      "note": "Continue the crawl at S4: extend the S-chain, gain S3/T4 plus shared R4, and keep T17/T19 as the tactical tempo resource.",
+      "anchor": "S4",
+      "retrieval": {
+        "source_ply": 31,
+        "reason": "After R5, the group at S5 lost liberties (15 to 14). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 35,
+      "color": "B",
+      "move": "S3",
+      "note": "Secure the S-chain's life by claiming the bottom-right corner; White S3 would otherwise seal Black into the 1-wide T-file with no eyes. S3 blocks that, gives liberties S2/T3/R3, and links toward the open bottom and the D4 stone.",
+      "anchor": "S3",
+      "retrieval": {
+        "source_ply": 33,
+        "reason": "After R4, the group at S4 lost liberties (16 to 15). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 37,
+      "color": "B",
+      "move": "D16",
+      "note": "Take the last empty corner: D16 (4-4) pairs with D4 to build a big left-side framework, while Q16 already caps White's low right-side wall; White's S19/T18 group is alive via R19, and the T-file corridor stays Black's for now.",
+      "anchor": "D16",
+      "retrieval": {
+        "source_ply": 35,
+        "reason": "After R3, the group at S3 lost liberties (17 to 16). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 39,
+      "color": "B",
+      "move": "T3",
+      "note": "Play T3 to seal the bottom of the T-file corridor; then T5 and T7 give the S-chain two true eyes (T4, T6) and unconditional life.",
+      "anchor": "T3",
+      "retrieval": {
+        "source_ply": 35,
+        "reason": "After S2, the group at S3 lost liberties (16 to 15). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 41,
+      "color": "B",
+      "move": "T5",
+      "note": "T5 seals T4 as an eye; next T7 makes T6 a second eye (white probes at T6/T7 are captured), giving the S-chain unconditional life.",
+      "anchor": "T5",
+      "retrieval": {
+        "source_ply": 39,
+        "reason": "After T2, the group at T3 lost liberties (15 to 14). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 43,
+      "color": "B",
+      "move": "T7",
+      "note": "T7 encloses T6 as a second eye beside the T4 eye, making the long S-chain unconditionally alive.",
+      "anchor": "T7",
+      "retrieval": {
+        "source_ply": 35,
+        "reason": "Nearest anchor to R2: S3, grid distance 2."
+      }
+    },
+    {
+      "ply": 45,
+      "color": "B",
+      "move": "T17",
+      "note": "T17 seals T8-T16 as black territory and ataris White's T18; stale S18 split note ignored.",
+      "anchor": "T17",
+      "retrieval": {
+        "source_ply": 5,
+        "reason": "Nearest anchor to Q19: S18, grid distance 3. Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 47,
+      "color": "B",
+      "move": "D10",
+      "note": "Corners D4/D16/Q16 are set (right-side wall alive via T4/T6 eyes); now take the left side — D10 is the big middle extension of the D4-D16 two-star framework.",
+      "anchor": "D10",
+      "retrieval": {
+        "source_ply": 1,
+        "reason": "After Q17, the group at Q16 lost liberties (3 to 2)."
+      }
+    },
+    {
+      "ply": 49,
+      "color": "B",
+      "move": "F17",
+      "note": "Knight-enclose the top-left corner and start a big top-side moyo; White's top stones are low on the first line so this side is weakest for White.",
+      "anchor": "F17",
+      "retrieval": {
+        "source_ply": 5,
+        "reason": "Nearest anchor to R19: S18, grid distance 2."
+      }
+    },
+    {
+      "ply": 51,
+      "color": "B",
+      "move": "K10",
+      "note": "Right-side black chain already alive with eyes at T4/T6; play the central point K10 to expand the left framework and cap White's wall influence.",
+      "anchor": "K10",
+      "retrieval": {
+        "source_ply": 1,
+        "reason": "After P16, the group at Q16 lost liberties (2 to 1)."
+      }
+    },
+    {
+      "ply": 53,
+      "color": "B",
+      "move": "B10",
+      "note": "Pincer at B10 blocks White C10's edge extension; squeeze it between B10 and D10 while securing the A-C left side.",
+      "anchor": "B10",
+      "retrieval": {
+        "source_ply": 47,
+        "reason": "After C10, the group at D10 lost liberties (4 to 3)."
+      }
+    },
+    {
+      "ply": 55,
+      "color": "B",
+      "move": "D11",
+      "note": "D11 is the vital point: it blocks White C10-C11 from escaping toward the center, links D10 to the D-file framework (D4/D16), and seals the left side for Black.",
+      "anchor": "D11",
+      "retrieval": {
+        "source_ply": 53,
+        "reason": "Nearest anchor to C11: B10, grid distance 2. Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 57,
+      "color": "B",
+      "move": "D9",
+      "note": "D9 links D10-D11 into a solid wall and removes White C9-C11's center escape liberty; White is forced to crawl along the left edge where B10/D4/D16 keep it small.",
+      "anchor": "D9",
+      "retrieval": {
+        "source_ply": 53,
+        "reason": "Nearest anchor to C9: B10, grid distance 2. Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 59,
+      "color": "B",
+      "move": "T19",
+      "note": "T19 captures the atari stone T18 (White cannot retake T18 due to superko); Q15 would fail, since White's P15 atari starts a ladder down the Q-file into White's R-wall and R2/S2/T2, killing Q16/Q15. If White plays Q15 to take Q16, connect T18 to bank the corner.",
+      "anchor": "T19",
+      "retrieval": {
+        "source_ply": 57,
+        "reason": "Nearest anchor to C8: D9, grid distance 2."
+      }
+    },
+    {
+      "ply": 61,
+      "color": "B",
+      "move": "E8",
+      "note": "E8 caps White's D8-C11 group, blocks its slide under the D9-D11 wall into the open center-left, and keeps it crawling on the left edge where B10/D4/D16 confine it small; Q16 is sacrificed since crawling at Q15 would only build White a wall.",
+      "anchor": "E8",
+      "retrieval": {
+        "source_ply": 57,
+        "reason": "After D8, the group at D9 lost liberties (5 to 4). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 63,
+      "color": "B",
+      "move": "D7",
+      "note": "D7 is the cutting point between White's E7 stone and the C8-C11/D8 group: it takes a liberty, splits the two weak groups, and lets the D-file stones (D16/D11-D9/D4) build a wall while White is forced to crawl.",
+      "anchor": "D7",
+      "retrieval": {
+        "source_ply": 61,
+        "reason": "After E7, the group at E8 lost liberties (3 to 2)."
+      }
+    },
+    {
+      "ply": 65,
+      "color": "B",
+      "move": "C7",
+      "note": "C7 rescues the cutting stone D7 from atari at its last liberty, keeps White's E7 and C8-C11/D8 chain split, and threatens E6 to hit both D6 and E7.",
+      "anchor": "C7",
+      "retrieval": {
+        "source_ply": 63,
+        "reason": "After D6, the group at D7 lost liberties (2 to 1)."
+      }
+    },
+    {
+      "ply": 67,
+      "color": "B",
+      "move": "T18",
+      "note": "T18 connects the atari stone T19 into the S-wall and seals Black's T-file territory; C7-D7 can't be saved (Black C6 is refuted by White C5), and Q16 is lost anyway, so saving T19 is the best remaining move.",
+      "anchor": "T18",
+      "retrieval": {
+        "source_ply": 65,
+        "reason": "After B7, the group at C7 lost liberties (2 to 1). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 69,
+      "color": "B",
+      "move": "K4",
+      "note": "K4 claims the largest open area, forming a double-4-4 bottom-side framework with D4 and giving K10 a landing point; Q16 is lost (Q15 starts a losing ladder along White's R-wall), so Black takes the big point now.",
+      "anchor": "K4",
+      "retrieval": {
+        "source_ply": 65,
+        "reason": "C6 removed the group at C7. Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 71,
+      "color": "B",
+      "move": "K16",
+      "note": "K16 claims the last open star point: with D16/F17 and K10 it builds a huge top/center moyo and caps White's P16-Q17 wall, which is eyeless on the right edge; Q16 can be sacrificed since White spent moves leaving it in atari.",
+      "anchor": "K16",
+      "retrieval": {
+        "source_ply": 57,
+        "reason": "After D12, the group at D9 lost liberties (4 to 3). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 73,
+      "color": "B",
+      "move": "E9",
+      "note": "E9 joins D9-D11 with E8 into one solid chain with three liberties (E10, F9, F8), so White's E11 push can no longer double-atari or ladder the group; Black stays ahead in the D12/E11 cut and can run toward the K-file stones into the center.",
+      "anchor": "E9",
+      "retrieval": {
+        "source_ply": 57,
+        "reason": "After E11, the group at D9 lost liberties (3 to 2). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 75,
+      "color": "B",
+      "move": "F9",
+      "note": "F9 is the key escape move: it links to the D11-D10-D9-E9-E8 group (which otherwise has only 3 liberties E10/F8/F9) and gives exits at F10, G9 and F8, running toward the K10 stone to split White's left blob from the center-right.",
+      "anchor": "F9",
+      "retrieval": {
+        "source_ply": 55,
+        "reason": "Nearest anchor to E12: D11, grid distance 2."
+      }
+    },
+    {
+      "ply": 77,
+      "color": "B",
+      "move": "G9",
+      "note": "G9 extends the cut group away from White's strong E11/F11 stones toward K10, raising liberties to six (E10,F10,F8,G8,G10,H9) and keeping White's left groups split.",
+      "anchor": "G9",
+      "retrieval": {
+        "source_ply": 75,
+        "reason": "Nearest anchor to F11: F9, grid distance 2. Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 79,
+      "color": "B",
+      "move": "H9",
+      "note": "H9 extends the D9–G9 chain toward K10, adding liberties and denying White the sealing point.",
+      "anchor": "H9",
+      "retrieval": {
+        "source_ply": 77,
+        "reason": "After G10, the group at G9 lost liberties (6 to 5). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 81,
+      "color": "B",
+      "move": "J10",
+      "note": "J10 presses White's G10–H10 group to three liberties, links to K10, and takes the center connection point before White can cut at J9.",
+      "anchor": "J10",
+      "retrieval": {
+        "source_ply": 79,
+        "reason": "After H10, the group at H9 lost liberties (7 to 6). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 83,
+      "color": "B",
+      "move": "K9",
+      "note": "K9 ataris White's J9 cutting stone, links to K10, and drives White downward toward Black's lower-side stones rather than letting White run right toward the R-file wall.",
+      "anchor": "K9",
+      "retrieval": {
+        "source_ply": 81,
+        "reason": "After J9, the group at J10 lost liberties (5 to 4). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 85,
+      "color": "B",
+      "move": "K8",
+      "note": "K8 seals the right side of White's J8-J9 group, connects solidly to K9/K10, and drives White downward toward Black's lower-side stones instead of letting it run into the open right-center by the R-file wall.",
+      "anchor": "K8",
+      "retrieval": {
+        "source_ply": 83,
+        "reason": "Nearest anchor to J8: K9, grid distance 2. Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 87,
+      "color": "B",
+      "move": "Q15",
+      "note": "Q15 rescues the atari'd Q16 cutting stone and denies White the Q15 capture that would give the huge R-file wall a real eye at Q16; if White ataris via P15 or Q14, the Q15-Q16 group runs into the center along the Q/P files, pressing White's Q-file liberties.",
+      "anchor": "Q15",
+      "retrieval": {
+        "source_ply": 85,
+        "reason": "Nearest anchor to J7: K8, grid distance 2."
+      }
+    },
+    {
+      "ply": 89,
+      "color": "B",
+      "move": "P15",
+      "note": "P15 connects to Q15/Q16, breaks the Q-file ladder (White P15 would ladder-kill the group against the R-wall), and presses P16 while opening escape into the open O-file.",
+      "anchor": "P15",
+      "retrieval": {
+        "source_ply": 85,
+        "reason": "After K7, the group at K8 lost liberties (6 to 5). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 91,
+      "color": "B",
+      "move": "P14",
+      "note": "P14 extends P15/Q15/Q16 to three liberties and prevents White's killing P14 atari (which would ladder-capture on the Q-file), escaping toward the open center.",
+      "anchor": "P14",
+      "retrieval": {
+        "source_ply": 89,
+        "reason": "After O15, the group at P15 lost liberties (3 to 2). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 93,
+      "color": "B",
+      "move": "P13",
+      "note": "Note is stale: P14/P15/Q15/Q16 actually has only 2 liberties now (P13, Q14) since White's O14 took one; White P13 would kill it (B Q14, W Q13 captures). P13 extends the group to 4 liberties (O13, P12, Q13, Q14).",
+      "anchor": "P13",
+      "retrieval": {
+        "source_ply": 91,
+        "reason": "After O14, the group at P14 lost liberties (3 to 2). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 95,
+      "color": "B",
+      "move": "P12",
+      "note": "P12 is the vital point: it saves the P13/P14/P15/Q15/Q16 group (now 5 liberties: O12, Q12, P11, Q13, Q14) and prevents White P12, which would have left only Q13/Q14 and killed the group along the R-wall. Extends toward Black's center stones.",
+      "anchor": "P12",
+      "retrieval": {
+        "source_ply": 93,
+        "reason": "After O13, the group at P13 lost liberties (4 to 3). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 97,
+      "color": "B",
+      "move": "P11",
+      "note": "Extend at P11: the P12-P15/Q15/Q16 group goes from 4 to 6 liberties (Q14,Q13,Q12,O11,P10,Q11), opens escape into the open center-bottom, and denies White the P11 cut that would squeeze the group into the Q-file corridor against the R-wall.",
+      "anchor": "P11",
+      "retrieval": {
+        "source_ply": 95,
+        "reason": "After O12, the group at P12 lost liberties (5 to 4). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 99,
+      "color": "B",
+      "move": "P10",
+      "note": "Extend at P10: after White's O11, the P11-P15/Q15/Q16 group grows from 5 to 7 liberties (Q14,Q13,Q12,Q11,O10,P9,Q10), escapes downward into the open bottom-center before White can seal P10 and ladder it in the Q-file corridor against the R-wall.",
+      "anchor": "P10",
+      "retrieval": {
+        "source_ply": 97,
+        "reason": "After O11, the group at P11 lost liberties (6 to 5). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 101,
+      "color": "B",
+      "move": "P9",
+      "note": "Extend downward at P9 to open the surrounded P10-Q16 chain into the center, gaining liberties at P8/O9/Q9 and avoiding a Q-file squeeze.",
+      "anchor": "P9",
+      "retrieval": {
+        "source_ply": 99,
+        "reason": "After O10, the group at P10 lost liberties (7 to 6). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 103,
+      "color": "B",
+      "move": "P8",
+      "note": "Extend down at P8 to give the P9-Q16 chain real liberties at O8/Q8/P7, opening into the bottom before White squeezes the Q-file.",
+      "anchor": "P8",
+      "retrieval": {
+        "source_ply": 101,
+        "reason": "After O9, the group at P9 lost liberties (8 to 7). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 105,
+      "color": "B",
+      "move": "P7",
+      "note": "Extend the P-chain down at P7: adds real liberties at O7/Q7/P6 and opens into the wide bottom region, so White cannot squeeze the Q-file and kill the P8-Q16 chain.",
+      "anchor": "P7",
+      "retrieval": {
+        "source_ply": 103,
+        "reason": "After O8, the group at P8 lost liberties (9 to 8). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 107,
+      "color": "B",
+      "move": "P6",
+      "note": "Extend the P-chain down to P6 for fresh liberties at O6/Q6/P5 and to keep White's R-chain from escaping through the lower Q-file.",
+      "anchor": "P6",
+      "retrieval": {
+        "source_ply": 105,
+        "reason": "After O7, the group at P7 lost liberties (10 to 9). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 109,
+      "color": "B",
+      "move": "P5",
+      "note": "Extend the P-wall to P5, gaining liberties at O5/Q5/P4 while denying White the key P5 block on the lower Q-file escape route.",
+      "anchor": "P5",
+      "retrieval": {
+        "source_ply": 107,
+        "reason": "After O6, the group at P6 lost liberties (11 to 10). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 111,
+      "color": "B",
+      "move": "P4",
+      "note": "P4 gives the P-wall a base with liberties at P3/O4/Q4, denying White the P4 seal that would trap the wall in the Q-file corridor; next aim Q4/P3 into the open bottom.",
+      "anchor": "P4",
+      "retrieval": {
+        "source_ply": 109,
+        "reason": "After O5, the group at P5 lost liberties (12 to 11). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 113,
+      "color": "B",
+      "move": "P3",
+      "note": "P3 extends the P-wall into the open bottom, securing liberties before White can seal it at Q4/O3.",
+      "anchor": "P3",
+      "retrieval": {
+        "source_ply": 111,
+        "reason": "After O4, the group at P4 lost liberties (13 to 12). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 115,
+      "color": "B",
+      "move": "P2",
+      "note": "Extend the P-wall down to P2, securing bottom liberties before White can seal Q3/O2.",
+      "anchor": "P2",
+      "retrieval": {
+        "source_ply": 113,
+        "reason": "After O3, the group at P3 lost liberties (14 to 13). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 117,
+      "color": "B",
+      "move": "G8",
+      "note": "Extend the central black chain at G8 toward open lower liberties before White can seal F8/H8; the P2 note is already satisfied.",
+      "anchor": "G8",
+      "retrieval": {
+        "source_ply": 115,
+        "reason": "After O2, the group at P2 lost liberties (15 to 14). Tied candidates: chose the newest note."
+      }
+    },
+    {
+      "ply": 119,
+      "color": "B",
+      "move": "P1",
+      "note": "Extend the P-wall to the bottom edge before White can seal P1 and trap it against the Q-column liberties.",
+      "anchor": "P1",
+      "retrieval": {
+        "source_ply": 115,
+        "reason": "After Q2, the group at P2 lost liberties (14 to 13). Tied candidates: chose the newest note."
+      }
+    }
+  ],
+  "referee": [
+    {
+      "ply": 1,
+      "white_lead": 0.825,
+      "white_win": 0.49471,
+      "black_win": 0.50529
+    },
+    {
+      "ply": 2,
+      "white_lead": -11.257,
+      "white_win": 0.365315,
+      "black_win": 0.634685
+    },
+    {
+      "ply": 3,
+      "white_lead": -8.767,
+      "white_win": 0.338695,
+      "black_win": 0.661305
+    },
+    {
+      "ply": 4,
+      "white_lead": -19.947,
+      "white_win": 0.196838,
+      "black_win": 0.803162
+    },
+    {
+      "ply": 5,
+      "white_lead": -10.282,
+      "white_win": 0.308627,
+      "black_win": 0.691373
+    },
+    {
+      "ply": 6,
+      "white_lead": -12.715,
+      "white_win": 0.330993,
+      "black_win": 0.669007
+    },
+    {
+      "ply": 7,
+      "white_lead": -10.987,
+      "white_win": 0.319708,
+      "black_win": 0.680292
+    },
+    {
+      "ply": 8,
+      "white_lead": -9.404,
+      "white_win": 0.394281,
+      "black_win": 0.605719
+    },
+    {
+      "ply": 9,
+      "white_lead": -9.416,
+      "white_win": 0.354166,
+      "black_win": 0.645834
+    },
+    {
+      "ply": 10,
+      "white_lead": -11.716,
+      "white_win": 0.35124,
+      "black_win": 0.64876
+    },
+    {
+      "ply": 11,
+      "white_lead": -0.304,
+      "white_win": 0.476029,
+      "black_win": 0.523971
+    },
+    {
+      "ply": 12,
+      "white_lead": -3.48,
+      "white_win": 0.450764,
+      "black_win": 0.549236
+    },
+    {
+      "ply": 13,
+      "white_lead": 1.826,
+      "white_win": 0.505397,
+      "black_win": 0.494603
+    },
+    {
+      "ply": 14,
+      "white_lead": -1.3,
+      "white_win": 0.491719,
+      "black_win": 0.508281
+    },
+    {
+      "ply": 15,
+      "white_lead": 3.983,
+      "white_win": 0.544091,
+      "black_win": 0.455909
+    },
+    {
+      "ply": 16,
+      "white_lead": -0.634,
+      "white_win": 0.50828,
+      "black_win": 0.49172
+    },
+    {
+      "ply": 17,
+      "white_lead": 4.529,
+      "white_win": 0.559207,
+      "black_win": 0.440793
+    },
+    {
+      "ply": 18,
+      "white_lead": 0.446,
+      "white_win": 0.522567,
+      "black_win": 0.477433
+    },
+    {
+      "ply": 19,
+      "white_lead": 5.81,
+      "white_win": 0.586571,
+      "black_win": 0.413429
+    },
+    {
+      "ply": 20,
+      "white_lead": 1.628,
+      "white_win": 0.537073,
+      "black_win": 0.462927
+    },
+    {
+      "ply": 21,
+      "white_lead": 7.343,
+      "white_win": 0.623347,
+      "black_win": 0.376653
+    },
+    {
+      "ply": 22,
+      "white_lead": 3.076,
+      "white_win": 0.566121,
+      "black_win": 0.433879
+    },
+    {
+      "ply": 23,
+      "white_lead": 9.212,
+      "white_win": 0.668779,
+      "black_win": 0.331221
+    },
+    {
+      "ply": 24,
+      "white_lead": 5.101,
+      "white_win": 0.613328,
+      "black_win": 0.386672
+    },
+    {
+      "ply": 25,
+      "white_lead": 12.048,
+      "white_win": 0.719948,
+      "black_win": 0.280052
+    },
+    {
+      "ply": 26,
+      "white_lead": 7.07,
+      "white_win": 0.671472,
+      "black_win": 0.328528
+    },
+    {
+      "ply": 27,
+      "white_lead": 14.044,
+      "white_win": 0.755144,
+      "black_win": 0.244856
+    },
+    {
+      "ply": 28,
+      "white_lead": 9.456,
+      "white_win": 0.729093,
+      "black_win": 0.270907
+    },
+    {
+      "ply": 29,
+      "white_lead": 15.643,
+      "white_win": 0.782399,
+      "black_win": 0.217601
+    },
+    {
+      "ply": 30,
+      "white_lead": 11.735,
+      "white_win": 0.783084,
+      "black_win": 0.216916
+    },
+    {
+      "ply": 31,
+      "white_lead": 17.17,
+      "white_win": 0.801738,
+      "black_win": 0.198262
+    },
+    {
+      "ply": 32,
+      "white_lead": 14.603,
+      "white_win": 0.835865,
+      "black_win": 0.164135
+    },
+    {
+      "ply": 33,
+      "white_lead": 20.306,
+      "white_win": 0.838261,
+      "black_win": 0.161739
+    },
+    {
+      "ply": 34,
+      "white_lead": 17.912,
+      "white_win": 0.885854,
+      "black_win": 0.114146
+    },
+    {
+      "ply": 35,
+      "white_lead": 24.979,
+      "white_win": 0.894299,
+      "black_win": 0.105701
+    },
+    {
+      "ply": 36,
+      "white_lead": 21.008,
+      "white_win": 0.934681,
+      "black_win": 0.065319
+    },
+    {
+      "ply": 37,
+      "white_lead": 20.365,
+      "white_win": 0.834106,
+      "black_win": 0.165894
+    },
+    {
+      "ply": 38,
+      "white_lead": 11.675,
+      "white_win": 0.79234,
+      "black_win": 0.20766
+    },
+    {
+      "ply": 39,
+      "white_lead": 25.508,
+      "white_win": 0.883761,
+      "black_win": 0.116239
+    },
+    {
+      "ply": 40,
+      "white_lead": 12.833,
+      "white_win": 0.818901,
+      "black_win": 0.181099
+    },
+    {
+      "ply": 41,
+      "white_lead": 29.643,
+      "white_win": 0.91207,
+      "black_win": 0.08793
+    },
+    {
+      "ply": 42,
+      "white_lead": 13.331,
+      "white_win": 0.836338,
+      "black_win": 0.163663
+    },
+    {
+      "ply": 43,
+      "white_lead": 29.986,
+      "white_win": 0.924867,
+      "black_win": 0.075133
+    },
+    {
+      "ply": 44,
+      "white_lead": 16.548,
+      "white_win": 0.886159,
+      "black_win": 0.113841
+    },
+    {
+      "ply": 45,
+      "white_lead": 28.454,
+      "white_win": 0.910327,
+      "black_win": 0.089673
+    },
+    {
+      "ply": 46,
+      "white_lead": 16.633,
+      "white_win": 0.901891,
+      "black_win": 0.098109
+    },
+    {
+      "ply": 47,
+      "white_lead": 19.088,
+      "white_win": 0.826214,
+      "black_win": 0.173786
+    },
+    {
+      "ply": 48,
+      "white_lead": 5.481,
+      "white_win": 0.703814,
+      "black_win": 0.296186
+    },
+    {
+      "ply": 49,
+      "white_lead": 6.53,
+      "white_win": 0.664492,
+      "black_win": 0.335508
+    },
+    {
+      "ply": 50,
+      "white_lead": -4.221,
+      "white_win": 0.469352,
+      "black_win": 0.530648
+    },
+    {
+      "ply": 51,
+      "white_lead": -1.694,
+      "white_win": 0.496766,
+      "black_win": 0.503234
+    },
+    {
+      "ply": 52,
+      "white_lead": -2.693,
+      "white_win": 0.489095,
+      "black_win": 0.510905
+    },
+    {
+      "ply": 53,
+      "white_lead": 0.606,
+      "white_win": 0.524353,
+      "black_win": 0.475647
+    },
+    {
+      "ply": 54,
+      "white_lead": 1.553,
+      "white_win": 0.579157,
+      "black_win": 0.420843
+    },
+    {
+      "ply": 55,
+      "white_lead": 6.526,
+      "white_win": 0.680533,
+      "black_win": 0.319467
+    },
+    {
+      "ply": 56,
+      "white_lead": 6.717,
+      "white_win": 0.69807,
+      "black_win": 0.30193
+    },
+    {
+      "ply": 57,
+      "white_lead": 9.724,
+      "white_win": 0.737016,
+      "black_win": 0.262984
+    },
+    {
+      "ply": 58,
+      "white_lead": 8.038,
+      "white_win": 0.710311,
+      "black_win": 0.289689
+    },
+    {
+      "ply": 59,
+      "white_lead": 25.695,
+      "white_win": 0.914918,
+      "black_win": 0.085082
+    },
+    {
+      "ply": 60,
+      "white_lead": 20.709,
+      "white_win": 0.942868,
+      "black_win": 0.057132
+    },
+    {
+      "ply": 61,
+      "white_lead": 27.594,
+      "white_win": 0.931632,
+      "black_win": 0.068368
+    },
+    {
+      "ply": 62,
+      "white_lead": 21.996,
+      "white_win": 0.953157,
+      "black_win": 0.046843
+    },
+    {
+      "ply": 63,
+      "white_lead": 33.064,
+      "white_win": 0.963225,
+      "black_win": 0.036775
+    },
+    {
+      "ply": 64,
+      "white_lead": 24.5,
+      "white_win": 0.968522,
+      "black_win": 0.031478
+    },
+    {
+      "ply": 65,
+      "white_lead": 34.426,
+      "white_win": 0.967336,
+      "black_win": 0.032664
+    },
+    {
+      "ply": 66,
+      "white_lead": 30.414,
+      "white_win": 0.980168,
+      "black_win": 0.019832
+    },
+    {
+      "ply": 67,
+      "white_lead": 46.173,
+      "white_win": 0.986801,
+      "black_win": 0.013199
+    },
+    {
+      "ply": 68,
+      "white_lead": 38.812,
+      "white_win": 0.996335,
+      "black_win": 0.003665
+    },
+    {
+      "ply": 69,
+      "white_lead": 39.771,
+      "white_win": 0.984694,
+      "black_win": 0.015306
+    },
+    {
+      "ply": 70,
+      "white_lead": 38.063,
+      "white_win": 0.995981,
+      "black_win": 0.004019
+    },
+    {
+      "ply": 71,
+      "white_lead": 36.594,
+      "white_win": 0.98336,
+      "black_win": 0.01664
+    },
+    {
+      "ply": 72,
+      "white_lead": 32.695,
+      "white_win": 0.992399,
+      "black_win": 0.007601
+    },
+    {
+      "ply": 73,
+      "white_lead": 37.049,
+      "white_win": 0.983529,
+      "black_win": 0.016471
+    },
+    {
+      "ply": 74,
+      "white_lead": 34.565,
+      "white_win": 0.993826,
+      "black_win": 0.006174
+    },
+    {
+      "ply": 75,
+      "white_lead": 41.5,
+      "white_win": 0.989849,
+      "black_win": 0.010151
+    },
+    {
+      "ply": 76,
+      "white_lead": 31.769,
+      "white_win": 0.992365,
+      "black_win": 0.007635
+    },
+    {
+      "ply": 77,
+      "white_lead": 37.384,
+      "white_win": 0.987255,
+      "black_win": 0.012745
+    },
+    {
+      "ply": 78,
+      "white_lead": 31.423,
+      "white_win": 0.993201,
+      "black_win": 0.006799
+    },
+    {
+      "ply": 79,
+      "white_lead": 34.211,
+      "white_win": 0.984356,
+      "black_win": 0.015644
+    },
+    {
+      "ply": 80,
+      "white_lead": 28.758,
+      "white_win": 0.992161,
+      "black_win": 0.007839
+    },
+    {
+      "ply": 81,
+      "white_lead": 33.045,
+      "white_win": 0.983712,
+      "black_win": 0.016288
+    },
+    {
+      "ply": 82,
+      "white_lead": 29.604,
+      "white_win": 0.990504,
+      "black_win": 0.009496
+    },
+    {
+      "ply": 83,
+      "white_lead": 35.779,
+      "white_win": 0.982991,
+      "black_win": 0.017009
+    },
+    {
+      "ply": 84,
+      "white_lead": 35.316,
+      "white_win": 0.990654,
+      "black_win": 0.009346
+    },
+    {
+      "ply": 85,
+      "white_lead": 40.447,
+      "white_win": 0.988035,
+      "black_win": 0.011965
+    },
+    {
+      "ply": 86,
+      "white_lead": 40.503,
+      "white_win": 0.990116,
+      "black_win": 0.009884
+    },
+    {
+      "ply": 87,
+      "white_lead": 58.727,
+      "white_win": 0.996618,
+      "black_win": 0.003382
+    },
+    {
+      "ply": 88,
+      "white_lead": 62.139,
+      "white_win": 0.99694,
+      "black_win": 0.00306
+    },
+    {
+      "ply": 89,
+      "white_lead": 64.216,
+      "white_win": 0.99775,
+      "black_win": 0.00225
+    },
+    {
+      "ply": 90,
+      "white_lead": 63.524,
+      "white_win": 0.995923,
+      "black_win": 0.004077
+    },
+    {
+      "ply": 91,
+      "white_lead": 65.945,
+      "white_win": 0.99785,
+      "black_win": 0.00215
+    },
+    {
+      "ply": 92,
+      "white_lead": 69.033,
+      "white_win": 0.996942,
+      "black_win": 0.003058
+    },
+    {
+      "ply": 93,
+      "white_lead": 67.387,
+      "white_win": 0.997812,
+      "black_win": 0.002188
+    },
+    {
+      "ply": 94,
+      "white_lead": 72.203,
+      "white_win": 0.997509,
+      "black_win": 0.002491
+    },
+    {
+      "ply": 95,
+      "white_lead": 70.614,
+      "white_win": 0.998034,
+      "black_win": 0.001966
+    },
+    {
+      "ply": 96,
+      "white_lead": 78.631,
+      "white_win": 0.998197,
+      "black_win": 0.001803
+    },
+    {
+      "ply": 97,
+      "white_lead": 76.208,
+      "white_win": 0.99842,
+      "black_win": 0.001579
+    },
+    {
+      "ply": 98,
+      "white_lead": 81.88,
+      "white_win": 0.99833,
+      "black_win": 0.00167
+    },
+    {
+      "ply": 99,
+      "white_lead": 81.643,
+      "white_win": 0.998674,
+      "black_win": 0.001326
+    },
+    {
+      "ply": 100,
+      "white_lead": 85.166,
+      "white_win": 0.998547,
+      "black_win": 0.001453
+    },
+    {
+      "ply": 101,
+      "white_lead": 87.34,
+      "white_win": 0.998978,
+      "black_win": 0.001022
+    },
+    {
+      "ply": 102,
+      "white_lead": 88.142,
+      "white_win": 0.998712,
+      "black_win": 0.001288
+    },
+    {
+      "ply": 103,
+      "white_lead": 90.651,
+      "white_win": 0.999184,
+      "black_win": 0.000816
+    },
+    {
+      "ply": 104,
+      "white_lead": 91.731,
+      "white_win": 0.998864,
+      "black_win": 0.001136
+    },
+    {
+      "ply": 105,
+      "white_lead": 92.627,
+      "white_win": 0.999278,
+      "black_win": 0.000722
+    },
+    {
+      "ply": 106,
+      "white_lead": 95.662,
+      "white_win": 0.998994,
+      "black_win": 0.001006
+    },
+    {
+      "ply": 107,
+      "white_lead": 95.637,
+      "white_win": 0.999331,
+      "black_win": 0.000669
+    },
+    {
+      "ply": 108,
+      "white_lead": 98.667,
+      "white_win": 0.998964,
+      "black_win": 0.001035
+    },
+    {
+      "ply": 109,
+      "white_lead": 99.007,
+      "white_win": 0.99942,
+      "black_win": 0.00058
+    },
+    {
+      "ply": 110,
+      "white_lead": 99.665,
+      "white_win": 0.998899,
+      "black_win": 0.001101
+    },
+    {
+      "ply": 111,
+      "white_lead": 101.085,
+      "white_win": 0.999318,
+      "black_win": 0.000682
+    },
+    {
+      "ply": 112,
+      "white_lead": 101.638,
+      "white_win": 0.998884,
+      "black_win": 0.001116
+    },
+    {
+      "ply": 113,
+      "white_lead": 103.345,
+      "white_win": 0.99882,
+      "black_win": 0.00118
+    },
+    {
+      "ply": 114,
+      "white_lead": 101.744,
+      "white_win": 0.99878,
+      "black_win": 0.00122
+    },
+    {
+      "ply": 115,
+      "white_lead": 108.597,
+      "white_win": 0.998411,
+      "black_win": 0.001589
+    },
+    {
+      "ply": 116,
+      "white_lead": 105.358,
+      "white_win": 0.998738,
+      "black_win": 0.001262
+    },
+    {
+      "ply": 117,
+      "white_lead": 116.897,
+      "white_win": 0.999167,
+      "black_win": 0.000833
+    },
+    {
+      "ply": 118,
+      "white_lead": 101.679,
+      "white_win": 0.998723,
+      "black_win": 0.001277
+    },
+    {
+      "ply": 119,
+      "white_lead": 114.814,
+      "white_win": 0.998606,
+      "black_win": 0.001394
+    },
+    {
+      "ply": 120,
+      "white_lead": 97.489,
+      "white_win": 0.99821,
+      "black_win": 0.00179
+    }
+  ],
+  "checks": [
+    {
+      "ply": 100,
+      "white_lead": 85.166,
+      "white_win": 0.998547,
+      "black_win": 0.001453,
+      "qualifying_winner": "W"
+    },
+    {
+      "ply": 110,
+      "white_lead": 99.665,
+      "white_win": 0.998899,
+      "black_win": 0.001101,
+      "qualifying_winner": "W"
+    },
+    {
+      "ply": 120,
+      "white_lead": 97.489,
+      "white_win": 0.99821,
+      "black_win": 0.00179,
+      "qualifying_winner": "W"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+evaluator,network_tier,positions,rag_minus_note_42_all,rag_minus_note_120_matched,rag_minus_note_120_without_4k,decision_cases,same_decision,black,white,no_decision,changed_games,max_abs_lead_change
+original,10k,96,-1.293,-17.995857,4.8245,23,23,7,15,1,,0.0
+b6,10k,96,-1.293,-17.995857,4.8245,23,23,7,15,1,,0.001
+b20,12k,96,-2.457,-20.246286,2.712833,23,22,6,15,2,G01,46.193
+b28,14k,96,-0.191,-23.201286,0.255167,23,22,6,15,2,G01,67.544

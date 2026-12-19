@@ -6,9 +6,25 @@
 
 Go Notes is a **19×19 prompt engineering study**. Assign DeepSeek Flash or KataGo to each color. Compare two prompting strategies head to head, test DeepSeek as Black or White against the same KataGo network, or run a local KataGo baseline.
 
-## Open the study
+## Formal study · 24 games
 
-Save `GoNotes.exe` in a writable folder and double-click it. The Windows application runs all 12 recorded experiments offline, with no Python installation, API key or engine download. The board displays the experiment and accepts no manual moves.
+[Game results](study/tables/games.csv) · [Study protocol and verification](study/) · [Replay files](study/replays/) · [Ten analysis tables](study/tables/)
+
+DeepSeek Flash played Black under three prompt policies against eight KataGo networks. The 24 games contain **2,832 moves**. The referee awarded seven games to Black and fifteen to White at move 120. G07 reached the 150-move cap. G24 stopped after 42 saved moves when all ten attempts at the next move failed. Both games remained undecided.
+
+Across the seven opponent tiers with complete data through move 120, RAG selected an older note on **219 of 406 eligible turns (53.9%)**. RAG trailed Note by 18.00 estimated points on average. Omitting the 4k pair changed that difference to +4.82 points. One game per condition and tier limits what these results say about playing strength.
+
+To replay a formal game, download an [SGF file](study/replays/) and choose **Open replay** in Go Notes. For example, [G15](study/replays/G15-8k-rag.sgf) shows which note Black retrieved before move 89. The [JSON records](study/records/) supply the offline analysis.
+
+To verify the results, run this command from the repository root with Python 3.10 or later. It uses the standard library and makes no network requests.
+
+```sh
+python study/reproduce.py
+```
+
+## Open the application and pilot replays
+
+Save `GoNotes.exe` in a writable folder and double-click it. The Windows application includes 12 pilot replays for offline use, with no Python installation, API key or engine download. The board displays the experiment and accepts no manual moves.
 
 The first view shows **move 27** in the RAG run against Weak KataGo. White just played P19. Black retrieves its note from move 17 at R19, then plays P18. Select **Go to move 17** to inspect the earlier position, or **View prompt** to read the reconstructed input for Black.
 
@@ -26,9 +42,9 @@ The first view shows **move 27** in the RAG run against Weak KataGo. White just 
 
 RAG first looks for notes anchored to a group that the opponent just captured or deprived of liberties. Otherwise it chooses the closest anchor by Manhattan distance. The newest note wins ties and serves as the fallback if no anchor is available. Each player sees the board and move history. The other side’s notes and the referee’s evaluations stay out of the prompt.
 
-The 12 built-in records are the original study checkpoints. In each, DeepSeek Flash played Black and KataGo played White. Each recording ends at 50 moves, 25 per side, without assigning a winner. New experiments have an adjustable move limit.
+The 12 built-in records belong to the earlier pilot. They are excluded from the formal study. In each, DeepSeek Flash played Black and KataGo played White. Each recording ends at 50 moves, 25 per side, without assigning a winner. New experiments have an adjustable move limit.
 
-In the four RAG runs, Black retrieved a note older than its latest one on **61 of 92 eligible turns**. Eligibility begins when two earlier notes exist. This measures how often retrieval changes the context. With one run per condition and opponent, the study cannot establish a general playing-strength advantage.
+In the four pilot RAG runs, Black retrieved a note older than its latest one on **61 of 92 eligible turns**. Eligibility begins when two earlier notes exist. This measures how often retrieval changes the context. With one run per condition and opponent, the study cannot establish a general playing-strength advantage.
 
 ## Run a new experiment
 
@@ -59,7 +75,7 @@ The original **Weak** replays retain their 1,851.6 checkpoint. Opening a new exp
 
 ### Run settings
 
-**Total moves** counts Black and White together. A fresh experiment defaults to **150 moves** (75 per side). Select a preset or type any positive whole number. A new experiment opened from a local replay inherits that record’s limit. Stopping at a checkpoint saves the referee's estimate without declaring a winner. The 12 archived study recordings still end at move 50.
+**Total moves** counts Black and White together. A fresh experiment defaults to **150 moves** (75 per side). Select a preset or type any positive whole number. A new experiment opened from a local replay inherits that record’s limit. Stopping at a checkpoint saves the referee's estimate without declaring a winner. The 12 built-in pilot recordings still end at move 50.
 
 **No limit** removes the move cap. The run continues until you select **Stop run**, the referee awards an early win, or the next side has no legal placement. With passing disabled and positional superko enforced, a natural finish uses Tromp–Taylor area scoring with 7.5 komi. Unlimited DeepSeek runs can accumulate charges. A manual stop waits for the current request to finish.
 
@@ -87,7 +103,7 @@ The Windows x64 engine requires AVX2. Go Notes downloads missing files for KataG
 
 ## Source and attribution
 
-With Python 3.12 and Tcl/Tk installed, launch the source using `python GoNotes.pyw`. Add `--models` to open the network picker on startup. The same option works with `GoNotes.exe`. [The study data](gonotes/study.json) contains moves, notes, retrieval decisions and referee estimates. Credentials and raw API logs are excluded.
+With Python 3.12 and Tcl/Tk installed, launch the source using `python GoNotes.pyw`. Add `--models` to open the network picker on startup. The same option works with `GoNotes.exe`. [The pilot data](gonotes/study.json) contains moves, notes, retrieval decisions and referee estimates. Credentials and raw API logs are excluded.
 
 [GoBench](https://rolandgao.com/papers/gobench/) supplies the adapted rules under MIT. [KataGo](https://github.com/lightvector/KataGo/releases/tag/v1.16.4) supplies the opponent and referee. The seven chart points through 12k and the legacy Weak checkpoint are [g170 imports dedicated to the public domain under CC0](https://katagoarchive.org/g170/LICENSE.txt). The 14k checkpoint uses the [KataGo Neural Network License](notices/KataGo-Network-LICENSE.txt).
 

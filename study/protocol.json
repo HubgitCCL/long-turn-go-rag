@@ -1,0 +1,158 @@
+{
+  "study": "Strategic notes in 19x19 Go",
+  "date": "2026-12-15",
+  "time_zone": "UTC-06:00",
+  "sample": "One game per combination of eight White networks and three Black policies.",
+  "board": {
+    "size": 19,
+    "opening": "empty",
+    "komi": 7.5,
+    "first_player": "B",
+    "rules": "Tromp-Taylor",
+    "superko": "positional",
+    "pass_allowed": false,
+    "maximum_plies": 150
+  },
+  "black": {
+    "provider": "DeepSeek",
+    "api_model": "deepseek-flash",
+    "provider_mapping_at_launch": "DeepSeek-V4.1-Flash-1214",
+    "mapping_reference": "https://api-docs.deepseek.com/updates/",
+    "pinned": false,
+    "distinct_observed_fingerprints": 1,
+    "thinking": "enabled",
+    "reasoning_effort": "high",
+    "tool_choice": "auto",
+    "stream": false,
+    "output_tokens": "Default high-effort limit on the first move of each game, explicit 65,536 on later calls.",
+    "policies": [
+      "direct",
+      "note",
+      "rag"
+    ],
+    "user_prompt_template": "Play to win a ${size}x${size} Go game. Tromp-Taylor area scoring, positional superko, White komi ${komi}.\nTo play: ${turn}. X=Black O=White .=empty. Columns skip I.\n${board}\nMoves: ${moves}\nLegal: ${legal}\n${output}\n",
+    "rule_text": "Place a stone each turn. Score when the player to move has no legal placement.",
+    "latest_or_retrieved_note": "Your note from move {source_ply}{optional_anchor}: {note}",
+    "optional_anchor": ", anchor {coordinate}",
+    "maximum_note_characters": 480,
+    "instructions": {
+      "direct": "Call play_move once with your chosen legal intersection.",
+      "note": "Call play_move once with your chosen legal intersection. Check the supplied note against the board. Write one short strategic reminder in note. Set anchor to its board coordinate, or to an empty string.",
+      "rag": "Call play_move once with your chosen legal intersection. Check the supplied note against the board. Write one short strategic reminder in note. Set anchor to its board coordinate, or to an empty string."
+    },
+    "invalid_reply_suffix": "\nPrevious call invalid. {validation_error}",
+    "invalid_replies": {
+      "truncated": "The API truncated the reply. Return one complete play_move call.",
+      "incomplete": "Return one complete play_move call.",
+      "rejected_move": "Choose a move from the legal list and follow the requested output format."
+    }
+  },
+  "white": {
+    "engine": "KataGo",
+    "version": "1.16.4",
+    "distribution": "https://github.com/lightvector/KataGo/releases/download/v1.16.4/katago-v1.16.4-eigenavx2-windows-x64.zip",
+    "distribution_sha256": "99688300d10e9fda58c54bf8b8e62fa6cbb7b1e2d75ae90c22bd2a24aefaf670",
+    "engine_sha256": "bad55cf31ec42f58dec821a2e428c8d45d9e4697f9e2741b8aa644d03a37acfc",
+    "pool": "kata1",
+    "ratings_snapshot": "2026-12-12",
+    "network_directory": "https://media.katagotraining.org/uploaded/networks/models/kata1/",
+    "networks": [
+      {
+        "tier": "Base",
+        "pool_elo": 481.4,
+        "target": 0,
+        "file": "kata1-b6c96-s1248000-d550347.txt.gz",
+        "sha256": "53213c59621497291dfad3415b44465ac82e302c3fd606381027581832be0f58"
+      },
+      {
+        "tier": "2k",
+        "pool_elo": 1931.5,
+        "target": 2000,
+        "file": "kata1-b6c96-s8982784-d2082583.txt.gz",
+        "sha256": "7b7d561835c2821c9ddfb1c8fd1688ba20e4a252f1dea15268b0361653ef7b59"
+      },
+      {
+        "tier": "4k",
+        "pool_elo": 3952.4,
+        "target": 4000,
+        "file": "kata1-b6c96-s18429184-d3197121.txt.gz",
+        "sha256": "fc59caa7083de7937cc515042e372e9ae90bb7f3954cafddee3eeac83e39ae99"
+      },
+      {
+        "tier": "6k",
+        "pool_elo": 6007.4,
+        "target": 6000,
+        "file": "kata1-b6c96-s29422336-d4533650.txt.gz",
+        "sha256": "fcff2eb7537ca65538971d8232f6a4d35c007563a09308bcb550ce42729d4544"
+      },
+      {
+        "tier": "8k",
+        "pool_elo": 7967.6,
+        "target": 8000,
+        "file": "kata1-b6c96-s46949632-d6822967.txt.gz",
+        "sha256": "9af5ac70976ee7c4fa8801faaae554b189604a6bad372251629ddcb1592a5f14"
+      },
+      {
+        "tier": "10k",
+        "pool_elo": 9971.0,
+        "target": 10000,
+        "file": "kata1-b6c96-s175395328-d26788732.txt.gz",
+        "sha256": "48d6754de3c4754f95bf6a5ca40957a49e5e915aaaeede133a17b9ccf8fa5fcb"
+      },
+      {
+        "tier": "12k",
+        "pool_elo": 11980.4,
+        "target": 12000,
+        "file": "kata1-b20c256-s296783360-d161530882.txt.gz",
+        "sha256": "00bd76d9c2c1680ccfed3dc9e152d692696a8ddd0c14112715921f013b282ac9"
+      },
+      {
+        "tier": "14k",
+        "pool_elo": 14000.2,
+        "target": 14000,
+        "file": "kata1-b28c512nbt-s9375368960-d4907135673.bin.gz",
+        "sha256": "da974490e5eb49b49162db3dba87f4243eeb17bc1f87c00cd7be59e868f5089d"
+      }
+    ],
+    "config": "rules = tromp-taylor\ndefaultBoardSize = 19\nmaxVisits = 16\nnumSearchThreads = 1\nnnMaxBatchSize = 1\nponderingEnabled = false\nallowResignation = false\nresignThreshold = -0.90\nresignConsecTurns = 3\nlogToStderr = false\nlogSearchInfo = false\nlogAllGTPCommunication = false\n",
+    "selection": "kata-search_analyze W interval 100000 allow W {comma_separated_legal_moves} 1"
+  },
+  "referee": {
+    "engine": "KataGo 1.16.4",
+    "separate_instance": true,
+    "network": "kata1-b6c96-s175395328-d26788732.txt.gz",
+    "tier": "10k",
+    "query": "kata-raw-nn 0",
+    "checks": {
+      "first_ply": 100,
+      "interval": 10,
+      "consecutive": 3,
+      "winrate": 0.99,
+      "lead": 50
+    },
+    "eligible_decisions": [
+      120,
+      130,
+      140
+    ],
+    "cap_has_priority": true,
+    "area_if_no_placement": true
+  },
+  "submissions": {
+    "initial_max": 3,
+    "revised_max": 10,
+    "amended_at": "2026-12-15T05:42:51-06:00",
+    "turns_resumed_after_three": {
+      "G12": 47,
+      "G18": 53,
+      "G19": 33,
+      "G24": 43
+    },
+    "include_first": true,
+    "include_transport_failures": true,
+    "earlier_attempts_retained": true,
+    "continuation_at": "2026-12-15T10:25:13-06:00",
+    "amendment_reason": "The limit rose during the study after repeated invalid responses. Outcomes include recovery under the amended protocol."
+  },
+  "design": "The same setting applies to all eight opponent blocks. Black always moves first. Each run has its own board, model outputs and note history."
+}

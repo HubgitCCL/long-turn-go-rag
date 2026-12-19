@@ -1,0 +1,1896 @@
+{
+  "id": "G08",
+  "tier": "4k",
+  "policy": "note",
+  "ending": "auto_resign",
+  "result": "B+R",
+  "moves": [
+    [
+      "B",
+      "Q16"
+    ],
+    [
+      "W",
+      "O18"
+    ],
+    [
+      "B",
+      "O17"
+    ],
+    [
+      "W",
+      "N17"
+    ],
+    [
+      "B",
+      "N18"
+    ],
+    [
+      "W",
+      "M18"
+    ],
+    [
+      "B",
+      "P18"
+    ],
+    [
+      "W",
+      "N19"
+    ],
+    [
+      "B",
+      "P17"
+    ],
+    [
+      "W",
+      "L17"
+    ],
+    [
+      "B",
+      "D16"
+    ],
+    [
+      "W",
+      "O16"
+    ],
+    [
+      "B",
+      "Q4"
+    ],
+    [
+      "W",
+      "P16"
+    ],
+    [
+      "B",
+      "Q18"
+    ],
+    [
+      "W",
+      "M16"
+    ],
+    [
+      "B",
+      "D4"
+    ],
+    [
+      "W",
+      "Q15"
+    ],
+    [
+      "B",
+      "R16"
+    ],
+    [
+      "W",
+      "R15"
+    ],
+    [
+      "B",
+      "R17"
+    ],
+    [
+      "W",
+      "S16"
+    ],
+    [
+      "B",
+      "R18"
+    ],
+    [
+      "W",
+      "S17"
+    ],
+    [
+      "B",
+      "S18"
+    ],
+    [
+      "W",
+      "S15"
+    ],
+    [
+      "B",
+      "K16"
+    ],
+    [
+      "W",
+      "P15"
+    ],
+    [
+      "B",
+      "L16"
+    ],
+    [
+      "W",
+      "T18"
+    ],
+    [
+      "B",
+      "P19"
+    ],
+    [
+      "W",
+      "N15"
+    ],
+    [
+      "B",
+      "T17"
+    ],
+    [
+      "W",
+      "L15"
+    ],
+    [
+      "B",
+      "T19"
+    ],
+    [
+      "W",
+      "M14"
+    ],
+    [
+      "B",
+      "D10"
+    ],
+    [
+      "W",
+      "O14"
+    ],
+    [
+      "B",
+      "K10"
+    ],
+    [
+      "W",
+      "N13"
+    ],
+    [
+      "B",
+      "K4"
+    ],
+    [
+      "W",
+      "P13"
+    ],
+    [
+      "B",
+      "Q10"
+    ],
+    [
+      "W",
+      "O12"
+    ],
+    [
+      "B",
+      "Q13"
+    ],
+    [
+      "W",
+      "N11"
+    ],
+    [
+      "B",
+      "O19"
+    ],
+    [
+      "W",
+      "Q14"
+    ],
+    [
+      "B",
+      "N18"
+    ],
+    [
+      "W",
+      "M12"
+    ],
+    [
+      "B",
+      "O18"
+    ],
+    [
+      "W",
+      "L13"
+    ],
+    [
+      "B",
+      "F3"
+    ],
+    [
+      "W",
+      "K14"
+    ],
+    [
+      "B",
+      "K17"
+    ],
+    [
+      "W",
+      "Q12"
+    ],
+    [
+      "B",
+      "M19"
+    ],
+    [
+      "W",
+      "K18"
+    ],
+    [
+      "B",
+      "J17"
+    ],
+    [
+      "W",
+      "K12"
+    ],
+    [
+      "B",
+      "N7"
+    ],
+    [
+      "W",
+      "L19"
+    ],
+    [
+      "B",
+      "G7"
+    ],
+    [
+      "W",
+      "L11"
+    ],
+    [
+      "B",
+      "L10"
+    ],
+    [
+      "W",
+      "R13"
+    ],
+    [
+      "B",
+      "K11"
+    ],
+    [
+      "W",
+      "J18"
+    ],
+    [
+      "B",
+      "H18"
+    ],
+    [
+      "W",
+      "H17"
+    ],
+    [
+      "B",
+      "J16"
+    ],
+    [
+      "W",
+      "H16"
+    ],
+    [
+      "B",
+      "J15"
+    ],
+    [
+      "W",
+      "G18"
+    ],
+    [
+      "B",
+      "H15"
+    ],
+    [
+      "W",
+      "H19"
+    ],
+    [
+      "B",
+      "G15"
+    ],
+    [
+      "W",
+      "G16"
+    ],
+    [
+      "B",
+      "G13"
+    ],
+    [
+      "W",
+      "F15"
+    ],
+    [
+      "B",
+      "G14"
+    ],
+    [
+      "W",
+      "F16"
+    ],
+    [
+      "B",
+      "N9"
+    ],
+    [
+      "W",
+      "F14"
+    ],
+    [
+      "B",
+      "N19"
+    ],
+    [
+      "W",
+      "F13"
+    ],
+    [
+      "B",
+      "D13"
+    ],
+    [
+      "W",
+      "G12"
+    ],
+    [
+      "B",
+      "D7"
+    ],
+    [
+      "W",
+      "H13"
+    ],
+    [
+      "B",
+      "K7"
+    ],
+    [
+      "W",
+      "H12"
+    ],
+    [
+      "B",
+      "G10"
+    ],
+    [
+      "W",
+      "H14"
+    ],
+    [
+      "B",
+      "N10"
+    ],
+    [
+      "W",
+      "J14"
+    ],
+    [
+      "B",
+      "Q7"
+    ],
+    [
+      "W",
+      "K15"
+    ],
+    [
+      "B",
+      "C16"
+    ],
+    [
+      "W",
+      "M10"
+    ],
+    [
+      "B",
+      "M9"
+    ],
+    [
+      "W",
+      "M11"
+    ],
+    [
+      "B",
+      "L9"
+    ],
+    [
+      "W",
+      "P11"
+    ],
+    [
+      "B",
+      "P10"
+    ],
+    [
+      "W",
+      "O10"
+    ],
+    [
+      "B",
+      "O9"
+    ],
+    [
+      "W",
+      "E14"
+    ],
+    [
+      "B",
+      "O11"
+    ],
+    [
+      "W",
+      "D15"
+    ],
+    [
+      "B",
+      "O10"
+    ],
+    [
+      "W",
+      "D14"
+    ],
+    [
+      "B",
+      "C15"
+    ],
+    [
+      "W",
+      "C13"
+    ],
+    [
+      "B",
+      "D12"
+    ],
+    [
+      "W",
+      "C14"
+    ],
+    [
+      "B",
+      "C17"
+    ],
+    [
+      "W",
+      "C12"
+    ],
+    [
+      "B",
+      "D11"
+    ],
+    [
+      "W",
+      "B13"
+    ]
+  ],
+  "notes": [
+    {
+      "ply": 1,
+      "color": "B",
+      "move": "Q16",
+      "note": "Open with a 4-4 star point to claim corner influence and develop quickly.",
+      "anchor": "Q16",
+      "retrieval": {
+        "source_ply": null,
+        "reason": "No earlier note for this player."
+      }
+    },
+    {
+      "ply": 3,
+      "color": "B",
+      "move": "O17",
+      "note": "Attach under White's low O18 stone: press it to the top edge, form the knight enclosure with Q16, and build outside influence.",
+      "anchor": "O17",
+      "retrieval": {
+        "source_ply": 1,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 5,
+      "color": "B",
+      "move": "N18",
+      "note": "Cut at N18, separating White's two stones and keeping O18 pressed to the edge.",
+      "anchor": "N18",
+      "retrieval": {
+        "source_ply": 3,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 7,
+      "color": "B",
+      "move": "P18",
+      "note": "P18 puts O18 in atari; after White saves it (N19 capturing N18 or O19), connect at P17 to wall off White's low group against the Q16 corner.",
+      "anchor": "P18",
+      "retrieval": {
+        "source_ply": 5,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 9,
+      "color": "B",
+      "move": "P17",
+      "note": "P17 connects P18 to O17, forming a solid wall backed by the Q16 corner and sealing White's top stones off from the right side; White's next shape move is N18.",
+      "anchor": "P17",
+      "retrieval": {
+        "source_ply": 7,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 11,
+      "color": "B",
+      "move": "D16",
+      "note": "Top-right fight is settled (Black's P17/P18/O17 group has 5 liberties; N18 is suicide for Black, and White simply owes the N18 connection). Black tenukis to D16, taking the open top-left 4-4 corner before White's low wall (L17/M18/N17) can expand into its favored left side.",
+      "anchor": "D16",
+      "retrieval": {
+        "source_ply": 9,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 13,
+      "color": "B",
+      "move": "Q4",
+      "note": "Black's top-right group has 6 liberties and free corner access, so it is safe; tenuki to take the open bottom-right 4-4 (Q4), forming a large right-side framework with Q16 and denying White the corner that would best combine with White's top-right stones.",
+      "anchor": "Q4",
+      "retrieval": {
+        "source_ply": 11,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 15,
+      "color": "B",
+      "move": "Q18",
+      "note": "Q18 extends P18 to seal the top-right corner, keeps Q16 connectable, and turns a White cut at Q17 into self-atari, preserving Black's right-side framework.",
+      "anchor": "Q18",
+      "retrieval": {
+        "source_ply": 13,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 17,
+      "color": "B",
+      "move": "D4",
+      "note": "D4 claims the last open corner as a 4-4 point, pairing with D16 to frame the left and bottom sides; White's top-right stones are contained by the Q16/P17/P18/Q18 wall and only connect passively at N18.",
+      "anchor": "D4",
+      "retrieval": {
+        "source_ply": 15,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 19,
+      "color": "B",
+      "move": "R16",
+      "note": "R16 extends Q16 on the fourth line toward the open right side, making Q17 a false cut (W Q17 loses to B R17) and anchoring the right side with Q4; White's Q15 is left floating.",
+      "anchor": "R16",
+      "retrieval": {
+        "source_ply": 17,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 21,
+      "color": "B",
+      "move": "R17",
+      "note": "R17 connects solidly to R16 and makes Q17 a true eye (White Q17 would be suicide, since P17/Q16/Q18/R17 are all Black), sealing the upper-right corner while aiming at S16/S17. White's stones stay heavy and eyeless against Black's wall, and the black group is safe with several liberties.",
+      "anchor": "R17",
+      "retrieval": {
+        "source_ply": 19,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 23,
+      "color": "B",
+      "move": "R18",
+      "note": "R18 connects both black chains into one strong group with a true eye at Q17 and five outside liberties; White's S16, Q15/R15, and O16/P16 stones stay separated at S15/P15/N18.",
+      "anchor": "R18",
+      "retrieval": {
+        "source_ply": 21,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 25,
+      "color": "B",
+      "move": "S18",
+      "note": "S18 is a forcing hane at the head of White's S16/S17 stones: it connects solidly to R18, secures top-edge eye space, and threatens S15 to trap S16-S17 in an edge ladder (T17/T16 chase into the corner), so White must answer at S15 while Black keeps sente and then takes a big point elsewhere.",
+      "anchor": "S18",
+      "retrieval": {
+        "source_ply": 23,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 27,
+      "color": "B",
+      "move": "K16",
+      "note": "K16 is the vital top-side point: it denies White's eyeless L17/M16/N17 cluster its natural extension, presses it against Black's Q17 wall, and pairs with D16 to build a large top-left territory while keeping sente; the bottom and left frameworks (D4/Q4) are already Black's sphere.",
+      "anchor": "K16",
+      "retrieval": {
+        "source_ply": 25,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 29,
+      "color": "B",
+      "move": "L16",
+      "note": "L16 connects to K16, blocks White's L17/M16 cluster from descending into the center, and presses those eyeless stones against the Q17 wall; follow up with K17 to seal the top-left or a big center/left point.",
+      "anchor": "L16",
+      "retrieval": {
+        "source_ply": 27,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 31,
+      "color": "B",
+      "move": "P19",
+      "note": "P19 is the vital corner point: it saves the 9-stone top-right group (eye at Q17 plus eyespace Q19-T19), preventing White P19-O19 connecting to N19/O18 which would kill; answer S19/T19 invasions with R19/Q19 to make a second eye.",
+      "anchor": "P19",
+      "retrieval": {
+        "source_ply": 29,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 33,
+      "color": "B",
+      "move": "T17",
+      "note": "T17 cuts T18 off: T18 is in atari at T19; if W T19, B S19 captures both (B Q19 next), securing the Q17 eye plus corner eye space and killing the T18 stone.",
+      "anchor": "T17",
+      "retrieval": {
+        "source_ply": 31,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 35,
+      "color": "B",
+      "move": "T19",
+      "note": "T19 captures T18 (its only liberty), saving T17 which also gains T18 as a liberty; if W T16 ataris T17, B T18 connects everything and the corner (eyes at Q17 and Q19-R19-S19) is secure. Filling S19 first instead would let W T16 capture T17 and link in.",
+      "anchor": "T19",
+      "retrieval": {
+        "source_ply": 33,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 37,
+      "color": "B",
+      "move": "D10",
+      "note": "D10 claims the open left side between D16 and D4 (biggest area, closest to White's reach); White's stones connect at M15/M17 so don't attack there—build left/bottom frameworks; K16-L16 can run left if pressed.",
+      "anchor": "D10",
+      "retrieval": {
+        "source_ply": 35,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 39,
+      "color": "B",
+      "move": "K10",
+      "note": "K10 (tengen) is the pivotal center point: it denies White's expansion from the M14/O14/L15 cluster into the open center and anchors Black's huge left+bottom framework built on D4/D10/D16 and Q4; review showed White's lower cluster is a diagonal chain (no cuts available) and Black's upper-right group is already alive (eyes at Q17/T18), so no local move is urgent—expand the moyo next at F10/H10 or K4/K6, and block White's top-left creep (K17/J18) later.",
+      "anchor": "K10",
+      "retrieval": {
+        "source_ply": 37,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 41,
+      "color": "B",
+      "move": "K4",
+      "note": "Complete the bottom wall with K4, joining D4 and Q4 and extending the K-column spine (K16-K10-K4) to secure a huge bottom territory before White can invade around K5/K4.",
+      "anchor": "K4",
+      "retrieval": {
+        "source_ply": 39,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 43,
+      "color": "B",
+      "move": "Q10",
+      "note": "Complete the 3x3 lattice with Q10: spine Q16-Q10-Q4 mirrors K16-K10-K4 and D16-D10-D4, sealing the right side/center and trapping White's P13 inside the K-Q box.",
+      "anchor": "Q10",
+      "retrieval": {
+        "source_ply": 41,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 45,
+      "color": "B",
+      "move": "Q13",
+      "note": "Q13 splits the Q10-Q16 gap to thicken the Q-line wall, presses P13 from the right, and blocks White's escape into the right side.",
+      "anchor": "Q13",
+      "retrieval": {
+        "source_ply": 43,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 47,
+      "color": "B",
+      "move": "O19",
+      "note": "O19 joins P19 and puts O18 in atari (only liberty N18), forcing White to connect at N18 while sealing the top-right corner.",
+      "anchor": "O19",
+      "retrieval": {
+        "source_ply": 45,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 49,
+      "color": "B",
+      "move": "N18",
+      "note": "N18 captures O18 in ko (White can't recapture immediately) and splits M18/N17/N19; if White's ko threat is small, seal with O18 putting N19 in atari.",
+      "anchor": "N18",
+      "retrieval": {
+        "source_ply": 47,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 51,
+      "color": "B",
+      "move": "O18",
+      "note": "White's M12 ko threat is small; seal the ko at O18, connecting N18 to O17/P18/O19 and leaving N19 in atari at M19. (Check: N18 has only liberty O18; after O18 it is alive and White cannot recapture.)",
+      "anchor": "O18",
+      "retrieval": {
+        "source_ply": 49,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 53,
+      "color": "B",
+      "move": "F3",
+      "note": "Knight-enclose the bottom-left corner with F3, extending the bottom framework from D4 toward K4; White's L17/L18 and M16 stay light while Black's moyo stays huge.",
+      "anchor": "F3",
+      "retrieval": {
+        "source_ply": 51,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 55,
+      "color": "B",
+      "move": "K17",
+      "note": "K17 reinforces the pressed K16-L16 group, attacks White's light L17 stone, and closes the top side; Black's massive left/bottom moyo stays safe and winning.",
+      "anchor": "K17",
+      "retrieval": {
+        "source_ply": 53,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 57,
+      "color": "B",
+      "move": "M19",
+      "note": "M19 captures N19 in atari and links to N18/O19 via the vacated N19 point; Q13 is already lost (R13 leads to a R12 ladder net), so take the free capture and keep the upper-right corner solid.",
+      "anchor": "M19",
+      "retrieval": {
+        "source_ply": 55,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 59,
+      "color": "B",
+      "move": "J17",
+      "note": "J17 connects the K16/K17/L16 group to open space, preventing White's cutting attack; Q13 remains expendable.",
+      "anchor": "J17",
+      "retrieval": {
+        "source_ply": 57,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 61,
+      "color": "B",
+      "move": "N7",
+      "note": "N7 takes the center of the lower-right box (K4/Q4/K10/Q10), blocking White's N11 from expanding into the bottom; verified Q13 is in atari at R13 and remains expendable.",
+      "anchor": "N7",
+      "retrieval": {
+        "source_ply": 59,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 63,
+      "color": "B",
+      "move": "G7",
+      "note": "G7 takes the center of the clean lower-left box (D4/K4/D10/K10), preempting White's best invasion point in Black's large left-bottom moyo; Q13 and M19 ataris remain expendable.",
+      "anchor": "G7",
+      "retrieval": {
+        "source_ply": 61,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 65,
+      "color": "B",
+      "move": "L10",
+      "note": "L10 is the connected block under White's L11, sealing the K4/Q4/K10/Q10 bottom-right box and starting a row-10 wall from K10 toward Q10; Q13 remains expendable.",
+      "anchor": "L10",
+      "retrieval": {
+        "source_ply": 63,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 67,
+      "color": "B",
+      "move": "K11",
+      "note": "K11 connects to K10, denies White's K11 link of K12-L11, and sets up M10/M11 against L11; next seal the row-10 wall toward Q10.",
+      "anchor": "K11",
+      "retrieval": {
+        "source_ply": 65,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 69,
+      "color": "B",
+      "move": "H18",
+      "note": "H18 blocks the J18/K18 group's escape left and prepares H17 to link with J17; then seal the row-10 wall toward Q10.",
+      "anchor": "H18",
+      "retrieval": {
+        "source_ply": 67,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 71,
+      "color": "B",
+      "move": "J16",
+      "note": "White H17 blocks the H18 link, so the J17/K17/K16/L16 group has only J16 and K15 liberties; J16 extends it to three liberties (H16, J15, K15) into open space, setting up H16/G18 squeezes on H17.",
+      "anchor": "J16",
+      "retrieval": {
+        "source_ply": 69,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 73,
+      "color": "B",
+      "move": "J15",
+      "note": "W H16 took away the H16 liberty; the J17/K17/J16/K16/L16 group now has only J15 and K15, and K15 would be self-atari (L15/K14 are White), so Black must extend at J15 to gain liberties H15, J14, K15.",
+      "anchor": "J15",
+      "retrieval": {
+        "source_ply": 71,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 75,
+      "color": "B",
+      "move": "H15",
+      "note": "Play H15 to take the shared liberty, connecting to J15 for four liberties (G15, H14, J14, K15) while squeezing White H16/H17 to G16 and G17; H18 at H19 is sacrificed.",
+      "anchor": "H15",
+      "retrieval": {
+        "source_ply": 73,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 77,
+      "color": "B",
+      "move": "G15",
+      "note": "Extend the H15 group toward open space, adding liberties and denying White the G15 cutting point.",
+      "anchor": "G15",
+      "retrieval": {
+        "source_ply": 75,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 79,
+      "color": "B",
+      "move": "G13",
+      "note": "Take the missing grid center at G13 (center of D10-K10-D16-K16): claims the left-center moyo, supports the G15 group, and blocks White's lattice from expanding left.",
+      "anchor": "G13",
+      "retrieval": {
+        "source_ply": 77,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 81,
+      "color": "B",
+      "move": "G14",
+      "note": "Connect G13 to the G15–L16 chain at G14: prevents White's cut at G14 that would isolate and attack the 8-stone group, and anchors the left-center moyo.",
+      "anchor": "G14",
+      "retrieval": {
+        "source_ply": 79,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 83,
+      "color": "B",
+      "move": "N9",
+      "note": "Extend from N7 to N9 to block White's descent at N10 and reinforce the lower-center framework.",
+      "anchor": "N9",
+      "retrieval": {
+        "source_ply": 81,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 85,
+      "color": "B",
+      "move": "N19",
+      "note": "Connect the atari stone at M19 through N19 to the N18/O19 chain, preventing White's ko capture and securing the upper-right black group.",
+      "anchor": "N19",
+      "retrieval": {
+        "source_ply": 83,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 87,
+      "color": "B",
+      "move": "D13",
+      "note": "Play D13 on the 4th line to split the gap between D16 and D10, turning the left side into solid black territory; White's F13-F16 wall is held on the E-file and the upper-right group is already safe with Q17 eye plus Q19/R19/S19/T18 liberties.",
+      "anchor": "D13",
+      "retrieval": {
+        "source_ply": 85,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 89,
+      "color": "B",
+      "move": "D7",
+      "note": "D7 completes the 4th-line D-wall (D4–D7–D10, 3-space gaps) so the left side becomes solid black territory and stays linked to the G7 bottom moyo; White's F13–F16 wall remains contained while the lower-right corner (Q4) and center-bottom (K4/G7/N7) stay ahead.",
+      "anchor": "D7",
+      "retrieval": {
+        "source_ply": 87,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 91,
+      "color": "B",
+      "move": "K7",
+      "note": "G13–L16 group is eyeless with only H14/J14/K15 liberties and can't be saved (H14, J14, K15 all fail), so tenuki to the biggest point: K7 is the central pivot linking K4–K10 and G7–N7, locking the bottom moyo, while White must spend three moves to capture.",
+      "anchor": "K7",
+      "retrieval": {
+        "source_ply": 89,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 93,
+      "color": "B",
+      "move": "G10",
+      "note": "G13–L16 group stays sacrificed (White needs two moves to capture); G10 fills the ideal 3-space grid point between D10 and K10 and links to G7 vertically, sealing the center-left and the whole bottom moyo before White's G12/H12 push can split it.",
+      "anchor": "G10",
+      "retrieval": {
+        "source_ply": 91,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 95,
+      "color": "B",
+      "move": "N10",
+      "note": "N10 is the missing 3-space grid point between K10 and Q10, links N9 vertically, and presses White's N11; the G13–L16 group stays sacrificed since White still needs two moves to capture it and Black gets free moves elsewhere.",
+      "anchor": "N10",
+      "retrieval": {
+        "source_ply": 93,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 97,
+      "color": "B",
+      "move": "Q7",
+      "note": "Q7 fills the Q-file 3-space grid gap between Q4 and Q10, sealing the bottom-right (R–T columns) against White's R13/R15 stones so an invasion there cannot link into the bottom; the G13–L16 chain stays sacrificed since Black K15 is suicide and White must still spend a move to capture.",
+      "anchor": "Q7",
+      "retrieval": {
+        "source_ply": 95,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 99,
+      "color": "B",
+      "move": "C16",
+      "note": "C16 connects solidly to D16, sealing the empty A–C left side and top-left corner before White's F13–F16 wall can push left; the atari'd G13–J15 chain stays sacrificed since Black J16 only enlarges White's capture to 6–7 stones.",
+      "anchor": "C16",
+      "retrieval": {
+        "source_ply": 97,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 101,
+      "color": "B",
+      "move": "M9",
+      "note": "M9 is the vital point: it connects to N9, puts White's M10 stone in atari (only escape M11), and blocks White from descending into Black's huge bottom moyo. If White answers M11, follow with L9 to weld K10–L10 to M9–N9 into a solid center wall.",
+      "anchor": "M9",
+      "retrieval": {
+        "source_ply": 99,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 103,
+      "color": "B",
+      "move": "L9",
+      "note": "White answered M11 as foreseen, so L9 welds K10–L10 to M9–N9 into a solid center wall (libs K9/L8/M8/N8/O9/O10), sealing White's centered group from Black's huge bottom moyo.",
+      "anchor": "L9",
+      "retrieval": {
+        "source_ply": 101,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 105,
+      "color": "B",
+      "move": "P10",
+      "note": "P10 blocks White P11's descent and links with Q10; follow at O10/O9 to seal White above Black's bottom moyo.",
+      "anchor": "P10",
+      "retrieval": {
+        "source_ply": 103,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 107,
+      "color": "B",
+      "move": "O9",
+      "note": "O9 seals White's O10 stone (atari at O11, superko forbids recapture) and completes the K10-Q10 barrier above Black's huge bottom moyo.",
+      "anchor": "O9",
+      "retrieval": {
+        "source_ply": 105,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 109,
+      "color": "B",
+      "move": "O11",
+      "note": "O11 captures White's atari stone at O10; superko prevents immediate recapture while the wedge splits White's central stones.",
+      "anchor": "O11",
+      "retrieval": {
+        "source_ply": 107,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 111,
+      "color": "B",
+      "move": "O10",
+      "note": "O10 connects the O11 wedge to Black's central stones, ending the ko and preserving the split of White's center.",
+      "anchor": "O10",
+      "retrieval": {
+        "source_ply": 109,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 113,
+      "color": "B",
+      "move": "C15",
+      "note": "C15 connects to C16/D16, blocking White's leftward push from D14/D15 and securing the top-left corner and left side.",
+      "anchor": "C15",
+      "retrieval": {
+        "source_ply": 111,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 115,
+      "color": "B",
+      "move": "D12",
+      "note": "D12 links to D13, preventing White's D12 atari capture, and anchors Black's left-side wall against White's C13 incursion.",
+      "anchor": "D12",
+      "retrieval": {
+        "source_ply": 113,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 117,
+      "color": "B",
+      "move": "C17",
+      "note": "C17 extends the C15-C16-D16 group toward the top-left corner, claiming eye space and denying White's sealing move there.",
+      "anchor": "C17",
+      "retrieval": {
+        "source_ply": 115,
+        "reason": "Note Move always reads the latest model note."
+      }
+    },
+    {
+      "ply": 119,
+      "color": "B",
+      "move": "D11",
+      "note": "D11 links the D12–D13 stones to D10 and blocks White from pushing down into Black's lower-side framework.",
+      "anchor": "D11",
+      "retrieval": {
+        "source_ply": 117,
+        "reason": "Note Move always reads the latest model note."
+      }
+    }
+  ],
+  "referee": [
+    {
+      "ply": 1,
+      "white_lead": 0.825,
+      "white_win": 0.49471,
+      "black_win": 0.50529
+    },
+    {
+      "ply": 2,
+      "white_lead": -3.141,
+      "white_win": 0.487077,
+      "black_win": 0.512923
+    },
+    {
+      "ply": 3,
+      "white_lead": -0.281,
+      "white_win": 0.483317,
+      "black_win": 0.516683
+    },
+    {
+      "ply": 4,
+      "white_lead": 0.474,
+      "white_win": 0.535468,
+      "black_win": 0.464532
+    },
+    {
+      "ply": 5,
+      "white_lead": 1.552,
+      "white_win": 0.517643,
+      "black_win": 0.482357
+    },
+    {
+      "ply": 6,
+      "white_lead": 1.988,
+      "white_win": 0.555573,
+      "black_win": 0.444427
+    },
+    {
+      "ply": 7,
+      "white_lead": 1.331,
+      "white_win": 0.516611,
+      "black_win": 0.483389
+    },
+    {
+      "ply": 8,
+      "white_lead": 4.846,
+      "white_win": 0.596602,
+      "black_win": 0.403398
+    },
+    {
+      "ply": 9,
+      "white_lead": 7.872,
+      "white_win": 0.627401,
+      "black_win": 0.372599
+    },
+    {
+      "ply": 10,
+      "white_lead": 1.657,
+      "white_win": 0.554804,
+      "black_win": 0.445196
+    },
+    {
+      "ply": 11,
+      "white_lead": 2.503,
+      "white_win": 0.532339,
+      "black_win": 0.467661
+    },
+    {
+      "ply": 12,
+      "white_lead": -1.218,
+      "white_win": 0.498098,
+      "black_win": 0.501902
+    },
+    {
+      "ply": 13,
+      "white_lead": -1.361,
+      "white_win": 0.468087,
+      "black_win": 0.531913
+    },
+    {
+      "ply": 14,
+      "white_lead": -6.001,
+      "white_win": 0.397201,
+      "black_win": 0.602799
+    },
+    {
+      "ply": 15,
+      "white_lead": -0.534,
+      "white_win": 0.487816,
+      "black_win": 0.512184
+    },
+    {
+      "ply": 16,
+      "white_lead": -7.245,
+      "white_win": 0.370909,
+      "black_win": 0.629091
+    },
+    {
+      "ply": 17,
+      "white_lead": -8.573,
+      "white_win": 0.330594,
+      "black_win": 0.669406
+    },
+    {
+      "ply": 18,
+      "white_lead": -8.67,
+      "white_win": 0.354889,
+      "black_win": 0.645111
+    },
+    {
+      "ply": 19,
+      "white_lead": -5.401,
+      "white_win": 0.397335,
+      "black_win": 0.602665
+    },
+    {
+      "ply": 20,
+      "white_lead": -4.536,
+      "white_win": 0.412951,
+      "black_win": 0.587049
+    },
+    {
+      "ply": 21,
+      "white_lead": -1.433,
+      "white_win": 0.474651,
+      "black_win": 0.525349
+    },
+    {
+      "ply": 22,
+      "white_lead": -3.24,
+      "white_win": 0.444547,
+      "black_win": 0.555453
+    },
+    {
+      "ply": 23,
+      "white_lead": 3.79,
+      "white_win": 0.600643,
+      "black_win": 0.399357
+    },
+    {
+      "ply": 24,
+      "white_lead": 4.701,
+      "white_win": 0.616951,
+      "black_win": 0.383049
+    },
+    {
+      "ply": 25,
+      "white_lead": 3.459,
+      "white_win": 0.597457,
+      "black_win": 0.402543
+    },
+    {
+      "ply": 26,
+      "white_lead": -1.485,
+      "white_win": 0.486971,
+      "black_win": 0.513029
+    },
+    {
+      "ply": 27,
+      "white_lead": 0.741,
+      "white_win": 0.529796,
+      "black_win": 0.470204
+    },
+    {
+      "ply": 28,
+      "white_lead": -5.273,
+      "white_win": 0.408988,
+      "black_win": 0.591012
+    },
+    {
+      "ply": 29,
+      "white_lead": 0.177,
+      "white_win": 0.522785,
+      "black_win": 0.477215
+    },
+    {
+      "ply": 30,
+      "white_lead": -2.141,
+      "white_win": 0.457444,
+      "black_win": 0.542556
+    },
+    {
+      "ply": 31,
+      "white_lead": 0.255,
+      "white_win": 0.514775,
+      "black_win": 0.485225
+    },
+    {
+      "ply": 32,
+      "white_lead": -4.554,
+      "white_win": 0.408344,
+      "black_win": 0.591656
+    },
+    {
+      "ply": 33,
+      "white_lead": 3.259,
+      "white_win": 0.5912,
+      "black_win": 0.4088
+    },
+    {
+      "ply": 34,
+      "white_lead": -0.162,
+      "white_win": 0.5069,
+      "black_win": 0.4931
+    },
+    {
+      "ply": 35,
+      "white_lead": 7.105,
+      "white_win": 0.702283,
+      "black_win": 0.297717
+    },
+    {
+      "ply": 36,
+      "white_lead": 1.668,
+      "white_win": 0.554372,
+      "black_win": 0.445628
+    },
+    {
+      "ply": 37,
+      "white_lead": 1.818,
+      "white_win": 0.550485,
+      "black_win": 0.449515
+    },
+    {
+      "ply": 38,
+      "white_lead": -6.456,
+      "white_win": 0.37105,
+      "black_win": 0.62895
+    },
+    {
+      "ply": 39,
+      "white_lead": -3.392,
+      "white_win": 0.431692,
+      "black_win": 0.568308
+    },
+    {
+      "ply": 40,
+      "white_lead": -13.94,
+      "white_win": 0.223155,
+      "black_win": 0.776845
+    },
+    {
+      "ply": 41,
+      "white_lead": -13.416,
+      "white_win": 0.207041,
+      "black_win": 0.792959
+    },
+    {
+      "ply": 42,
+      "white_lead": -26.018,
+      "white_win": 0.078506,
+      "black_win": 0.921494
+    },
+    {
+      "ply": 43,
+      "white_lead": -22.146,
+      "white_win": 0.089857,
+      "black_win": 0.910143
+    },
+    {
+      "ply": 44,
+      "white_lead": -33.969,
+      "white_win": 0.044544,
+      "black_win": 0.955456
+    },
+    {
+      "ply": 45,
+      "white_lead": -20.018,
+      "white_win": 0.097423,
+      "black_win": 0.902577
+    },
+    {
+      "ply": 46,
+      "white_lead": -28.438,
+      "white_win": 0.066553,
+      "black_win": 0.933447
+    },
+    {
+      "ply": 47,
+      "white_lead": -15.582,
+      "white_win": 0.150395,
+      "black_win": 0.849605
+    },
+    {
+      "ply": 48,
+      "white_lead": -29.381,
+      "white_win": 0.059585,
+      "black_win": 0.940415
+    },
+    {
+      "ply": 49,
+      "white_lead": -17.432,
+      "white_win": 0.125195,
+      "black_win": 0.874805
+    },
+    {
+      "ply": 50,
+      "white_lead": -31.37,
+      "white_win": 0.042804,
+      "black_win": 0.957196
+    },
+    {
+      "ply": 51,
+      "white_lead": -16.061,
+      "white_win": 0.142845,
+      "black_win": 0.857155
+    },
+    {
+      "ply": 52,
+      "white_lead": -29.854,
+      "white_win": 0.051291,
+      "black_win": 0.948709
+    },
+    {
+      "ply": 53,
+      "white_lead": -26.78,
+      "white_win": 0.05269,
+      "black_win": 0.94731
+    },
+    {
+      "ply": 54,
+      "white_lead": -40.436,
+      "white_win": 0.021895,
+      "black_win": 0.978105
+    },
+    {
+      "ply": 55,
+      "white_lead": -33.736,
+      "white_win": 0.019876,
+      "black_win": 0.980124
+    },
+    {
+      "ply": 56,
+      "white_lead": -43.1,
+      "white_win": 0.0149,
+      "black_win": 0.9851
+    },
+    {
+      "ply": 57,
+      "white_lead": -33.521,
+      "white_win": 0.021319,
+      "black_win": 0.978681
+    },
+    {
+      "ply": 58,
+      "white_lead": -37.977,
+      "white_win": 0.026319,
+      "black_win": 0.973681
+    },
+    {
+      "ply": 59,
+      "white_lead": -28.322,
+      "white_win": 0.043888,
+      "black_win": 0.956112
+    },
+    {
+      "ply": 60,
+      "white_lead": -38.709,
+      "white_win": 0.021112,
+      "black_win": 0.978888
+    },
+    {
+      "ply": 61,
+      "white_lead": -36.921,
+      "white_win": 0.018988,
+      "black_win": 0.981012
+    },
+    {
+      "ply": 62,
+      "white_lead": -42.279,
+      "white_win": 0.019778,
+      "black_win": 0.980222
+    },
+    {
+      "ply": 63,
+      "white_lead": -41.376,
+      "white_win": 0.009703,
+      "black_win": 0.990297
+    },
+    {
+      "ply": 64,
+      "white_lead": -52.053,
+      "white_win": 0.007529,
+      "black_win": 0.992471
+    },
+    {
+      "ply": 65,
+      "white_lead": -48.247,
+      "white_win": 0.005522,
+      "black_win": 0.994478
+    },
+    {
+      "ply": 66,
+      "white_lead": -56.128,
+      "white_win": 0.005606,
+      "black_win": 0.994394
+    },
+    {
+      "ply": 67,
+      "white_lead": -49.4,
+      "white_win": 0.005126,
+      "black_win": 0.994874
+    },
+    {
+      "ply": 68,
+      "white_lead": -57.992,
+      "white_win": 0.006904,
+      "black_win": 0.993096
+    },
+    {
+      "ply": 69,
+      "white_lead": -47.447,
+      "white_win": 0.004182,
+      "black_win": 0.995818
+    },
+    {
+      "ply": 70,
+      "white_lead": -57.429,
+      "white_win": 0.004004,
+      "black_win": 0.995996
+    },
+    {
+      "ply": 71,
+      "white_lead": -36.979,
+      "white_win": 0.009954,
+      "black_win": 0.990046
+    },
+    {
+      "ply": 72,
+      "white_lead": -47.575,
+      "white_win": 0.021658,
+      "black_win": 0.978342
+    },
+    {
+      "ply": 73,
+      "white_lead": -32.574,
+      "white_win": 0.022643,
+      "black_win": 0.977357
+    },
+    {
+      "ply": 74,
+      "white_lead": -40.9,
+      "white_win": 0.03954,
+      "black_win": 0.96046
+    },
+    {
+      "ply": 75,
+      "white_lead": -32.895,
+      "white_win": 0.025988,
+      "black_win": 0.974012
+    },
+    {
+      "ply": 76,
+      "white_lead": -47.534,
+      "white_win": 0.028124,
+      "black_win": 0.971876
+    },
+    {
+      "ply": 77,
+      "white_lead": -42.034,
+      "white_win": 0.011048,
+      "black_win": 0.988952
+    },
+    {
+      "ply": 78,
+      "white_lead": -56.213,
+      "white_win": 0.012614,
+      "black_win": 0.987386
+    },
+    {
+      "ply": 79,
+      "white_lead": -49.303,
+      "white_win": 0.006692,
+      "black_win": 0.993308
+    },
+    {
+      "ply": 80,
+      "white_lead": -56.982,
+      "white_win": 0.008654,
+      "black_win": 0.991346
+    },
+    {
+      "ply": 81,
+      "white_lead": -43.713,
+      "white_win": 0.008878,
+      "black_win": 0.991122
+    },
+    {
+      "ply": 82,
+      "white_lead": -53.788,
+      "white_win": 0.012899,
+      "black_win": 0.987101
+    },
+    {
+      "ply": 83,
+      "white_lead": -50.597,
+      "white_win": 0.007728,
+      "black_win": 0.992272
+    },
+    {
+      "ply": 84,
+      "white_lead": -53.308,
+      "white_win": 0.011649,
+      "black_win": 0.988351
+    },
+    {
+      "ply": 85,
+      "white_lead": -38.205,
+      "white_win": 0.019197,
+      "black_win": 0.980803
+    },
+    {
+      "ply": 86,
+      "white_lead": -36.997,
+      "white_win": 0.046937,
+      "black_win": 0.953063
+    },
+    {
+      "ply": 87,
+      "white_lead": -38.323,
+      "white_win": 0.023483,
+      "black_win": 0.976517
+    },
+    {
+      "ply": 88,
+      "white_lead": -44.032,
+      "white_win": 0.030923,
+      "black_win": 0.969077
+    },
+    {
+      "ply": 89,
+      "white_lead": -33.475,
+      "white_win": 0.021457,
+      "black_win": 0.978543
+    },
+    {
+      "ply": 90,
+      "white_lead": -41.769,
+      "white_win": 0.045558,
+      "black_win": 0.954442
+    },
+    {
+      "ply": 91,
+      "white_lead": -35.562,
+      "white_win": 0.015011,
+      "black_win": 0.984989
+    },
+    {
+      "ply": 92,
+      "white_lead": -42.074,
+      "white_win": 0.045454,
+      "black_win": 0.954546
+    },
+    {
+      "ply": 93,
+      "white_lead": -39.615,
+      "white_win": 0.012762,
+      "black_win": 0.987238
+    },
+    {
+      "ply": 94,
+      "white_lead": -49.675,
+      "white_win": 0.030935,
+      "black_win": 0.969065
+    },
+    {
+      "ply": 95,
+      "white_lead": -44.626,
+      "white_win": 0.009173,
+      "black_win": 0.990827
+    },
+    {
+      "ply": 96,
+      "white_lead": -59.8,
+      "white_win": 0.00703,
+      "black_win": 0.99297
+    },
+    {
+      "ply": 97,
+      "white_lead": -53.312,
+      "white_win": 0.004459,
+      "black_win": 0.995541
+    },
+    {
+      "ply": 98,
+      "white_lead": -70.6,
+      "white_win": 0.002482,
+      "black_win": 0.997518
+    },
+    {
+      "ply": 99,
+      "white_lead": -63.115,
+      "white_win": 0.003227,
+      "black_win": 0.996773
+    },
+    {
+      "ply": 100,
+      "white_lead": -79.132,
+      "white_win": 0.001179,
+      "black_win": 0.998821
+    },
+    {
+      "ply": 101,
+      "white_lead": -67.623,
+      "white_win": 0.001879,
+      "black_win": 0.998121
+    },
+    {
+      "ply": 102,
+      "white_lead": -86.197,
+      "white_win": 0.000593,
+      "black_win": 0.999407
+    },
+    {
+      "ply": 103,
+      "white_lead": -65.551,
+      "white_win": 0.002546,
+      "black_win": 0.997454
+    },
+    {
+      "ply": 104,
+      "white_lead": -83.512,
+      "white_win": 0.000642,
+      "black_win": 0.999358
+    },
+    {
+      "ply": 105,
+      "white_lead": -69.378,
+      "white_win": 0.002182,
+      "black_win": 0.997818
+    },
+    {
+      "ply": 106,
+      "white_lead": -83.14,
+      "white_win": 0.000716,
+      "black_win": 0.999284
+    },
+    {
+      "ply": 107,
+      "white_lead": -70.785,
+      "white_win": 0.001972,
+      "black_win": 0.998028
+    },
+    {
+      "ply": 108,
+      "white_lead": -86.564,
+      "white_win": 0.000553,
+      "black_win": 0.999447
+    },
+    {
+      "ply": 109,
+      "white_lead": -66.339,
+      "white_win": 0.003073,
+      "black_win": 0.996927
+    },
+    {
+      "ply": 110,
+      "white_lead": -77.76,
+      "white_win": 0.000936,
+      "black_win": 0.999064
+    },
+    {
+      "ply": 111,
+      "white_lead": -59.232,
+      "white_win": 0.005436,
+      "black_win": 0.994564
+    },
+    {
+      "ply": 112,
+      "white_lead": -66.248,
+      "white_win": 0.002162,
+      "black_win": 0.997838
+    },
+    {
+      "ply": 113,
+      "white_lead": -59.192,
+      "white_win": 0.006155,
+      "black_win": 0.993845
+    },
+    {
+      "ply": 114,
+      "white_lead": -61.602,
+      "white_win": 0.003847,
+      "black_win": 0.996153
+    },
+    {
+      "ply": 115,
+      "white_lead": -56.706,
+      "white_win": 0.007221,
+      "black_win": 0.992779
+    },
+    {
+      "ply": 116,
+      "white_lead": -56.409,
+      "white_win": 0.006816,
+      "black_win": 0.993184
+    },
+    {
+      "ply": 117,
+      "white_lead": -49.546,
+      "white_win": 0.016729,
+      "black_win": 0.983271
+    },
+    {
+      "ply": 118,
+      "white_lead": -56.219,
+      "white_win": 0.009078,
+      "black_win": 0.990922
+    },
+    {
+      "ply": 119,
+      "white_lead": -50.325,
+      "white_win": 0.015729,
+      "black_win": 0.984271
+    },
+    {
+      "ply": 120,
+      "white_lead": -57.429,
+      "white_win": 0.007885,
+      "black_win": 0.992115
+    }
+  ],
+  "checks": [
+    {
+      "ply": 100,
+      "white_lead": -79.132,
+      "white_win": 0.001179,
+      "black_win": 0.998821,
+      "qualifying_winner": "B"
+    },
+    {
+      "ply": 110,
+      "white_lead": -77.76,
+      "white_win": 0.000936,
+      "black_win": 0.999064,
+      "qualifying_winner": "B"
+    },
+    {
+      "ply": 120,
+      "white_lead": -57.429,
+      "white_win": 0.007885,
+      "black_win": 0.992115,
+      "qualifying_winner": "B"
+    }
+  ]
+}
